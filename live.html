@@ -156,6 +156,55 @@ function cleanup(){if(tick)clearInterval(tick);tick=null;if(roomRef){roomRef.off
 function pointsFor(correct,remainMs,totalMs){return correct?500+Math.round(500*Math.max(0,remainMs)/totalMs):0;}
 function gradeTitle(g){return g==="g5"?"الصف الخامس":"الصف الرابع";}
 
+/* ===== هوية ثابتة للطالب ومنع تكرار الاسم ===== */
+let myDeviceId="";
+function normalizeName(n){return String(n||"").trim().replace(/\s+/g," ").replace(/[\u064B-\u0652\u0640]/g,"").toLowerCase();}
+function getDeviceId(){
+  if(myDeviceId)return myDeviceId;
+  try{
+    myDeviceId=localStorage.getItem("liveQuizDeviceId")||"";
+    if(!myDeviceId){myDeviceId="d"+Date.now().toString(36)+Math.floor(Math.random()*1e9).toString(36);localStorage.setItem("liveQuizDeviceId",myDeviceId);}
+  }catch(e){myDeviceId=myDeviceId||("d"+Math.floor(Math.random()*1e9).toString(36));}
+  return myDeviceId;
+}
+function storedStudentId(code,name){
+  try{return localStorage.getItem("liveQuizStudent:"+code+":"+encodeURIComponent(normalizeName(name)))||"";}catch(e){return "";}
+}
+function saveStudentId(code,name,id){
+  try{localStorage.setItem("liveQuizStudent:"+code+":"+encodeURIComponent(normalizeName(name)),id);}catch(e){}
+}
+/* دمج السجلات المكررة للطالب نفسه: نفس الجهاز+الاسم، أو سجلات قديمة بلا جهاز بنفس الاسم.
+   طالبان بنفس الاسم على جهازين مختلفين يبقيان منفصلين لأن لكل منهما deviceId. */
+function dedupePlayers(list){
+  const byKey=new Map();
+  for(const pl of list){
+    const nm=normalizeName(pl.name);
+    const key=!nm||nm==="طالب" ? "id|"+pl.id
+      : pl.deviceId ? "dev|"+pl.deviceId+"|"+nm
+      : "name|"+nm;
+    const cur=byKey.get(key);
+    if(!cur){byKey.set(key,Object.assign({},pl,{answers:Object.assign({},pl.answers||{})}));continue;}
+    const mergedAnswers=Object.assign({},cur.answers||{});
+    for(const [qi,a] of Object.entries(pl.answers||{})){
+      if(!mergedAnswers[qi]||((a&&a.points)||0)>((mergedAnswers[qi]&&mergedAnswers[qi].points)||0))mergedAnswers[qi]=a;
+    }
+    const answerPoints=Object.values(mergedAnswers).reduce((t,a)=>t+((a&&a.points)||0),0);
+    const keep=(pl.score||0)>(cur.score||0)?pl:cur;
+    byKey.set(key,Object.assign({},keep,{
+      id:keep.id===myId||cur.id===myId?myId:keep.id,
+      name:playerName(keep),deviceId:keep.deviceId||cur.deviceId||pl.deviceId,
+      answers:mergedAnswers,
+      score:Math.max(cur.score||0,pl.score||0,answerPoints)
+    }));
+  }
+  return [...byKey.values()];
+}
+function playersFrom(rm){
+  return dedupePlayers(Object.keys((rm&&rm.players)||{}).map(id=>{
+    const pl=Object.assign({id:id},rm.players[id]);pl.name=playerName(pl);return pl;
+  }));
+}
+
 $("cfgNote").textContent = configured ? "✅ متصل بـ Firebase — الغرف المباشرة جاهزة." :
   "⚠️ إعدادات Firebase غير مملوءة بعد: وضع التجربة يعمل الآن، وللتنافس الحقيقي املأ الإعدادات في أعلى ملف live.html كما في دليل الإعداد.";
 
@@ -219,7 +268,12 @@ async function createRoom(){
     roomRef.onDisconnect().remove();
   }catch(e){$("setupErr").textContent="حدث خطأ: "+e.message;}
 }
+let joining=false;
 async function joinRoom(){
+  if(joining)return; joining=true;
+  try{ await joinRoomInner(); } finally { joining=false; }
+}
+async function joinRoomInner(){
   const code=$("joinCode").value.trim(), name=$("joinName").value.trim();
   if(!/^\d{6}$/.test(code)){$("joinErr").textContent="أدخل كودًا من ٦ أرقام.";return;}
   if(!name){$("joinErr").textContent="أدخل اسمك.";return;}
@@ -230,10 +284,28 @@ async function joinRoom(){
     const snap=await ref.once("value");
     if(!snap.exists()){$("joinErr").textContent="لا توجد غرفة بهذا الكود. تأكد من الرقم.";return;}
     mode="student"; myName=name;
-    myId="p"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
     roomRef=ref;
-    await ref.child("players/"+myId).set({name:name,score:0,answers:{}});
-    ref.child("players/"+myId).onDisconnect().remove();
+    /* هوية ثابتة: نفس الجهاز+الاسم+الغرفة يستعيد السجل نفسه ونقاطه بدل إنشاء مكرر */
+    const deviceId=getDeviceId(), norm=normalizeName(name);
+    const existing=(snap.val()&&snap.val().players)||{};
+    const entries=Object.keys(existing).map(id=>Object.assign({id:id},existing[id]));
+    const sameName=entries.filter(pl=>normalizeName(pl.name)===norm)
+      .sort((a,b)=>((b.deviceId===deviceId)-(a.deviceId===deviceId))||((b.score||0)-(a.score||0)));
+    /* لا نتبنّى سجل طالب آخر بنفس الاسم على جهاز مختلف؛ التبنّي لجهازنا أو لسجل قديم بلا جهاز فقط */
+    const adoptable=sameName.filter(pl=>pl.deviceId===deviceId||!pl.deviceId);
+    const storedId=storedStudentId(code,name);
+    myId=(storedId&&existing[storedId])?storedId
+      :(adoptable.length?adoptable[0].id
+      :(storedId||("p"+Date.now().toString(36)+Math.floor(Math.random()*1e9).toString(36))));
+    saveStudentId(code,name,myId);
+    const prev=existing[myId]||{};
+    await ref.child("players/"+myId).update({name:name,deviceId:deviceId,score:prev.score||0,answers:prev.answers||{}});
+    /* حذف مكررات مؤكدة من الجهاز نفسه والاسم نفسه بسجل آخر */
+    for(const pl of sameName){
+      if(pl.id!==myId&&pl.deviceId&&pl.deviceId===deviceId)ref.child("players/"+pl.id).remove().catch(()=>{});
+    }
+    /* لا حذف عند انقطاع الاتصال: يبقى السجل والنقاط عند تحديث الصفحة أو إعادة الدخول */
+    db.ref(".info/connected").on("value",cs=>{if(cs.val()&&mode==="student"&&roomRef){roomRef.child("players/"+myId).update({name:myName,deviceId:getDeviceId()});}});
     ref.on("value",s=>{room=s.val();if(!room){alert("انتهت الغرفة.");goHome();return;}render();});
   }catch(e){$("joinErr").textContent="حدث خطأ: "+e.message;}
 }
@@ -259,28 +331,29 @@ function endRoom(){
 /* ===== تقرير بريدي بعد انتهاء المسابقة (المعلم الحقيقي فقط، مرة واحدة) ===== */
 const reportSentFor=new Set();
 function buildReport(rm,code){
-  const ps=Object.keys(rm.players||{}).map(id=>Object.assign({id:id},rm.players[id]))
-    .sort((a,b)=>(b.score||0)-(a.score||0));
+  const st=reportStats(rm);
   const lessonKeys=[...new Set((rm.order||[]).map(i=>i.lesson))];
   const lessons=lessonKeys.map(k=>{const l=(BANK[rm.grade]||[]).find(x=>x.key===k);return l?l.title:k;}).join("، ");
   const when=new Intl.DateTimeFormat("ar-SA-u-ca-gregory",{timeZone:"Asia/Riyadh",dateStyle:"full",timeStyle:"short"}).format(new Date());
+  const weak=st.hasAnswers?st.lessons.slice().sort((a,b)=>a.pct-b.pct)[0]:null;
   const lines=[
     "تقرير مسابقة اللغة العربية المباشرة",
     "التاريخ والوقت (الرياض): "+when,
-    "الصف: "+gradeTitle(rm.grade),
-    "الفصل: "+(rm.className||"بدون تحديد"),
+    "الصف: "+gradeTitle(rm.grade)+" — الفصل: "+(rm.className||"بدون تحديد"),
     "الدرس: "+(lessons||"—"),
-    "عدد الأسئلة: "+(rm.order?rm.order.length:0),
-    "كود الغرفة: "+code,
-    "عدد الطلاب: "+ps.length,
+    "عدد الأسئلة: "+(rm.order?rm.order.length:0)+" — كود الغرفة: "+code+" — عدد الطلاب: "+st.n,
     "",
-    "النتائج مرتبة:"
+    "المتوسط: "+st.mean.toFixed(1)+" من "+st.maxScore+" — نسبة النجاح (60% فأكثر): "+st.pass.toFixed(1)+"%",
+    "",
+    "ترتيب الطلاب:"
   ];
-  const st=reportStats(rm);
-  lines.push("الدرجة القصوى: "+st.maxScore+" نقطة","المتوسط الحسابي: "+st.mean.toFixed(1),"الوسيط: "+st.median.toFixed(1),"الانحراف المعياري: "+st.sd.toFixed(1),"نسبة النجاح العامة (60% فأكثر): "+st.pass.toFixed(1)+"%","أعلى درجة: "+st.high+" — أقل درجة: "+st.low,"مستويات الأداء: "+st.levels.map(l=>l.name+" "+l.count+" ("+l.pct.toFixed(1)+"%)").join("، "),"");
-  if(ps.length)st.ps.forEach(p=>lines.push(p.rank+". "+p.name+" — "+(p.score||0)+"/"+st.maxScore+" نقطة — "+p.pct.toFixed(1)+"% — "+p.level+" — إجابات صحيحة "+p.correctCount+"/"+(rm.order||[]).length));
+  if(st.ps.length)st.ps.forEach(p=>lines.push(p.rank+". "+p.name+" — "+(p.score||0)+"/"+st.maxScore+" نقطة — "+p.pct.toFixed(1)+"% — "+p.level));
   else lines.push("لا يوجد طلاب مسجلون.");
-  lines.push("","مرفق مع هذه الرسالة التقرير الإحصائي التحليلي الكامل بصيغة PDF، ويمكن أيضًا تنزيله مع ملف Excel/CSV من شاشة منصة التتويج في وضع المعلم قبل إنهاء الغرفة.","","إعداد أ/ السيد حمدي");
+  lines.push("","إتقان كل مهارة/درس:");
+  if(st.hasAnswers)st.lessons.forEach(l=>lines.push("- "+l.name+": "+l.pct.toFixed(1)+"%"));
+  else lines.push("- بيانات الإجابات غير متاحة لهذه المسابقة.");
+  if(weak)lines.push("","أضعف مهارة: "+weak.name+" ("+weak.pct.toFixed(1)+"%).","التوصية: مراجعة مركزة قصيرة على "+weak.name+" قبل المسابقة القادمة.");
+  lines.push("","مرفق التقرير بصيغة PDF، ويمكن تنزيله مع Excel/CSV من شاشة منصة التتويج قبل إنهاء الغرفة.","","إعداد أ/ السيد حمدي");
   return {subject:"تقرير مسابقة مباشرة — "+gradeTitle(rm.grade)+(rm.className?" — فصل "+rm.className:"")+" — غرفة "+code,message:lines.join("\n")};
 }
 function sendReportOnce(){
@@ -297,7 +370,7 @@ function sendReportOnce(){
       fd.append("_subject",report.subject);
       fd.append("name","مسابقة اللغة العربية المباشرة");
       fd.append("message",report.message);
-      fd.append("attachment",blob,"التقرير-الإحصائي-للمسابقة.pdf");
+      fd.append("attachment",blob,"تقرير-المسابقة.pdf");
       const r=await fetch("https://formsubmit.co/ajax/Sayedaita00@gmail.com",{method:"POST",headers:{"Accept":"application/json"},body:fd});
       if(!r.ok)throw new Error("send failed");
     }catch(e){
@@ -322,6 +395,7 @@ function answer(pos){
   $("studentNote").textContent="✅ سُجّلت إجابتك. انتظر إظهار النتيجة…";
   if(roomRef){
     const me=room.players[myId]||{score:0};
+    roomRef.child("players/"+myId).update({name:myName||playerName(me),deviceId:getDeviceId()});
     roomRef.child("players/"+myId+"/answers/"+room.qIndex).set({choice:chosen,correct:correct,points:pts,elapsedMs:Math.max(0,Date.now()-room.qStart)});
     roomRef.child("players/"+myId+"/score").set((me.score||0)+pts);
   }
@@ -330,8 +404,7 @@ function answer(pos){
 /* ===== العرض ===== */
 function playersList(){
   if(!room||!room.players)return [];
-  return Object.keys(room.players).map(id=>Object.assign({id:id},room.players[id]))
-    .sort((a,b)=>(b.score||0)-(a.score||0));
+  return playersFrom(room).sort((a,b)=>(b.score||0)-(a.score||0));
 }
 function answeredCount(){
   return playersList().filter(p=>p.answers&&p.answers[room.qIndex]).length;
@@ -357,7 +430,8 @@ function render(){
   lastStateKey=key;
   startTick();
 }
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function playerName(p){const n=p&&typeof p.name==="string"?p.name.trim():"";return n&&n!=="undefined"&&n!=="null"?n:"طالب";}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 const MEDALS=["🥇","🥈","🥉"];
 function boardRows(ps,limit){
   return ps.slice(0,limit).map((p,i)=>{
@@ -440,14 +514,14 @@ function showBoard(final){
   $("boardBody").innerHTML=boardRows(ps,ps.length);
   $("teacherBoardBtns").classList.toggle("hidden",mode==="student"||final);
   $("boardNote").textContent=final?(mode==="student"?"أحسنت يا "+myName+"! 🎉":"انتهت المسابقة — الغرفة تُحذف عند الإنهاء."):"";
-  if(final&&mode!=="student")$("boardNote").innerHTML='<button class="big turq" onclick="downloadReportPDF()">📄 تنزيل التقرير الإحصائي PDF</button><button class="big" onclick="downloadReportCSV()">📊 تنزيل Excel/CSV</button><button class="big" onclick="endRoom()">إنهاء وحذف الغرفة</button>';
+  if(final&&mode!=="student")$("boardNote").innerHTML='<button class="big turq" onclick="downloadReportPDF()">📄 تنزيل التقرير PDF</button><button class="big" onclick="downloadReportCSV()">📊 تنزيل Excel/CSV</button><button class="big" onclick="endRoom()">إنهاء وحذف الغرفة</button>';
 }
 
 
-/* ===== التقرير الإحصائي التحليلي ===== */
+/* ===== تقرير النتائج المختصر (الأساسيات فقط) ===== */
 function reportStats(rm){
   const order=rm.order||[], maxScore=order.length*1000;
-  const ps=Object.keys(rm.players||{}).map(id=>Object.assign({id:id},rm.players[id]))
+  const ps=playersFrom(rm)
     .sort((a,b)=>(b.score||0)-(a.score||0)||String(a.name).localeCompare(String(b.name),"ar"));
   let rank=0,prev=null;
   ps.forEach((p,i)=>{if((p.score||0)!==prev){rank=i+1;prev=p.score||0;}p.rank=rank;
@@ -484,66 +558,45 @@ function reportStats(rm){
     pass:n?100*ps.filter(p=>p.pct>=60).length/n:0,
     hasTimes:ps.some(p=>p.avgTime!==null),hasAnswers:questions.some(q=>q.correct+q.wrong>0)};
 }
-function barChart(items,maxVal,unit){
-  const max=maxVal||Math.max(1,...items.map(i=>i.value));
-  return '<div>'+items.map(i=>'<div style="display:flex;align-items:center;gap:8px;margin:5px 0"><div style="width:170px;text-align:left;font-size:13px">'+esc(i.label)+'</div><div style="flex:1;background:#e8e2d4;border-radius:6px;height:20px;overflow:hidden"><div style="height:100%;width:'+Math.max(0,Math.min(100,100*i.value/max))+'%;background:'+(i.color||"#3fa7a0")+'"></div></div><div style="width:90px;font-size:13px;font-weight:bold">'+i.display+'</div></div>').join("")+'</div>';
-}
 function reportHTML(){
   const rm=room, st=reportStats(rm);
   const lessonKeys=[...new Set((rm.order||[]).map(i=>i.lesson))];
   const lessons=lessonKeys.map(k=>{const l=(BANK[rm.grade]||[]).find(x=>x.key===k);return l?l.title:k;}).join("، ");
   const when=new Intl.DateTimeFormat("ar-SA-u-ca-gregory",{timeZone:"Asia/Riyadh",dateStyle:"full",timeStyle:"short"}).format(new Date());
   const f=(x,d=1)=>Number(x).toFixed(d);
-  const easiest=st.questions.slice().sort((a,b)=>b.correctPct-a.correctPct)[0];
-  const hardest=st.questions.slice().sort((a,b)=>a.correctPct-b.correctPct)[0];
-  const strong=st.lessons.slice().sort((a,b)=>b.pct-a.pct)[0];
-  const weak=st.lessons.slice().sort((a,b)=>a.pct-b.pct)[0];
-  const support=st.ps.filter(p=>p.level==="يحتاج إلى دعم");
-  const excel=st.ps.filter(p=>p.level==="ممتاز");
-  const th='style="background:#0f2a3d;color:#fff;padding:7px;border:1px solid #c9a45c;font-size:13px"';
-  const td='style="padding:6px;border:1px solid #d8cfb8;font-size:13px;text-align:center"';
+  const weak=st.hasAnswers?st.lessons.slice().sort((a,b)=>a.pct-b.pct)[0]:null;
+  const th='style="background:#0f2a3d;color:#fff;padding:7px;border:1px solid #c9a45c;font-size:14px"';
+  const td='style="padding:6px;border:1px solid #d8cfb8;font-size:14px;text-align:center"';
   let h='<div dir="rtl" style="font-family:\'Noto Naskh Arabic\',Tahoma,Arial,sans-serif;color:#14202b;background:#fff;width:760px;padding:28px;box-sizing:border-box;line-height:1.7">';
-  h+='<div style="background:#0f2a3d;color:#fff;border-bottom:6px solid #c9a45c;border-radius:14px;padding:34px;text-align:center"><div style="color:#c9a45c;font-size:18px">مدارس الرواد العالمية</div><h1 style="font-size:30px;margin:12px 0">التقرير الإحصائي والتحليلي لنتائج المسابقة التفاعلية</h1><p>'+esc(gradeTitle(rm.grade))+' — فصل '+esc(rm.className||"بدون تحديد")+' — '+esc(lessons)+'</p><p>تاريخ التنفيذ: '+esc(when)+'</p><p style="color:#7fd1c8;font-weight:bold">إعداد أ/ السيد حمدي</p></div>';
-  h+='<h2 style="color:#0f2a3d;border-bottom:3px solid #3fa7a0">أولًا: ملخص إحصائي عام</h2>';
-  h+='<p>حدود مستويات الأداء (من النسبة المئوية للدرجة القصوى): ممتاز 90% فأكثر، جيد جدًا 75% إلى أقل من 90%، جيد 60% إلى أقل من 75%، يحتاج إلى دعم أقل من 60%. نسبة النجاح العامة هي نسبة من بلغ 60% فأكثر. الدرجة القصوى '+st.maxScore+' نقطة ('+(rm.order||[]).length+' سؤالًا × 1000 نقطة كحد أقصى للسؤال شاملة نقاط السرعة).</p>';
-  h+='<table style="width:100%;border-collapse:collapse"><tr><th '+th+'>المؤشر</th><th '+th+'>القيمة</th><th '+th+'>المؤشر</th><th '+th+'>القيمة</th></tr>'
-    +'<tr><td '+td+'>عدد المشاركين</td><td '+td+'>'+st.n+'</td><td '+td+'>عدد الدرجة النهائية</td><td '+td+'>'+st.full+'</td></tr>'
-    +'<tr><td '+td+'>أعلى درجة</td><td '+td+'>'+st.high+'</td><td '+td+'>أقل درجة</td><td '+td+'>'+st.low+'</td></tr>'
-    +'<tr><td '+td+'>المتوسط الحسابي</td><td '+td+'>'+f(st.mean)+'</td><td '+td+'>الوسيط</td><td '+td+'>'+f(st.median)+'</td></tr>'
-    +'<tr><td '+td+'>الانحراف المعياري</td><td '+td+'>'+f(st.sd)+'</td><td '+td+'>نسبة النجاح العامة</td><td '+td+'>'+f(st.pass)+'%</td></tr></table>';
-  h+='<h3>توزيع مستويات الأداء</h3>'+barChart(st.levels.map((l,i)=>({label:l.name,value:l.count,display:l.count+' ('+f(l.pct)+'%)',color:["#3fa7a0","#c9a45c","#5b8db8","#c0392b"][i]})),st.n);
-  h+='<h2 style="color:#0f2a3d;border-bottom:3px solid #3fa7a0">ثانيًا: النتائج والترتيب العام</h2>';
-  h+='<table style="width:100%;border-collapse:collapse"><tr><th '+th+'>الترتيب</th><th '+th+'>اسم الطالب</th><th '+th+'>الفصل</th><th '+th+'>الدرجة</th><th '+th+'>النهائية</th><th '+th+'>النسبة</th><th '+th+'>المستوى</th><th '+th+'>إجابات صحيحة</th><th '+th+'>متوسط زمن الإجابة</th></tr>';
-  h+=st.ps.map(p=>'<tr><td '+td+'>'+p.rank+'</td><td '+td+'>'+esc(p.name)+'</td><td '+td+'>'+esc(rm.className||"—")+'</td><td '+td+'>'+(p.score||0)+'</td><td '+td+'>'+st.maxScore+'</td><td '+td+'>'+f(p.pct)+'%</td><td '+td+'>'+p.level+'</td><td '+td+'>'+'<span dir="ltr">'+p.correctCount+' / '+(rm.order||[]).length+'</span>'+'</td><td '+td+'>'+(p.avgTime===null?"غير متاح":f(p.avgTime)+" ث")+'</td></tr>').join("");
-  h+='</table><p>عند التعادل في الدرجة يتساوى الطلاب في الترتيب نفسه. '+(st.hasTimes?"متوسط زمن الإجابة محسوب من زمن تسجيل كل إجابة.":"زمن الإجابة غير متاح لهذه المسابقة (سُجّلت قبل إضافة قياس الزمن)؛ سيُسجَّل تلقائيًا في المسابقات القادمة.")+'</p>';
-  h+='<h3>مقارنة درجات الطلاب</h3>'+barChart(st.ps.map(p=>({label:p.name,value:p.score||0,display:(p.score||0)+" ("+f(p.pct)+"%)"})),st.maxScore);
-  h+='<h2 style="color:#0f2a3d;border-bottom:3px solid #3fa7a0">ثالثًا: تحليل الأسئلة والمهارات</h2>';
+  h+='<div style="background:#0f2a3d;color:#fff;border-bottom:6px solid #c9a45c;border-radius:14px;padding:24px;text-align:center"><div style="color:#c9a45c;font-size:17px">مدارس الرواد العالمية</div><h1 style="font-size:27px;margin:10px 0">تقرير نتائج المسابقة المباشرة</h1><p>'+esc(gradeTitle(rm.grade))+' — فصل '+esc(rm.className||"بدون تحديد")+' — '+esc(lessons)+'</p><p>تاريخ التنفيذ: '+esc(when)+'</p><p style="color:#7fd1c8;font-weight:bold">إعداد أ/ السيد حمدي</p></div>';
+  h+='<p style="font-size:16px"><b>عدد الطلاب:</b> '+st.n+' &nbsp; <b>المتوسط:</b> '+f(st.mean)+' من '+st.maxScore+' &nbsp; <b>نسبة النجاح (60% فأكثر):</b> '+f(st.pass)+'%</p>';
+  h+='<h2 style="color:#0f2a3d;border-bottom:3px solid #3fa7a0">ترتيب الطلاب</h2>';
+  h+='<table style="width:100%;border-collapse:collapse"><tr><th '+th+'>الترتيب</th><th '+th+'>اسم الطالب</th><th '+th+'>النقاط</th><th '+th+'>النسبة</th><th '+th+'>المستوى</th></tr>';
+  h+=st.ps.length?st.ps.map(p=>'<tr><td '+td+'>'+p.rank+'</td><td '+td+'>'+esc(p.name)+'</td><td '+td+'><span dir="ltr">'+(p.score||0)+' / '+st.maxScore+'</span></td><td '+td+'>'+f(p.pct)+'%</td><td '+td+'>'+p.level+'</td></tr>').join(""):'<tr><td '+td+' colspan="5">لا يوجد طلاب مسجلون.</td></tr>';
+  h+='</table>';
+  h+='<h2 style="color:#0f2a3d;border-bottom:3px solid #3fa7a0">إتقان كل مهارة/درس</h2>';
   if(st.hasAnswers){
-    h+='<table style="width:100%;border-collapse:collapse"><tr><th '+th+'>السؤال</th><th '+th+'>الدرس</th><th '+th+'>صحيحة</th><th '+th+'>خاطئة</th><th '+th+'>بلا إجابة</th><th '+th+'>نسبة الصحيحة</th><th '+th+'>متوسط الزمن</th></tr>';
-    h+=st.questions.map(q=>'<tr><td '+td+'>'+q.qi+'</td><td '+td+'>'+esc(q.lesson)+'</td><td '+td+'>'+q.correct+'</td><td '+td+'>'+q.wrong+'</td><td '+td+'>'+q.noAns+'</td><td '+td+'>'+f(q.correctPct)+'%</td><td '+td+'>'+(q.avgTime===null?"غير متاح":f(q.avgTime)+" ث")+'</td></tr>').join("")+'</table>';
-    h+='<h3>نسبة الإجابات الصحيحة لكل سؤال</h3>'+barChart(st.questions.map(q=>({label:"السؤال "+q.qi,value:q.correctPct,display:f(q.correctPct)+"%",color:q.correctPct>=75?"#3fa7a0":q.correctPct>=50?"#c9a45c":"#c0392b"})),100);
-    h+='<h3>إتقان الدروس/المهارات (نسبة الإجابات الصحيحة)</h3>'+barChart(st.lessons.map(l=>({label:l.name,value:l.pct,display:f(l.pct)+"%"})),100);
-    h+='<p><b>أسهل سؤال:</b> السؤال '+easiest.qi+' بنسبة إجابات صحيحة '+f(easiest.correctPct)+'%. <b>أصعب سؤال:</b> السؤال '+hardest.qi+' بنسبة '+f(hardest.correctPct)+'%، ويُنصح بمراجعة مفهومه وإعادة شرحه بأمثلة إضافية قبل المسابقة القادمة.</p>';
-    if(strong)h+='<p><b>نقطة القوة الأبرز:</b> '+esc(strong.name)+' بنسبة إتقان '+f(strong.pct)+'%. <b>المهارة الأحوج إلى دعم:</b> '+esc(weak.name)+' بنسبة '+f(weak.pct)+'%.</p>';
-  }else h+='<p>بيانات إجابات كل سؤال غير متاحة لهذه المسابقة، لذلك لا يمكن تحليل الأسئلة أو المهارات دون اختراع بيانات.</p>';
-  h+='<p>متوسط درجات كل فصل: غير منطبق هنا لأن هذه الغرفة لفصل واحد ('+esc(rm.className||"بدون تحديد")+')؛ المقارنة بين الفصول تتطلب جمع تقارير غرف متعددة.</p>';
-  h+='<h2 style="color:#0f2a3d;border-bottom:3px solid #3fa7a0">رابعًا: التفسير التربوي والتوصيات</h2>';
-  h+='<p>بلغت نسبة النجاح العامة '+f(st.pass)+'% بمتوسط '+f(st.mean)+' من '+st.maxScore+'، وعدد من يحتاجون إلى دعم '+support.length+' طالبًا، وعدد المتفوقين بمستوى ممتاز '+excel.length+' طالبًا. '+(st.sd>st.maxScore*0.2?"الانحراف المعياري مرتفع نسبيًا، ما يشير إلى تفاوت واضح بين مستويات الطلاب ويستدعي أنشطة متمايزة.":"التفاوت بين الدرجات محدود نسبيًا بحسب الانحراف المعياري.")+'</p>';
-  h+='<h3>الطلاب المتفوقون (برامج إثرائية)</h3><p>'+(excel.length?excel.map(p=>esc(p.name)).join("، "):"لا يوجد طالب بمستوى ممتاز في هذه المسابقة.")+'</p>';
-  h+='<h3>الطلاب الذين يحتاجون إلى دعم</h3><p>'+(support.length?support.map(p=>esc(p.name)).join("، "):"لا يوجد طالب دون 60% في هذه المسابقة.")+'</p>';
-  h+='<h3>خطة علاجية مقترحة</h3><ul><li>إعادة شرح مفهوم أصعب سؤال'+(hardest?" (السؤال "+hardest.qi+")":"")+' بأمثلة محلولة خطوة بخطوة، ثم تدريبات قصيرة متدرجة.</li><li>مجموعات دعم صغيرة للطلاب دون 60% مع متابعة فردية وإعادة قياس بمسابقة قصيرة.</li><li>واجب تدريبي مركز على المهارة الأضعف'+(weak?" ("+esc(weak.name)+")":"")+' مع تغذية راجعة فورية.</li></ul>';
-  h+='<h3>خطة إثرائية للمتفوقين</h3><ul><li>أسئلة تحدٍّ وتطبيق على نصوص جديدة، ودور «المعلم الصغير» لشرح الحلول للزملاء.</li><li>مسابقات سرعة ودقة إضافية ومهام بحثية لغوية قصيرة.</li></ul>';
-  h+='<h3>توصيات للمسابقة القادمة وللمعلم</h3><ul><li>تخصيص مراجعة سريعة قبل المسابقة للمهارة الأضعف، وزيادة عدد أسئلتها تدريجيًا.</li><li>متابعة زمن الإجابة مع الدقة معًا؛ فالدرجة هنا تجمع الصحة والسرعة.</li><li>مقارنة نتائج الفصول بجمع تقارير كل غرفة على حدة.</li></ul>';
-  h+='<div style="margin-top:26px;border-top:3px solid #c9a45c;padding-top:10px;text-align:center;color:#555">إعداد أ/ السيد حمدي — تقرير مولّد من نتائج المسابقة الفعلية المسجلة</div></div>';
+    h+='<table style="width:100%;border-collapse:collapse"><tr><th '+th+'>المهارة/الدرس</th><th '+th+'>نسبة الإتقان</th></tr>';
+    h+=st.lessons.map(l=>'<tr><td '+td+'>'+esc(l.name)+'</td><td '+td+'>'+f(l.pct)+'%</td></tr>').join("")+'</table>';
+    if(weak)h+='<p style="font-size:16px"><b>أضعف مهارة:</b> '+esc(weak.name)+' ('+f(weak.pct)+'%).<br><b>التوصية:</b> مراجعة مركزة قصيرة على '+esc(weak.name)+' قبل المسابقة القادمة.</p>';
+  }else h+='<p>بيانات الإجابات غير متاحة لهذه المسابقة.</p>';
+  h+='<div style="margin-top:22px;border-top:3px solid #c9a45c;padding-top:10px;text-align:center;color:#555">إعداد أ/ السيد حمدي</div></div>';
   return h;
 }
-function downloadReportCSV(){
+function buildReportCSV(){
   const st=reportStats(room);
-  const rows=[["الترتيب","اسم الطالب","الفصل","الدرجة","الدرجة النهائية","النسبة المئوية","مستوى الأداء","إجابات صحيحة","متوسط زمن الإجابة بالثواني"]];
-  st.ps.forEach(p=>rows.push([p.rank,p.name,room.className||"",p.score||0,st.maxScore,p.pct.toFixed(1),p.level,p.correctCount,p.avgTime===null?"غير متاح":p.avgTime.toFixed(1)]));
-  const csv="\ufeff"+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const rows=[["الترتيب","اسم الطالب","النقاط","الدرجة النهائية","النسبة المئوية","المستوى"]];
+  st.ps.forEach(p=>rows.push([p.rank,p.name,p.score||0,st.maxScore,p.pct.toFixed(1),p.level]));
+  rows.push([],["المتوسط",st.mean.toFixed(1)],["نسبة النجاح (60% فأكثر)",st.pass.toFixed(1)+"%"],[],["إتقان كل مهارة/درس","نسبة الإتقان"]);
+  if(st.hasAnswers)st.lessons.forEach(l=>rows.push([l.name,l.pct.toFixed(1)+"%"]));
+  else rows.push(["بيانات الإجابات غير متاحة",""]);
+  const weak=st.hasAnswers?st.lessons.slice().sort((a,b)=>a.pct-b.pct)[0]:null;
+  if(weak)rows.push([],["أضعف مهارة",weak.name+" ("+weak.pct.toFixed(1)+"%)"],["التوصية","مراجعة مركزة قصيرة على "+weak.name+" قبل المسابقة القادمة"]);
+  return "\ufeff"+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+}
+function downloadReportCSV(){
   const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.href=URL.createObjectURL(new Blob([buildReportCSV()],{type:"text/csv;charset=utf-8"}));
   a.download="تقرير-المسابقة-"+(room.className||"")+".csv";a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
@@ -574,10 +627,10 @@ async function downloadReportPDF(){
     const blob=await makeReportPDFBlob();
     const a=document.createElement("a");
     a.href=URL.createObjectURL(blob);
-    a.download="التقرير-الإحصائي-للمسابقة-"+(room.className||"")+".pdf";a.click();
+    a.download="تقرير-المسابقة-"+(room.className||"")+".pdf";a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   }catch(e){alert("تعذر توليد PDF الآن؛ تحقق من الاتصال بالإنترنت وحاول مجددًا.");}
-  if(btn){btn.disabled=false;btn.textContent="📄 تنزيل التقرير الإحصائي PDF";}
+  if(btn){btn.disabled=false;btn.textContent="📄 تنزيل التقرير PDF";}
 }
 
 /* ===== وضع التجربة: معلم + طلاب وهميون ===== */
