@@ -155,7 +155,7 @@ let mode = null;           // 'teacher' | 'student' | 'demo'
 let room = null;           // حالة الغرفة الحالية
 let myId = null, myName = "";
 let db = null, roomRef = null;
-let tick = null, answeredThis = false, lastStateKey = "";
+let tick = null, answeredThis = false, attemptsThis = 0, firstWrongChoice = null, lastStateKey = "";
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function show(id){["home","pinCard","setup","join","lobby","play","board"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);}
@@ -405,25 +405,50 @@ function sendReportOnce(){
   return true;
 }
 
-/* ===== إجابة الطالب ===== */
+/* ===== إجابة الطالب: محاولة ثانية عند الخطأ ===== */
+function saveStudentAnswer(ans){
+  if(!roomRef)return;
+  const me=room.players[myId]||{score:0,answers:{}};
+  const newAnswers=Object.assign({},me.answers||{});
+  newAnswers[room.qIndex]=ans;
+  roomRef.child("players/"+myId).update({name:myName||playerName(me),deviceId:getDeviceId()});
+  roomRef.child("players/"+myId+"/answers/"+room.qIndex).set(ans);
+  roomRef.child("players/"+myId+"/score").set(scoreFromAnswers(newAnswers,(room.order||[]).length));
+}
 function answer(pos){
   if(answeredThis||!room||room.state!=="question")return;
-  answeredThis=true;
   const item=room.order[room.qIndex], {q}=questionOf(room.grade,item);
   const chosen=item.perm[pos], correct=(chosen===q.a);
   const remain=room.qStart+room.duration-Date.now();
-  const pts=pointsFor(correct,remain,room.duration);
-  document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
-  $("studentNote").textContent="✅ سُجّلت إجابتك. انتظر إظهار النتيجة…";
-  if(roomRef){
-    const me=room.players[myId]||{score:0,answers:{}};
-    if(me.answers&&me.answers[room.qIndex])return; /* أجاب هذا السؤال من قبل: لا تُحسب النقاط مرتين */
-    const newAnswers=Object.assign({},me.answers||{});
-    newAnswers[room.qIndex]={choice:chosen,correct:correct,points:pts,elapsedMs:Math.max(0,Date.now()-room.qStart)};
-    roomRef.child("players/"+myId).update({name:myName||playerName(me),deviceId:getDeviceId()});
-    roomRef.child("players/"+myId+"/answers/"+room.qIndex).set(newAnswers[room.qIndex]);
-    roomRef.child("players/"+myId+"/score").set(scoreFromAnswers(newAnswers,(room.order||[]).length));
+  const elapsedMs=Math.max(0,Date.now()-room.qStart);
+  const me=room.players[myId]||{score:0,answers:{}};
+  const prev=me.answers?me.answers[room.qIndex]:null;
+  if(prev&&prev.final!==false)return; /* إجابة نهائية سابقة: لا تُحسب النقاط مرتين */
+  if(prev&&prev.final===false&&prev.attempts>=1&&attemptsThis===0){
+    attemptsThis=1;firstWrongChoice=(prev.firstChoice!==undefined?prev.firstChoice:prev.choice);
   }
+  if(!correct&&attemptsThis===0){
+    /* خطأ أول: لا تظهر الإجابة الصحيحة، يُعطَّل الاختيار الخاطئ وتُمنح محاولة ثانية واحدة */
+    attemptsThis=1;firstWrongChoice=chosen;
+    document.querySelectorAll(".opt").forEach(b=>{
+      if(+b.dataset.oi===chosen){b.disabled=true;b.classList.add("wrong");}
+    });
+    $("studentNote").textContent="❌ ليست هذه الإجابة… عندك محاولة ثانية واحدة، فكّر جيدًا! 💪";
+    saveStudentAnswer({choice:chosen,firstChoice:chosen,correct:false,points:0,attempts:1,final:false,elapsedMs:elapsedMs});
+    return;
+  }
+  answeredThis=true;
+  const second=attemptsThis>=1;
+  const pts=correct?(second?Math.round(pointsFor(true,remain,room.duration)/2):pointsFor(true,remain,room.duration)):0;
+  document.querySelectorAll(".opt").forEach(b=>{
+    b.disabled=true;
+    if(second&&!correct&&+b.dataset.oi===q.a)b.classList.add("correct");
+    if(second&&!correct&&+b.dataset.oi===chosen)b.classList.add("wrong");
+  });
+  $("studentNote").textContent=correct
+    ?(second?"🎉 أحسنت في المحاولة الثانية! +"+pts+" نقطة":"✅ سُجّلت إجابتك. انتظر إظهار النتيجة…")
+    :"❌ انتهت المحاولتان. الإجابة الصحيحة مميزة بالأخضر، وانتظر إظهار النتيجة…";
+  saveStudentAnswer({choice:chosen,firstChoice:(firstWrongChoice===null?chosen:firstWrongChoice),correct:correct,points:Math.min(1000,pts),attempts:second?2:1,final:true,elapsedMs:elapsedMs});
 }
 
 /* ===== العرض ===== */
@@ -432,7 +457,8 @@ function playersList(){
   return playersFrom(room).sort((a,b)=>(b.score||0)-(a.score||0));
 }
 function answeredCount(){
-  return playersList().filter(p=>p.answers&&p.answers[room.qIndex]).length;
+  /* المحاولة الأولى الخاطئة ليست إجابة نهائية، فلا تُنهي السؤال قبل المحاولة الثانية */
+  return playersList().filter(p=>{const a=p.answers?p.answers[room.qIndex]:null;return a&&a.final!==false;}).length;
 }
 function render(){
   if(!room)return;
@@ -487,7 +513,22 @@ function buildQuestion(){
   });
   $("why").classList.add("hidden");$("miniBoard").innerHTML="";
   $("teacherPlayBtns").classList.toggle("hidden",mode==="student");
-  $("studentNote").textContent=mode==="student"?"اختر إجابتك بسرعة — النقاط تزيد كلما أسرعت ⚡":"";
+  attemptsThis=0;firstWrongChoice=null;
+  let note=mode==="student"?"اختر إجابتك بسرعة — النقاط تزيد كلما أسرعت ⚡":"";
+  if(mode==="student"&&room.state==="question"){
+    const me=room.players[myId], prev=me&&me.answers?me.answers[room.qIndex]:null;
+    if(prev&&prev.final===false&&prev.attempts>=1){
+      /* استعادة المحاولة الثانية بعد تحديث الصفحة أو إعادة الدخول */
+      attemptsThis=1;firstWrongChoice=(prev.firstChoice!==undefined?prev.firstChoice:prev.choice);
+      document.querySelectorAll(".opt").forEach(b=>{if(+b.dataset.oi===firstWrongChoice){b.disabled=true;b.classList.add("wrong");}});
+      note="❌ ليست هذه الإجابة… عندك محاولة ثانية واحدة، فكّر جيدًا! 💪";
+    }else if(prev){
+      answeredThis=true;
+      document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+      note="✅ سُجّلت إجابتك. انتظر إظهار النتيجة…";
+    }
+  }
+  $("studentNote").textContent=note;
 }
 function updatePlay(){
   const item=room.order[room.qIndex], {q}=questionOf(room.grade,item);
@@ -526,6 +567,9 @@ function startTick(){
     if(remain<=0&&mode==="student"&&!answeredThis){
       answeredThis=true;
       document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+      if(attemptsThis>=1&&firstWrongChoice!==null){
+        saveStudentAnswer({choice:firstWrongChoice,firstChoice:firstWrongChoice,correct:false,points:0,attempts:1,final:true,elapsedMs:room.duration});
+      }
       $("studentNote").textContent="⏰ انتهى الوقت! انتظر إظهار النتيجة…";
     }
   },200);

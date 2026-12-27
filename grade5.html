@@ -306,9 +306,9 @@ const LESSONS = [{"key": "fael", "title": "رَفْعُ الْفَاعِلِ ب�
 const AR = "٠١٢٣٤٥٦٧٨٩";
 const LETTERS = ["أ","ب","ج","د"];
 let currentMode = "all", queue = [], pIdx = 0, qIdx = 0, answered = 0, totalQ = 0;
-let score = 0, perLesson = {}, currentOpts = [], locked = false;
+let score = 0, perLesson = {}, currentOpts = [], locked = false, attempts = 0;
 let streak = 0, bestStreak = 0, wrongList = [], studentName = "", lastResult = null;
-function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[d];});}
+function ar(n){return String(n).replace(".", "٫").replace(/[0-9]/g,function(d){return AR[d];});}
 function $(id){return document.getElementById(id);}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function show(id){["home","intro","quiz","result"].forEach(function(s){$(s).classList.toggle("hidden", s!==id);});
@@ -346,7 +346,7 @@ function beginQuestions(){ qIdx = 0; show("quiz"); showQuestion(); }
 function showQuestion(){
   const p = curLesson();
   const item = p.questions[qIdx];
-  locked = false;
+  locked = false; attempts = 0;
   $("lessonTag").textContent = p.icon + " " + p.title;
   $("qNow").textContent = ar(answered + 1);
   $("qTotal").textContent = ar(totalQ);
@@ -368,12 +368,21 @@ function showQuestion(){
 }
 function answer(oi, btn){
   if (locked) return;
-  locked = true;
   const p = curLesson();
   const item = p.questions[qIdx];
   const good = (oi === item.a);
+  if (!good && attempts === 0) {
+    attempts = 1;
+    btn.disabled = true;
+    btn.classList.add("wrong");
+    const fb0 = $("feedback");
+    fb0.className = "feedback show bad";
+    fb0.innerHTML = '<p class="verdict bad">💪 لَا بَأْسَ! عِنْدَكَ مُحَاوَلَةٌ ثَانِيَةٌ وَاحِدَةٌ، فَكِّرْ جَيِّدًا!</p>';
+    return;
+  }
+  locked = true;
   answered++;
-  if (good) { score++; perLesson[p.key]++; streak++; if (streak > bestStreak) bestStreak = streak; }
+  if (good) { const pts = attempts ? 0.5 : 1; score += pts; perLesson[p.key] += pts; streak++; if (streak > bestStreak) bestStreak = streak; }
   else { streak = 0; wrongList.push({lesson: p.title, q: item.q, correct: item.opts[item.a], why: item.why}); }
   $("streakNow").textContent = ar(streak);
   const opts = $("options").children;
@@ -387,7 +396,7 @@ function answer(oi, btn){
   const fb = $("feedback");
   fb.className = "feedback show " + (good ? "good" : "bad");
   fb.innerHTML = '<p class="verdict ' + (good ? "good" : "bad") + '">' +
-    (good ? "🎉 أَحْسَنْتَ! إِجَابَةٌ صَحِيحَةٌ" : "💡 لَا بَأْسَ! الْإِجَابَةُ الصَّحِيحَةُ مُظَلَّلَةٌ بِالْأَخْضَرِ") +
+    (good ? (attempts ? "🎉 أَحْسَنْتَ! إِجَابَةٌ صَحِيحَةٌ فِي الْمُحَاوَلَةِ الثَّانِيَةِ (نِصْفُ دَرَجَةٍ)" : "🎉 أَحْسَنْتَ! إِجَابَةٌ صَحِيحَةٌ") : "💡 لَا بَأْسَ! الْإِجَابَةُ الصَّحِيحَةُ مُظَلَّلَةٌ بِالْأَخْضَرِ") +
     "</p><p>" + item.why + "</p>";
   const lastQ = (qIdx === p.questions.length - 1);
   const lastP = (pIdx === queue.length - 1);
