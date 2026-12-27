@@ -161,7 +161,9 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function show(id){["home","pinCard","setup","join","lobby","play","board"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);}
 function goHome(){cleanup();show("home");}
 function cleanup(){if(tick)clearInterval(tick);tick=null;if(roomRef){roomRef.off();roomRef=null;}room=null;mode=null;lastStateKey="";}
-function pointsFor(correct,remainMs,totalMs){return correct?500+Math.round(500*Math.max(0,remainMs)/totalMs):0;}
+function pointsFor(correct,remainMs,totalMs){return correct?Math.min(1000,500+Math.round(500*Math.min(totalMs,Math.max(0,remainMs))/totalMs)):0;}
+/* النقاط تُحسب دائمًا من الإجابات: كل سؤال مرة واحدة وبحد أقصى 1000، فلا تتجاوز 1000×عدد الأسئلة أبدًا */
+function scoreFromAnswers(answers,maxQ){let t=0;for(const [qi,a] of Object.entries(answers||{})){const i=Number(qi);if(!Number.isInteger(i)||i<0||(maxQ&&i>=maxQ))continue;t+=Math.min(1000,Math.max(0,(a&&a.points)||0));}return maxQ?Math.min(t,maxQ*1000):t;}
 function gradeTitle(g){return g==="g5"?"الصف الخامس":"الصف الرابع";}
 
 /* ===== هوية ثابتة للطالب ومنع تكرار الاسم ===== */
@@ -183,7 +185,7 @@ function saveStudentId(code,name,id){
 }
 /* دمج السجلات المكررة للطالب نفسه: نفس الجهاز+الاسم، أو سجلات قديمة بلا جهاز بنفس الاسم.
    طالبان بنفس الاسم على جهازين مختلفين يبقيان منفصلين لأن لكل منهما deviceId. */
-function dedupePlayers(list){
+function dedupePlayers(list,maxQ){
   const byKey=new Map();
   for(const pl of list){
     const nm=normalizeName(pl.name);
@@ -196,21 +198,23 @@ function dedupePlayers(list){
     for(const [qi,a] of Object.entries(pl.answers||{})){
       if(!mergedAnswers[qi]||((a&&a.points)||0)>((mergedAnswers[qi]&&mergedAnswers[qi].points)||0))mergedAnswers[qi]=a;
     }
-    const answerPoints=Object.values(mergedAnswers).reduce((t,a)=>t+((a&&a.points)||0),0);
+    const answerPoints=scoreFromAnswers(mergedAnswers,maxQ);
     const keep=(pl.score||0)>(cur.score||0)?pl:cur;
     byKey.set(key,Object.assign({},keep,{
       id:keep.id===myId||cur.id===myId?myId:keep.id,
       name:playerName(keep),deviceId:keep.deviceId||cur.deviceId||pl.deviceId,
       answers:mergedAnswers,
-      score:Math.max(cur.score||0,pl.score||0,answerPoints)
+      score:answerPoints
     }));
   }
   return [...byKey.values()];
 }
 function playersFrom(rm){
+  const maxQ=((rm&&rm.order)||[]).length||0;
   return dedupePlayers(Object.keys((rm&&rm.players)||{}).map(id=>{
-    const pl=Object.assign({id:id},rm.players[id]);pl.name=playerName(pl);return pl;
-  }));
+    const pl=Object.assign({id:id},rm.players[id]);pl.name=playerName(pl);
+    pl.score=scoreFromAnswers(pl.answers,maxQ);return pl;
+  }),maxQ);
 }
 
 $("cfgNote").textContent = configured ? "✅ متصل بـ Firebase — الغرف المباشرة جاهزة." :
@@ -412,10 +416,13 @@ function answer(pos){
   document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
   $("studentNote").textContent="✅ سُجّلت إجابتك. انتظر إظهار النتيجة…";
   if(roomRef){
-    const me=room.players[myId]||{score:0};
+    const me=room.players[myId]||{score:0,answers:{}};
+    if(me.answers&&me.answers[room.qIndex])return; /* أجاب هذا السؤال من قبل: لا تُحسب النقاط مرتين */
+    const newAnswers=Object.assign({},me.answers||{});
+    newAnswers[room.qIndex]={choice:chosen,correct:correct,points:pts,elapsedMs:Math.max(0,Date.now()-room.qStart)};
     roomRef.child("players/"+myId).update({name:myName||playerName(me),deviceId:getDeviceId()});
-    roomRef.child("players/"+myId+"/answers/"+room.qIndex).set({choice:chosen,correct:correct,points:pts,elapsedMs:Math.max(0,Date.now()-room.qStart)});
-    roomRef.child("players/"+myId+"/score").set((me.score||0)+pts);
+    roomRef.child("players/"+myId+"/answers/"+room.qIndex).set(newAnswers[room.qIndex]);
+    roomRef.child("players/"+myId+"/score").set(scoreFromAnswers(newAnswers,(room.order||[]).length));
   }
 }
 
@@ -672,8 +679,9 @@ function demoReact(){
       const correct=Math.random()<skill;
       const choice=correct?q.a:(q.a+1+Math.floor(Math.random()*3))%4;
       const pts=pointsFor(correct,room.qStart+room.duration-Date.now(),room.duration);
+      if(room.players[id].answers[room.qIndex])return;
       room.players[id].answers[room.qIndex]={choice:choice,correct:correct,points:pts,elapsedMs:Math.round(delay)};
-      room.players[id].score+=pts;
+      room.players[id].score=scoreFromAnswers(room.players[id].answers,(room.order||[]).length);
       render();
     },delay));
   });
