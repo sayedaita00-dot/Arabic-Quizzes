@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الْمُسَابَقَةُ الشَّامِلَةُ فِي لُغَتِي — الصَّفُّ الرَّابِعُ الِابْتِدَائِيُّ</title>
+<style>
+
+:root{--bg:#0f1720;--panel:#16222e;--panel2:#1b2a38;--ink:#eef2f4;--mut:#a9b7c2;--line:#2b3d4e;--gold:#c9a45c;--gold2:#e8c37a;--teal:#3fa7a0;--green:#35c759;--greenSoft:rgba(53,199,89,.16);--amber:#d9a441;--amberSoft:rgba(217,164,65,.14)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);overflow-x:hidden;
+ font-family:"Noto Naskh Arabic","Traditional Arabic","Amiri",serif;
+ background:
+  radial-gradient(1000px 520px at 85% -10%,#1d3347 0,transparent 55%),
+  radial-gradient(800px 460px at 8% 108%,rgba(63,167,160,.16),transparent 60%),
+  radial-gradient(700px 420px at 50% 115%,rgba(201,164,92,.10),transparent 60%),
+  var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+ background-image:radial-gradient(rgba(232,195,122,.55) 1px,transparent 1.6px),radial-gradient(rgba(63,167,160,.5) 1px,transparent 1.6px);
+ background-size:130px 130px,190px 190px;background-position:0 0,60px 80px;
+ animation:twinkle 7s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.28}to{opacity:.6}}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:26px 16px 44px}
+header{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;padding:30px 30px 26px;
+ background:linear-gradient(150deg,#182837,#121e29);box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(232,195,122,.14);
+ animation:enter .55s ease}
+header::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,transparent 30%,rgba(232,195,122,.10) 48%,transparent 62%);
+ background-size:250% 100%;animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
+header::after{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),var(--teal),transparent)}
+.kicker,.school{color:var(--gold);font-size:16px;letter-spacing:.4px;margin:0 0 6px;text-align:center;font-weight:700}
+h1{font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;font-weight:700;margin:0 0 8px;text-align:center;
+ font-size:clamp(28px,5.4vw,44px);line-height:1.45;color:var(--ink);
+ text-shadow:0 0 26px rgba(201,164,92,.35)}
+header p,.sub{margin:0 auto;color:var(--mut);font-size:clamp(16px,2.8vw,19px);line-height:1.95;max-width:720px;text-align:center}
+.bar{display:flex;gap:10px;align-items:center;margin:20px 0 12px;flex-wrap:wrap}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:16px;color:var(--mut);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.pill b{color:var(--gold2)}
+.progress{height:10px;background:#223447;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:1;min-width:150px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--teal));border-radius:999px;transition:width .6s ease;position:relative;box-shadow:0 0 16px rgba(63,167,160,.55)}
+.progress i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.4),transparent 55%)}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:2px 2px 14px}
+.dots span{width:11px;height:11px;border-radius:50%;background:#223447;border:1px solid var(--line);transition:all .35s}
+.dots span.done{background:var(--green);box-shadow:0 0 10px rgba(53,199,89,.6);transform:scale(1.15)}
+.dots span.miss{background:var(--amber)}
+.dots span.now{background:var(--gold);box-shadow:0 0 0 4px rgba(201,164,92,.22),0 0 14px rgba(201,164,92,.7);transform:scale(1.3)}
+.card,.result{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;
+ box-shadow:0 18px 44px rgba(0,0,0,.34),inset 0 1px 0 rgba(232,195,122,.10);animation:enter .45s ease}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.badge,.tag{display:inline-flex;align-items:center;gap:8px;color:var(--gold2);font-weight:700;font-size:16px;
+ padding:6px 18px;border-radius:999px;background:rgba(201,164,92,.10);border:1px solid rgba(201,164,92,.45);
+ box-shadow:0 0 18px rgba(201,164,92,.18)}
+.qnum{color:var(--mut);font-size:16px;margin-inline-start:10px}
+.question{font-size:clamp(22px,4.2vw,30px);line-height:2;font-weight:700;margin:16px 0 20px}
+.options{display:grid;gap:12px}
+.opt{font:inherit;font-size:clamp(18px,3.4vw,22px);line-height:1.85;text-align:right;background:var(--panel2);color:var(--ink);
+ border:1px solid var(--line);border-radius:14px;padding:13px 18px;cursor:pointer;width:100%;
+ transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--teal);box-shadow:0 10px 24px rgba(0,0,0,.3),0 0 16px rgba(63,167,160,.25)}
+.opt:disabled{cursor:default}
+.opt .letter{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(201,164,92,.5);
+ color:var(--gold);margin-inline-end:10px;font-size:16px;vertical-align:middle;background:rgba(201,164,92,.08)}
+.opt.correct{background:var(--greenSoft);border-color:var(--green);
+ box-shadow:0 0 0 3px rgba(53,199,89,.28),0 0 30px 6px rgba(53,199,89,.42);animation:glow 1.15s ease-in-out 3}
+.opt.correct .letter{background:var(--green);border-color:var(--green);color:#08130b;font-weight:700}
+@keyframes glow{0%,100%{box-shadow:0 0 0 3px rgba(53,199,89,.25),0 0 18px 3px rgba(53,199,89,.35)}50%{box-shadow:0 0 0 5px rgba(53,199,89,.38),0 0 38px 10px rgba(53,199,89,.58)}}
+.opt.wrong{background:var(--amberSoft);border-color:var(--amber);animation:nudge .45s ease}
+.opt.wrong .letter{background:var(--amber);border-color:var(--amber);color:#171106;font-weight:700}
+@keyframes nudge{0%,100%{transform:none}25%{transform:translateX(4px)}75%{transform:translateX(-4px)}}
+.feedback{display:none;margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:#121e29;line-height:1.95;font-size:18px}
+.feedback.show{display:block;animation:enter .4s ease}
+.feedback.good{border-color:rgba(53,199,89,.55);box-shadow:0 0 22px rgba(53,199,89,.16)}
+.feedback.bad{border-color:rgba(217,164,65,.55);box-shadow:0 0 22px rgba(217,164,65,.14)}
+.feedback .verdict,.feedback b.title{font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;font-size:20px;margin:0 0 4px}
+.feedback .verdict.good{color:#7ee2a0}.feedback .verdict.bad{color:#e8c37a}
+.feedback p{margin:0;color:var(--mut)}
+.actions,.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn,.next,.btn-again,.btn-home,.allbtn{font:inherit;font-size:18px;border-radius:12px;padding:11px 28px;cursor:pointer;
+ border:1px solid var(--teal);background:linear-gradient(135deg,#48b8b0,var(--teal));color:#07151a;font-weight:700;
+ box-shadow:0 10px 26px rgba(63,167,160,.35);transition:transform .15s,box-shadow .15s,opacity .15s}
+.btn:hover,.next:hover,.btn-again:hover,.btn-home:hover,.allbtn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(63,167,160,.45)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);font-weight:400;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.intro{font-size:19px;line-height:2.05;color:var(--mut);margin:0}
+.intro b{color:var(--gold2)}
+.toggles{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:var(--mut);font-size:16px}
+.toggles label{display:flex;gap:8px;align-items:center;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--teal)}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:22px 0 6px}
+.lesson-card,.lesson{font:inherit;text-align:right;cursor:pointer;border:1px solid var(--line);border-radius:18px;
+ padding:24px 22px;color:var(--ink);position:relative;overflow:hidden;background:linear-gradient(150deg,var(--panel2),#121e29);
+ box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .2s,border-color .2s,box-shadow .2s;animation:enter .5s ease}
+.lesson-card::before,.lesson::before{content:"";position:absolute;top:0;right:0;left:0;height:4px;background:var(--acc,linear-gradient(90deg,var(--gold),var(--teal)))}
+.lesson-card:hover,.lesson:hover{transform:translateY(-5px);border-color:rgba(201,164,92,.6);box-shadow:0 24px 48px rgba(0,0,0,.45),0 0 26px rgba(201,164,92,.18)}
+.lesson-card .ico,.lesson .icon{font-size:42px;display:block;margin-bottom:8px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.lesson-card h3,.lesson h2{margin:0 0 4px;font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;font-size:21px;line-height:1.7;color:var(--ink)}
+.lesson-card p,.lesson p{margin:0;font-size:16px;line-height:1.9;color:var(--mut)}
+.lesson-card .count{position:absolute;top:16px;left:16px;background:rgba(201,164,92,.14);border:1px solid rgba(201,164,92,.45);
+ color:var(--gold2);border-radius:999px;padding:2px 13px;font-size:14.5px;font-weight:700}
+.result{text-align:center}
+.trophy{font-size:86px;line-height:1.25;display:block;animation:bounce 1.6s ease-in-out infinite;filter:drop-shadow(0 14px 26px rgba(201,164,92,.5))}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+.stars{font-size:44px;letter-spacing:8px;line-height:1.4}
+.stars .on{color:var(--gold2);text-shadow:0 0 18px rgba(232,195,122,.8);display:inline-block;animation:starpop .6s ease backwards}
+.stars .off{color:#2b3d4e}
+@keyframes starpop{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:scale(1);opacity:1}}
+.big-score,.score{font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;font-size:clamp(34px,7vw,52px);margin:4px 0;color:var(--gold2);text-shadow:0 0 24px rgba(201,164,92,.45)}
+.cheer,.result p{font-size:20px;line-height:2;color:var(--mut);margin:0 auto;max-width:580px}
+.result h2{font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;font-size:clamp(26px,5vw,36px);line-height:1.6;margin:6px 0}
+.breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:24px 0 4px;text-align:right}
+.stat{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:18px;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.3)}
+.stat .num{font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;font-size:32px;color:var(--gold)}
+.stat .lbl{color:var(--mut);margin-top:4px;line-height:1.8;font-size:16px}
+.teacher-congrats{font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;font-size:20px;font-weight:700;color:var(--gold2);text-shadow:0 0 18px rgba(201,164,92,.4);margin:10px 0 4px;line-height:2}
+footer{text-align:center;margin-top:28px;color:var(--mut);font-size:18px;line-height:2}
+footer .sig{font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;font-size:21px;color:var(--gold2);font-weight:700;text-shadow:0 0 18px rgba(201,164,92,.4)}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+.hidden{display:none!important}
+@media(max-width:640px){.card,.result{padding:22px 18px}header{padding:24px 18px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.lessons{grid-template-columns:1fr 1fr}
+@media(max-width:640px){.lessons{grid-template-columns:1fr}}
+.lesson{text-align:center}
+.lesson.green{--acc:linear-gradient(90deg,#43a047,#ef6c00)}
+.lesson.purple{--acc:linear-gradient(90deg,#8e24aa,#ec407a)}
+.allbtn{display:block;width:100%;margin-top:16px;font-size:clamp(20px,4vw,24px);padding:15px;border-radius:14px}
+body.theme-purple .progress i{background:linear-gradient(90deg,#ba68c8,#f06292)}
+body.theme-purple .badge,body.theme-purple .tag{color:#f8bbd0;border-color:rgba(240,98,146,.5);background:rgba(142,36,170,.16)}
+.next{display:none;margin-top:20px}
+.next.show{display:inline-block;animation:enter .4s ease}
+.btns{justify-content:center}
+.confetti{position:fixed;top:-14px;width:11px;height:16px;border-radius:3px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.85}}
+footer{color:var(--gold2);font-weight:700}
+
+
+.lessons{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.lesson{text-align:center}
+.lesson.c1{--acc:linear-gradient(90deg,#3fa7a0,#29b6f6)}
+.lesson.c2{--acc:linear-gradient(90deg,#c9a45c,#fb8c00)}
+.lesson.c3{--acc:linear-gradient(90deg,#8e24aa,#ec407a)}
+.lesson.c4{--acc:linear-gradient(90deg,#fdd835,#fb8c00)}
+.lesson.c5{--acc:linear-gradient(90deg,#43a047,#9ccc65)}
+.lesson.c6{--acc:linear-gradient(90deg,#ef5350,#ec407a)}
+.allbtn{display:block;width:100%;margin-top:16px;font-size:clamp(20px,4vw,24px);padding:15px;border-radius:14px}
+.next{display:none;margin-top:20px}
+.next.show{display:inline-block;animation:enter .4s ease}
+.btns{justify-content:center}
+.confetti{position:fixed;top:-14px;width:11px;height:16px;border-radius:3px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.85}}
+footer{color:var(--gold2);font-weight:700}
+.readiness{margin:22px auto 4px;max-width:760px;border:1px solid rgba(201,164,92,.5);background:#121e29;border-radius:16px;padding:20px 24px;line-height:2.05;font-size:19px;text-align:right}
+.readiness h3{font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;margin:0 0 6px;font-size:22px;color:var(--gold2);text-align:center}
+.readiness p{margin:0;color:var(--mut);max-width:none}
+.stat .bar2{height:9px;background:#223447;border-radius:999px;overflow:hidden;margin-top:10px}
+.stat .bar2 i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--teal))}
+.stat.weak{border-color:rgba(217,164,65,.65)}
+.stat .verdict2{font-size:15.5px;margin-top:8px;font-weight:700}
+.stat .verdict2.ok{color:#7ee2a0}
+.stat .verdict2.mid{color:#e8c37a}
+.stat .verdict2.low{color:#ef9a9a}
+
+
+.passage-card{text-align:right}
+.passage-card h2{font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;text-align:center;font-size:clamp(26px,5vw,36px);line-height:1.7;margin:10px 0 14px;color:var(--gold2);text-shadow:0 0 22px rgba(201,164,92,.4)}
+.passage-card .ico-big{font-size:64px;display:block;text-align:center;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5));animation:floaty 3s ease-in-out infinite}
+.passage-text{font-size:clamp(19px,3.6vw,23px);line-height:2.15;text-align:justify;color:var(--ink)}
+.passage-text p{margin:0 0 14px}
+.passage-text p:last-child{margin-bottom:0}
+.read-note{text-align:center;color:var(--mut);font-size:17px;line-height:1.9;margin:0 0 6px}
+.text-toggle{margin-top:16px}
+.passage-mini{display:none;margin-top:16px;border:1px solid rgba(201,164,92,.45);border-radius:14px;padding:18px 20px;background:#121e29}
+.passage-mini.show{display:block;animation:enter .4s ease}
+.passage-mini h3{font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;text-align:center;margin:0 0 10px;color:var(--gold2);font-size:22px;line-height:1.7}
+.passage-mini .passage-text{font-size:clamp(17px,3.2vw,20px);line-height:2.05}
+
+
+.name-box{margin:22px auto 4px;max-width:560px;text-align:center}
+.name-box label{display:block;font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;font-size:19px;color:var(--gold2);margin-bottom:8px}
+.name-box input{width:100%;font:inherit;font-size:21px;text-align:center;color:var(--ink);background:var(--panel);border:1px solid rgba(201,164,92,.55);border-radius:14px;padding:12px 16px;outline:none}
+.name-box input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(63,167,160,.3)}
+.passage-img{width:100%;max-height:340px;object-fit:cover;border-radius:16px;border:1px solid rgba(201,164,92,.5);margin:6px 0 14px;box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.streak-pill b{color:#ffb74d}
+.teacher{margin-top:26px}
+.teacher textarea{width:100%;min-height:130px;font:inherit;font-size:19px;line-height:1.9;color:var(--ink);background:#121e29;border:1px solid var(--line);border-radius:14px;padding:14px 16px;outline:none;resize:vertical}
+.teacher textarea:focus{border-color:var(--teal)}
+.wheel{margin:18px auto 6px;max-width:520px;text-align:center;border:2px dashed rgba(201,164,92,.6);border-radius:18px;padding:26px 16px;background:#121e29}
+.wheel .who{font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;font-size:clamp(28px,6vw,42px);color:var(--gold2);line-height:1.6;min-height:64px;text-shadow:0 0 22px rgba(201,164,92,.45)}
+.wheel .who.spin{animation:spinName .18s linear infinite}
+@keyframes spinName{0%{transform:translateY(-4px);opacity:.55}50%{transform:translateY(4px);opacity:1}100%{transform:translateY(-4px);opacity:.55}}
+.remain{color:var(--mut);font-size:16.5px;line-height:2;margin-top:10px}
+.remain b{color:var(--gold2)}
+.badges{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:20px 0 4px}
+.badge-award{border:1px solid rgba(201,164,92,.6);background:rgba(201,164,92,.10);border-radius:999px;padding:9px 20px;font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;font-size:18px;color:var(--gold2);box-shadow:0 0 20px rgba(201,164,92,.2);animation:starpop .6s ease backwards}
+.review{margin:22px auto 4px;max-width:760px;text-align:right}
+.review h3{font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;color:var(--gold2);text-align:center;font-size:22px;margin:0 0 12px}
+.review .item{border:1px solid rgba(217,164,65,.5);background:#121e29;border-radius:14px;padding:16px 20px;margin-bottom:12px;line-height:2;font-size:18px}
+.review .item .qq{font-weight:700}
+.review .item .aa{color:#7ee2a0;font-weight:700}
+.review .item .ww{color:var(--mut)}
+.cert-wrap{margin:26px auto 4px;max-width:760px}
+.cert-wrap canvas{width:100%;height:auto;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+
+.lesson.fael{--acc:linear-gradient(90deg,#3fa7a0,#fb8c00)}
+.lesson.hamza{--acc:linear-gradient(90deg,#8e24aa,#ec407a)}
+.lesson.ad{--acc:linear-gradient(90deg,#29b6f6,#43a047)}
+.rule-box{margin:16px auto 4px;max-width:760px;border:1px solid rgba(201,164,92,.55);background:#121e29;border-radius:16px;padding:20px 24px;line-height:2.1;font-size:clamp(18px,3.4vw,21px);text-align:right}
+.rule-box h3{font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;margin:0 0 6px;color:var(--gold2);text-align:center;font-size:22px}
+
+input.namein{font:inherit;font-size:20px;text-align:center;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 18px;width:min(420px,90%)}
+.cert-wrap img{max-width:100%;border-radius:16px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="school">مَدَارِسُ الرَّوَادِ الْعَالَمِيَّةُ</p>
+<h1>الْمُسَابَقَةُ الشَّامِلَةُ فِي لُغَتِي</h1>
+<p class="sub">الْوَحْدَةُ الْأُولَى: صِحَّتِي وَبِيئَتِي — الصَّفُّ الرَّابِعُ الِابْتِدَائِيُّ<br>تَرْكِيزٌ خَاصٌّ عَلَى نَصِّ الْفَهْمِ الْقِرَائِيِّ وَالْأُسْلُوبِ اللُّغَوِيِّ وَالْإِمْلَاءِ وَالْوَظِيفَةِ النَّحْوِيَّةِ</p>
+<p class="sig" style="text-align:center;margin-top:12px">إِعْدَادُ أ/ السَّيِّد حَمْدِي — 0500807426</p>
+</header>
+
+<div id="home">
+<div class="card intro" style="margin-top:20px;text-align:center">
+<p class="question" style="margin-top:0">أَهْلًا بِكَ يَا بَطَلُ! 🌟 اكْتُبِ اسْمَكَ ثُمَّ اخْتَرِ الدَّرْسَ أَوِ الْمُسَابَقَةَ الشَّامِلَةَ</p>
+<input class="namein" id="studentName" placeholder="اِكْتُبِ اسْمَكَ هُنَا">
+<p style="color:var(--mut);line-height:1.9">إِذَا أَخْطَأْتَ فِي الْمَرَّةِ الْأُولَى فَلَكَ مُحَاوَلَةٌ ثَانِيَةٌ بِنِصْفِ الدَّرَجَةِ، فَفَكِّرْ جَيِّدًا!</p>
+<div class="btns"><button class="allbtn" onclick="startQuiz('all')">🏆 الْمُسَابَقَةُ الشَّامِلَةُ — كُلُّ الدُّرُوسِ</button></div>
+</div>
+<div class="lessons" id="lessonGrid" style="margin-top:18px"></div>
+</div>
+
+<div id="quiz" class="hidden">
+<div class="bar">
+<span class="pill" id="pillLesson"></span>
+<span class="pill">السُّؤَالُ <b id="pillNum"></b></span>
+<span class="pill">النِّقَاطُ <b id="pillScore">0</b></span>
+<div class="progress"><i id="progFill"></i></div>
+</div>
+<div class="rule-box" id="ruleBox"></div>
+<div class="card" style="margin-top:16px">
+<span class="badge" id="qBadge"></span><span class="qnum" id="qNum"></span>
+<p class="question" id="qText"></p>
+<div class="options" id="options"></div>
+<div class="feedback" id="feedback"></div>
+<div class="btns"><button class="allbtn next" id="nextBtn" onclick="nextQ()">السُّؤَالُ التَّالِي ⬅</button>
+<button class="ghost" onclick="goHome()">الْعَوْدَةُ لِلدُّرُوسِ</button></div>
+</div>
+</div>
+
+<div id="result" class="hidden"></div>
+</div>
+
+<script>
+const SECTIONS=[{"key": "fahm", "title": "نَصُّ الْفَهْمِ الْقِرَائِيِّ: التَّصَحُّرُ وَأَثَرُهُ فِي الْبِيئَةِ", "icon": "🏜️", "desc": "تَرْكِيزٌ خَاصٌّ: فَهْمُ النَّصِّ وَأَفْكَارُهُ وَمُفْرَدَاتُهُ", "rule": "التَّصَحُّرُ تَحَوُّلُ الْأَرْضِ الْخِصْبَةِ إِلَى أَرْضٍ جَافَّةٍ قَاحِلَةٍ، وَمِنْ أَسْبَابِهِ قِلَّةُ الْأَمْطَارِ وَتَجْرِيفُ التُّرْبَةِ وَقَطْعُ الْأَشْجَارِ، وَنُقَاوِمُهُ بِالتَّشْجِيرِ وَحِمَايَةِ الْغِطَاءِ النَّبَاتِيِّ.", "questions": [{"q": "مَا الْمَقْصُودُ بِالتَّصَحُّرِ؟", "opts": ["تَحَوُّلُ الْأَرْضِ الْخِصْبَةِ إِلَى أَرْضٍ جَافَّةٍ قَاحِلَةٍ", "زِيَادَةُ الْأَمْطَارِ عَلَى الْأَرْضِ", "نُمُوُّ الْأَشْجَارِ فِي الْغَابَاتِ", "بِنَاءُ الْمُدُنِ الْجَدِيدَةِ"], "a": 0, "why": "التَّصَحُّرُ هُوَ تَحَوُّلُ الْأَرْضِ الْخِصْبَةِ إِلَى أَرْضٍ جَافَّةٍ قَاحِلَةٍ لَا تَصْلُحُ لِلزِّرَاعَةِ."}, {"q": "أَيٌّ مِمَّا يَأْتِي مِنْ أَسْبَابِ التَّصَحُّرِ؟", "opts": ["قِلَّةُ الْأَمْطَارِ وَارْتِفَاعُ دَرَجَاتِ الْحَرَارَةِ", "كَثْرَةُ الْأَشْجَارِ", "حِمَايَةُ التُّرْبَةِ", "زِرَاعَةُ النَّبَاتَاتِ"], "a": 0, "why": "قِلَّةُ الْأَمْطَارِ وَارْتِفَاعُ الْحَرَارَةِ مِنْ أَهَمِّ أَسْبَابِ التَّصَحُّرِ."}, {"q": "مَا مَعْنَى كَلِمَةِ «تَجْرِيفِ التُّرْبَةِ»؟", "opts": ["إِزَالَةُ الطَّبَقَةِ السَّطْحِيَّةِ الْخِصْبَةِ مِنَ التُّرْبَةِ", "زِرَاعَةُ التُّرْبَةِ بِالْبُذُورِ", "سَقْيُ التُّرْبَةِ بِالْمَاءِ", "حَرْثُ التُّرْبَةِ بِالْمِحْرَاثِ"], "a": 0, "why": "تَجْرِيفُ التُّرْبَةِ يَعْنِي إِزَالَةَ طَبَقَتِهَا السَّطْحِيَّةِ الْخِصْبَةِ بِفِعْلِ الرِّيَاحِ وَالْمِيَاهِ."}, {"q": "كَيْفَ نُقَاوِمُ مُشْكِلَةَ التَّصَحُّرِ؟", "opts": ["بِالتَّشْجِيرِ وَزِرَاعَةِ الْأَشْجَارِ وَحِمَايَةِ الْغِطَاءِ النَّبَاتِيِّ", "بِقَطْعِ الْأَشْجَارِ", "بِإِهْدَارِ الْمَاءِ", "بِتَجْرِيفِ التُّرْبَةِ"], "a": 0, "why": "نُقَاوِمُ التَّصَحُّرَ بِالتَّشْجِيرِ وَحِمَايَةِ الْغِطَاءِ النَّبَاتِيِّ وَتَرْشِيدِ اسْتِهْلَاكِ الْمَاءِ."}, {"q": "مَا أَثَرُ التَّصَحُّرِ فِي الْبِيئَةِ؟", "opts": ["فُقْدَانُ الْأَرْضِ خُصُوبَتَهَا وَقِلَّةُ النَّبَاتِ وَالْغِذَاءِ", "زِيَادَةُ الْخُضْرَةِ", "نَقَاءُ الْهَوَاءِ", "كَثْرَةُ الْأَمْطَارِ"], "a": 0, "why": "يُؤَدِّي التَّصَحُّرُ إِلَى فُقْدَانِ خُصُوبَةِ الْأَرْضِ وَتَنَاقُصِ النَّبَاتِ وَالْغِذَاءِ."}, {"q": "مَا ضِدُّ كَلِمَةِ «قَاحِلَةٍ»؟", "opts": ["خِصْبَةٌ", "جَافَّةٌ", "وَاسِعَةٌ", "بَعِيدَةٌ"], "a": 0, "why": "ضِدُّ «قَاحِلَةٍ» هُوَ «خِصْبَةٌ»؛ فَالْأَرْضُ الْخِصْبَةُ تَصْلُحُ لِلزِّرَاعَةِ."}, {"q": "لِمَاذَا تُعَدُّ الْأَشْجَارُ مُهِمَّةً فِي مُقَاوَمَةِ التَّصَحُّرِ؟", "opts": ["لِأَنَّهَا تُثَبِّتُ التُّرْبَةَ وَتَحْمِيهَا مِنَ الِانْجِرَافِ", "لِأَنَّهَا تَسْتَهْلِكُ الْمَاءَ كُلَّهُ", "لِأَنَّهَا تَمْنَعُ الْمَطَرَ", "لِأَنَّهَا تَزِيدُ الْحَرَارَةَ"], "a": 0, "why": "جُذُورُ الْأَشْجَارِ تُثَبِّتُ التُّرْبَةَ وَتَحْمِيهَا مِنَ الِانْجِرَافِ بِالرِّيَاحِ وَالْمِيَاهِ."}, {"q": "مَا الْفِكْرَةُ الرَّئِيسَةُ فِي نَصِّ «التَّصَحُّرِ وَأَثَرِهِ فِي الْبِيئَةِ»؟", "opts": ["أَسْبَابُ التَّصَحُّرِ وَآثَارُهُ وَسُبُلُ مُقَاوَمَتِهِ", "أَنْوَاعُ الْحَيَوَانَاتِ فِي الصَّحْرَاءِ", "طَرِيقَةُ صِنَاعَةِ الْخُبْزِ", "أَهَمِّيَّةُ الرِّيَاضَةِ لِلْجِسْمِ"], "a": 0, "why": "يَتَحَدَّثُ النَّصُّ عَنْ أَسْبَابِ التَّصَحُّرِ وَآثَارِهِ فِي الْبِيئَةِ وَكَيْفِيَّةِ التَّصَدِّي لَهُ."}, {"q": "مَا مُرَادِفُ كَلِمَةِ «التَّصَدِّي» فِي قَوْلِنَا: التَّصَدِّي لِمُشْكِلَةِ التَّصَحُّرِ؟", "opts": ["مُوَاجَهَةُ الْمُشْكِلَةِ وَمُعَالَجَتُهَا", "تَجَاهُلُ الْمُشْكِلَةِ", "زِيَادَةُ الْمُشْكِلَةِ", "الْهُرُوبُ مِنَ الْمُشْكِلَةِ"], "a": 0, "why": "التَّصَدِّي لِلْمُشْكِلَةِ يَعْنِي مُوَاجَهَتَهَا وَالْعَمَلَ عَلَى حَلِّهَا."}, {"q": "أَيُّ سُلُوكٍ مِمَّا يَأْتِي يُسَاعِدُ عَلَى حِمَايَةِ الْبِيئَةِ مِنَ التَّصَحُّرِ؟", "opts": ["زِرَاعَةُ شَجَرَةٍ وَالْعِنَايَةُ بِهَا", "قَطْعُ الْأَشْجَارِ لِلْحَطَبِ", "إِتْلَافُ النَّبَاتَاتِ", "تَرْكُ الْمَاءِ يَجْرِي دُونَ فَائِدَةٍ"], "a": 0, "why": "زِرَاعَةُ الْأَشْجَارِ وَالْعِنَايَةُ بِهَا مِنْ أَهَمِّ وَسَائِلِ حِمَايَةِ الْبِيئَةِ مِنَ التَّصَحُّرِ."}, {"q": "مَاذَا يَحْدُثُ لِلْحَيَوَانَاتِ عِنْدَمَا تَتَصَحَّرُ الْأَرْضُ؟", "opts": ["تَفْقِدُ غِذَاءَهَا وَمَأْوَاهَا", "تَزْدَادُ أَعْدَادُهَا", "تَجِدُ مَاءً أَكْثَرَ", "تَعِيشُ فِي رَاحَةٍ أَكْبَرَ"], "a": 0, "why": "عِنْدَ التَّصَحُّرِ تَفْقِدُ الْحَيَوَانَاتُ النَّبَاتَ الَّذِي تَتَغَذَّى عَلَيْهِ وَالْمَكَانَ الَّذِي تَعِيشُ فِيهِ."}, {"q": "مَا وَاجِبُنَا نَحْوَ بِيئَتِنَا كَمَا فَهِمْتَ مِنَ النَّصِّ؟", "opts": ["الْمُحَافَظَةُ عَلَى الْأَشْجَارِ وَالْمَاءِ وَالتُّرْبَةِ", "إِهْمَالُ الْبِيئَةِ", "قَطْعُ النَّبَاتَاتِ", "إِلْقَاءُ النُّفَايَاتِ فِي الْأَرْضِ"], "a": 0, "why": "وَاجِبُنَا الْمُحَافَظَةُ عَلَى الْأَشْجَارِ وَالْمَاءِ وَالتُّرْبَةِ لِحِمَايَةِ بِيئَتِنَا مِنَ التَّصَحُّرِ."}]}, {"key": "istima", "title": "نَصُّ الِاسْتِمَاعِ: نَاقِلُ الْأَمْرَاضِ", "icon": "🦟", "desc": "أَسْئِلَةٌ عَلَى مَوْضُوعِ النَّصِّ وَقِيَمِهِ الصِّحِّيَّةِ", "rule": "نَاقِلُ الْأَمْرَاضِ كَائِنٌ يَنْقُلُ الْجَرَاثِيمَ إِلَى الْإِنْسَانِ، وَمِنَ الْوِقَايَةِ مِنْهُ النَّظَافَةُ وَغَسْلُ الْيَدَيْنِ وَعَدَمُ تَرْكِ الْمَاءِ الرَّاكِدِ.", "questions": [{"q": "مَا الْمَقْصُودُ بِنَاقِلِ الْأَمْرَاضِ؟", "opts": ["كَائِنٌ يَنْقُلُ الْجَرَاثِيمَ وَالْأَمْرَاضَ إِلَى الْإِنْسَانِ", "طَبِيبٌ يُعَالِجُ الْمَرْضَى", "دَوَاءٌ يَشْفِي الْأَمْرَاضَ", "مَكَانٌ لِلْعِلَاجِ"], "a": 0, "why": "نَاقِلُ الْأَمْرَاضِ كَائِنٌ كَالذُّبَابِ وَالْبَعُوضِ يَنْقُلُ الْجَرَاثِيمَ إِلَى الْإِنْسَانِ."}, {"q": "أَيٌّ مِمَّا يَأْتِي يُعَدُّ مِنْ نَاقِلَاتِ الْأَمْرَاضِ؟", "opts": ["الذُّبَابُ وَالْبَعُوضُ", "الْفَرَاشَةُ وَالنَّحْلَةُ", "الْعَصَافِيرُ", "الْأَسْمَاكُ"], "a": 0, "why": "الذُّبَابُ وَالْبَعُوضُ مِنْ أَشْهَرِ نَاقِلَاتِ الْأَمْرَاضِ إِلَى الْإِنْسَانِ."}, {"q": "أَيْنَ يَتَكَاثَرُ الْبَعُوضُ غَالِبًا؟", "opts": ["فِي الْمَاءِ الرَّاكِدِ", "فِي الرَّمْلِ الْجَافِّ", "عَلَى الْأَشْجَارِ الْعَالِيَةِ", "فِي الْهَوَاءِ"], "a": 0, "why": "يَتَكَاثَرُ الْبَعُوضُ فِي الْمِيَاهِ الرَّاكِدَةِ كَالْبِرَكِ وَالْأَوَانِي الْمَكْشُوفَةِ."}, {"q": "كَيْفَ نَقِي أَنْفُسَنَا مِنَ الْأَمْرَاضِ الَّتِي يَنْقُلُهَا الذُّبَابُ؟", "opts": ["بِتَغْطِيَةِ الطَّعَامِ وَالنَّظَافَةِ", "بِتَرْكِ الطَّعَامِ مَكْشُوفًا", "بِإِلْقَاءِ النُّفَايَاتِ فِي الْبَيْتِ", "بِعَدَمِ غَسْلِ الْيَدَيْنِ"], "a": 0, "why": "تَغْطِيَةُ الطَّعَامِ وَالنَّظَافَةُ تَمْنَعَانِ الذُّبَابَ مِنْ نَقْلِ الْجَرَاثِيمِ إِلَى طَعَامِنَا."}, {"q": "مَتَى يَجِبُ أَنْ نَغْسِلَ أَيْدِيَنَا؟", "opts": ["قَبْلَ الْأَكْلِ وَبَعْدَ الْخُرُوجِ مِنَ الْحَمَّامِ", "مَرَّةً وَاحِدَةً فِي الْأُسْبُوعِ", "عِنْدَ النَّوْمِ فَقَطْ", "لَا نَحْتَاجُ إِلَى غَسْلِهَا"], "a": 0, "why": "غَسْلُ الْيَدَيْنِ بِالْمَاءِ وَالصَّابُونِ قَبْلَ الْأَكْلِ وَبَعْدَ الْحَمَّامِ يَقِينَا مِنَ الْجَرَاثِيمِ."}, {"q": "لِمَاذَا لَا نَتْرُكُ الْمَاءَ رَاكِدًا فِي الْأَوَانِي الْمَكْشُوفَةِ؟", "opts": ["لِأَنَّ الْبَعُوضَ يَتَكَاثَرُ فِيهِ", "لِأَنَّ الْمَاءَ يَتَبَخَّرُ", "لِأَنَّهُ يُصْبِحُ بَارِدًا", "لِأَنَّ الطُّيُورَ تَشْرَبُ مِنْهُ"], "a": 0, "why": "الْمَاءُ الرَّاكِدُ بِيئَةٌ مُنَاسِبَةٌ لِتَكَاثُرِ الْبَعُوضِ نَاقِلِ الْأَمْرَاضِ."}, {"q": "مَا أَهَمِّيَّةُ النَّظَافَةِ فِي حَيَاتِنَا؟", "opts": ["تَقِينَا مِنَ الْأَمْرَاضِ وَتُحَافِظُ عَلَى صِحَّتِنَا", "تُضَيِّعُ الْوَقْتَ", "لَا فَائِدَةَ مِنْهَا", "تَجْلِبُ الْحَشَرَاتِ"], "a": 0, "why": "النَّظَافَةُ تَقِينَا مِنَ الْجَرَاثِيمِ وَالْأَمْرَاضِ وَتُحَافِظُ عَلَى صِحَّتِنَا."}, {"q": "مَاذَا تَفْعَلُ إِذَا رَأَيْتَ ذُبَابًا عَلَى طَعَامِكَ؟", "opts": ["لَا آكُلُهُ وَأُخْبِرُ الْكِبَارَ", "آكُلُهُ بِسُرْعَةٍ", "أُغَطِّيهِ وَآكُلُهُ بَعْدَ قَلِيلٍ", "أُقَدِّمُهُ لِصَدِيقِي"], "a": 0, "why": "الطَّعَامُ الَّذِي وَقَفَ عَلَيْهِ الذُّبَابُ قَدْ يَحْمِلُ جَرَاثِيمَ، فَلَا نَأْكُلُهُ."}]}, {"key": "uslub", "title": "الْأُسْلُوبُ اللُّغَوِيُّ", "icon": "💬", "desc": "تَرْكِيزٌ خَاصٌّ: الِاسْتِفْهَامُ وَالتَّعَجُّبُ وَالنِّدَاءُ وَالنَّفْيُ وَالْأَمْرُ وَالنَّهْيُ", "rule": "أَدَوَاتُ الِاسْتِفْهَامِ: هَلْ، مَنْ، مَا، أَيْنَ، مَتَى، كَيْفَ، لِمَاذَا. وَأُسْلُوبُ التَّعَجُّبِ: مَا أَجْمَلَ...! وَالنِّدَاءُ بِـ«يَا»، وَالنَّهْيُ بِـ«لَا» النَّاهِيَةِ.", "questions": [{"q": "«أَيْنَ تَقَعُ الْمَدْرَسَةُ؟» مَا نَوْعُ هَذَا الْأُسْلُوبِ؟", "opts": ["أُسْلُوبُ اسْتِفْهَامٍ", "أُسْلُوبُ تَعَجُّبٍ", "أُسْلُوبُ نِدَاءٍ", "أُسْلُوبُ نَفْيٍ"], "a": 0, "why": "الْجُمْلَةُ تَسْأَلُ بِأَدَاةِ الِاسْتِفْهَامِ «أَيْنَ» وَتَنْتَهِي بِعَلَامَةِ الِاسْتِفْهَامِ (؟)."}, {"q": "أَيُّ أَدَاةٍ نَسْتَخْدِمُهَا لِلسُّؤَالِ عَنِ الْعَاقِلِ؟", "opts": ["مَنْ", "مَا", "أَيْنَ", "مَتَى"], "a": 0, "why": "نَسْأَلُ عَنِ الْعَاقِلِ بِـ«مَنْ»، مِثْلُ: مَنْ كَتَبَ الدَّرْسَ؟"}, {"q": "أَيُّ أَدَاةٍ نَسْتَخْدِمُهَا لِلسُّؤَالِ عَنِ الْمَكَانِ؟", "opts": ["أَيْنَ", "مَنْ", "كَيْفَ", "لِمَاذَا"], "a": 0, "why": "نَسْأَلُ عَنِ الْمَكَانِ بِـ«أَيْنَ»، مِثْلُ: أَيْنَ الْكِتَابُ؟"}, {"q": "«مَا أَجْمَلَ الرَّبِيعَ!» مَا نَوْعُ هَذَا الْأُسْلُوبِ؟", "opts": ["أُسْلُوبُ تَعَجُّبٍ", "أُسْلُوبُ اسْتِفْهَامٍ", "أُسْلُوبُ أَمْرٍ", "أُسْلُوبُ نَهْيٍ"], "a": 0, "why": "نَتَعَجَّبُ بِصِيغَةِ «مَا أَفْعَلَ...!» وَنَضَعُ عَلَامَةَ التَّعَجُّبِ (!)."}, {"q": "«يَا بُنَيَّ، حَافِظْ عَلَى نَظَافَتِكَ.» مَا الْأَدَاةُ الْمُسْتَخْدَمَةُ فِي النِّدَاءِ؟", "opts": ["يَا", "هَلْ", "مَا", "لَا"], "a": 0, "why": "أَدَاةُ النِّدَاءِ هِيَ «يَا»، وَنُخَاطِبُ بِهَا الْمُنَادَى."}, {"q": "«لَا تَقْطَعِ الْأَشْجَارَ.» مَا نَوْعُ هَذَا الْأُسْلُوبِ؟", "opts": ["أُسْلُوبُ نَهْيٍ", "أُسْلُوبُ أَمْرٍ", "أُسْلُوبُ تَعَجُّبٍ", "أُسْلُوبُ اسْتِفْهَامٍ"], "a": 0, "why": "«لَا» النَّاهِيَةُ تَدْخُلُ عَلَى الْفِعْلِ الْمُضَارِعِ لِلنَّهْيِ عَنِ الْفِعْلِ."}, {"q": "أَيُّ جُمْلَةٍ فِيهَا أُسْلُوبُ نَفْيٍ؟", "opts": ["لَمْ يَحْضُرِ الطَّالِبُ الْيَوْمَ", "حَضَرَ الطَّالِبُ الْيَوْمَ", "هَلْ حَضَرَ الطَّالِبُ؟", "مَا أَجْمَلَ الْحُضُورَ!"], "a": 0, "why": "«لَمْ» أَدَاةُ نَفْيٍ تَنْفِي حُدُوثَ الْفِعْلِ فِي الْمَاضِي."}, {"q": "«اِغْسِلْ يَدَيْكَ قَبْلَ الْأَكْلِ.» مَا نَوْعُ هَذَا الْأُسْلُوبِ؟", "opts": ["أُسْلُوبُ أَمْرٍ", "أُسْلُوبُ نَهْيٍ", "أُسْلُوبُ نِدَاءٍ", "أُسْلُوبُ نَفْيٍ"], "a": 0, "why": "الْجُمْلَةُ تَبْدَأُ بِفِعْلِ أَمْرٍ «اِغْسِلْ» لِطَلَبِ الْقِيَامِ بِالْفِعْلِ."}]}, {"key": "hamza1", "title": "الظَّاهِرَةُ الْإِمْلَائِيَّةُ: هَمْزَتَا الْقَطْعِ وَالْوَصْلِ", "icon": "✂️", "desc": "تَرْكِيزٌ خَاصٌّ عَلَى الْإِمْلَاءِ", "rule": "هَمْزَةُ الْقَطْعِ تُنْطَقُ وَتُكْتَبُ (أَ، إِ، أُ) مِثْلَ: أَكَلَ، إِلَى، أُسْتَاذٌ. وَهَمْزَةُ الْوَصْلِ تُكْتَبُ أَلِفًا بِلَا هَمْزَةٍ وَتُنْطَقُ فِي أَوَّلِ الْكَلَامِ فَقَطْ، مِثْلَ: اِسْمٌ، اِبْنٌ، الْمَدْرَسَةُ.", "questions": [{"q": "أَيُّ كَلِمَةٍ فِيهَا هَمْزَةُ قَطْعٍ؟", "opts": ["أَكَلَ", "اِسْمٌ", "اِبْنٌ", "الْكِتَابُ"], "a": 0, "why": "«أَكَلَ» هَمْزَتُهَا هَمْزَةُ قَطْعٍ تُنْطَقُ وَتُكْتَبُ فَوْقَ الْأَلِفِ."}, {"q": "أَيُّ كَلِمَةٍ فِيهَا هَمْزَةُ وَصْلٍ؟", "opts": ["اِسْتَغْفَرَ", "أَحْمَدُ", "إِلَى", "أُسْتَاذٌ"], "a": 0, "why": "«اِسْتَغْفَرَ» هَمْزَتُهَا هَمْزَةُ وَصْلٍ تُكْتَبُ أَلِفًا بِلَا هَمْزَةٍ."}, {"q": "مَا الْكِتَابَةُ الصَّحِيحَةُ؟", "opts": ["إِنَّ الْعِلْمَ نُورٌ", "اِنَّ الْعِلْمَ نُورٌ", "اَنَّ الْعِلْمَ نُورٌ", "أَنَّ الْعِلْمَ نُورٌ"], "a": 0, "why": "«إِنَّ» هَمْزَتُهَا هَمْزَةُ قَطْعٍ تُكْتَبُ تَحْتَ الْأَلِفِ."}, {"q": "هَمْزَةُ «ال» فِي كَلِمَةِ «الْمَدْرَسَةُ» هَمْزَةُ:", "opts": ["وَصْلٍ", "قَطْعٍ", "مُتَطَرِّفَةٌ", "مُتَوَسِّطَةٌ"], "a": 0, "why": "هَمْزَةُ «ال» التَّعْرِيفِ هَمْزَةُ وَصْلٍ، تُكْتَبُ أَلِفًا بِلَا هَمْزَةٍ."}, {"q": "أَيُّ كَلِمَةٍ هَمْزَتُهَا هَمْزَةُ قَطْعٍ؟", "opts": ["أُسْرَةٌ", "اِمْرَأَةٌ", "اِثْنَانِ", "اِبْنَةٌ"], "a": 0, "why": "«أُسْرَةٌ» هَمْزَتُهَا هَمْزَةُ قَطْعٍ، أَمَّا اِمْرَأَةٌ وَاِثْنَانِ وَاِبْنَةٌ فَهَمْزَتُهَا وَصْلٌ."}, {"q": "مَا الْكِتَابَةُ الصَّحِيحَةُ لِفِعْلِ الْأَمْرِ مِنْ «كَتَبَ»؟", "opts": ["اُكْتُبْ", "أُكْتُبْ", "إِكْتُبْ", "أَكْتُبْ"], "a": 0, "why": "فِعْلُ الْأَمْرِ «اُكْتُبْ» هَمْزَتُهُ هَمْزَةُ وَصْلٍ تُكْتَبُ أَلِفًا بِلَا هَمْزَةٍ."}, {"q": "هَمْزَةُ الْقَطْعِ:", "opts": ["تُنْطَقُ وَتُكْتَبُ فِي أَوَّلِ الْكَلَامِ وَوَسَطِهِ", "تُنْطَقُ فِي أَوَّلِ الْكَلَامِ فَقَطْ", "لَا تُنْطَقُ أَبَدًا", "تُكْتَبُ وَلَا تُنْطَقُ"], "a": 0, "why": "هَمْزَةُ الْقَطْعِ تُنْطَقُ وَتُكْتَبُ دَائِمًا، فِي أَوَّلِ الْكَلَامِ وَفِي وَسَطِهِ."}, {"q": "أَيُّ جُمْلَةٍ كُتِبَتْ كِتَابَةً صَحِيحَةً؟", "opts": ["اِقْرَأِ الدَّرْسَ يَا أَحْمَدُ", "إِقْرَأِ الدَّرْسَ يَا اَحْمَدُ", "اِقْرَأِ الدَّرْسَ يَا اَحْمَدُ", "إِقْرَأِ الدَّرْسَ يَا أَحْمَدُ"], "a": 0, "why": "«اِقْرَأْ» هَمْزَتُهَا وَصْلٌ، وَ«أَحْمَدُ» هَمْزَتُهَا قَطْعٌ."}]}, {"key": "hamza2", "title": "الظَّاهِرَةُ الْإِمْلَائِيَّةُ: الْهَمْزَةُ الْمُتَطَرِّفَةُ", "icon": "🔚", "desc": "تَرْكِيزٌ خَاصٌّ عَلَى الْإِمْلَاءِ", "rule": "الْهَمْزَةُ الْمُتَطَرِّفَةُ تَقَعُ فِي آخِرِ الْكَلِمَةِ، وَتُكْتَبُ عَلَى حَرْفٍ يُنَاسِبُ حَرَكَةَ الْحَرْفِ الَّذِي قَبْلَهَا: بَعْدَ الْفَتْحَةِ عَلَى أَلِفٍ (قَرَأَ)، وَبَعْدَ الضَّمَّةِ عَلَى وَاوٍ (لُؤْلُؤٌ)، وَبَعْدَ الْكَسْرَةِ عَلَى يَاءٍ (شَاطِئٌ)، وَبَعْدَ السُّكُونِ عَلَى السَّطْرِ (شَيْءٌ).", "questions": [{"q": "أَيْنَ تَقَعُ الْهَمْزَةُ الْمُتَطَرِّفَةُ؟", "opts": ["فِي آخِرِ الْكَلِمَةِ", "فِي أَوَّلِ الْكَلِمَةِ", "فِي وَسَطِ الْكَلِمَةِ", "لَا تَقَعُ فِي الْكَلِمَةِ"], "a": 0, "why": "الْهَمْزَةُ الْمُتَطَرِّفَةُ هِيَ الَّتِي تَقَعُ فِي آخِرِ الْكَلِمَةِ."}, {"q": "لِمَاذَا كُتِبَتِ الْهَمْزَةُ عَلَى أَلِفٍ فِي كَلِمَةِ «قَرَأَ»؟", "opts": ["لِأَنَّ الْحَرْفَ الَّذِي قَبْلَهَا مَفْتُوحٌ", "لِأَنَّ الْحَرْفَ الَّذِي قَبْلَهَا مَضْمُومٌ", "لِأَنَّ الْحَرْفَ الَّذِي قَبْلَهَا مَكْسُورٌ", "لِأَنَّ الْحَرْفَ الَّذِي قَبْلَهَا سَاكِنٌ"], "a": 0, "why": "الْهَمْزَةُ الْمُتَطَرِّفَةُ بَعْدَ الْفَتْحَةِ تُكْتَبُ عَلَى أَلِفٍ: قَرَأَ."}, {"q": "مَا الْكِتَابَةُ الصَّحِيحَةُ؟", "opts": ["شَاطِئٌ", "شَاطِءٌ", "شَاطِؤٌ", "شَاطِأٌ"], "a": 0, "why": "الْهَمْزَةُ بَعْدَ الْكَسْرَةِ تُكْتَبُ عَلَى يَاءٍ: شَاطِئٌ."}, {"q": "مَا الْكِتَابَةُ الصَّحِيحَةُ؟", "opts": ["لُؤْلُؤٌ", "لُؤْلُءٌ", "لُؤْلُئٌ", "لُؤْلُأٌ"], "a": 0, "why": "الْهَمْزَةُ بَعْدَ الضَّمَّةِ تُكْتَبُ عَلَى وَاوٍ: لُؤْلُؤٌ."}, {"q": "مَا الْكِتَابَةُ الصَّحِيحَةُ؟", "opts": ["شَيْءٌ", "شَيْئٌ", "شَيْؤٌ", "شَيْأٌ"], "a": 0, "why": "الْهَمْزَةُ بَعْدَ السُّكُونِ تُكْتَبُ عَلَى السَّطْرِ: شَيْءٌ."}, {"q": "أَيُّ كَلِمَةٍ فِيهَا هَمْزَةٌ مُتَطَرِّفَةٌ عَلَى السَّطْرِ؟", "opts": ["مَاءٌ", "قَرَأَ", "شَاطِئٌ", "لُؤْلُؤٌ"], "a": 0, "why": "فِي «مَاءٌ» الْهَمْزَةُ فِي آخِرِ الْكَلِمَةِ وَقَبْلَهَا أَلِفٌ سَاكِنَةٌ فَكُتِبَتْ عَلَى السَّطْرِ."}, {"q": "مَا الْكِتَابَةُ الصَّحِيحَةُ لِكَلِمَةِ «بَدَءَ»؟", "opts": ["بَدَأَ", "بَدَءَ", "بَدَؤَ", "بَدَئَ"], "a": 0, "why": "الْحَرْفُ قَبْلَ الْهَمْزَةِ مَفْتُوحٌ، فَتُكْتَبُ الْهَمْزَةُ عَلَى أَلِفٍ: بَدَأَ."}, {"q": "أَيُّ كَلِمَةٍ كُتِبَتْ كِتَابَةً صَحِيحَةً؟", "opts": ["مَبْدَأٌ", "مَبْدَءٌ", "مَبْدَؤٌ", "مَبْدَئٌ"], "a": 0, "why": "الْحَرْفُ قَبْلَ الْهَمْزَةِ مَفْتُوحٌ، فَتُكْتَبُ عَلَى أَلِفٍ: مَبْدَأٌ."}]}, {"key": "taa", "title": "الظَّاهِرَةُ الْإِمْلَائِيَّةُ: التَّاءُ الْمَرْبُوطَةُ وَالْمَفْتُوحَةُ", "icon": "🎀", "desc": "تَرْكِيزٌ خَاصٌّ عَلَى الْإِمْلَاءِ", "rule": "التَّاءُ الْمَرْبُوطَةُ (ة) تُنْطَقُ هَاءً عِنْدَ الْوَقْفِ عَلَيْهَا، مِثْلَ: مَدْرَسَةٌ. وَالتَّاءُ الْمَفْتُوحَةُ (ت) تُنْطَقُ تَاءً عِنْدَ الْوَقْفِ، مِثْلَ: بِنْتٌ، كَتَبَتْ.", "questions": [{"q": "أَيُّ كَلِمَةٍ تَنْتَهِي بِتَاءٍ مَرْبُوطَةٍ؟", "opts": ["مَدْرَسَةٌ", "بِنْتٌ", "كَتَبَتْ", "بَيْتٌ"], "a": 0, "why": "«مَدْرَسَةٌ» تَنْتَهِي بِتَاءٍ مَرْبُوطَةٍ (ة) تُنْطَقُ هَاءً عِنْدَ الْوَقْفِ."}, {"q": "أَيُّ كَلِمَةٍ تَنْتَهِي بِتَاءٍ مَفْتُوحَةٍ؟", "opts": ["بِنْتٌ", "شَجَرَةٌ", "زَهْرَةٌ", "حَدِيقَةٌ"], "a": 0, "why": "«بِنْتٌ» تَنْتَهِي بِتَاءٍ مَفْتُوحَةٍ (ت) تُنْطَقُ تَاءً عِنْدَ الْوَقْفِ."}, {"q": "كَيْفَ نُفَرِّقُ بَيْنَ التَّاءِ الْمَرْبُوطَةِ وَالْمَفْتُوحَةِ؟", "opts": ["بِالْوَقْفِ عَلَى الْكَلِمَةِ: الْمَرْبُوطَةُ تُنْطَقُ هَاءً وَالْمَفْتُوحَةُ تُنْطَقُ تَاءً", "بِعَدَدِ حُرُوفِ الْكَلِمَةِ", "بِحَجْمِ الْكَلِمَةِ", "لَا يُمْكِنُ التَّفْرِيقُ بَيْنَهُمَا"], "a": 0, "why": "عِنْدَ الْوَقْفِ تُنْطَقُ التَّاءُ الْمَرْبُوطَةُ هَاءً، وَتُنْطَقُ الْمَفْتُوحَةُ تَاءً."}, {"q": "مَا الْكِتَابَةُ الصَّحِيحَةُ؟", "opts": ["ذَهَبَتْ فَاطِمَةُ إِلَى الْمَدْرَسَةِ", "ذَهَبَةْ فَاطِمَتُ إِلَى الْمَدْرَسَتِ", "ذَهَبَتْ فَاطِمَتُ إِلَى الْمَدْرَسَةِ", "ذَهَبَةْ فَاطِمَةُ إِلَى الْمَدْرَسَتِ"], "a": 0, "why": "«ذَهَبَتْ» تَاؤُهَا مَفْتُوحَةٌ، وَ«فَاطِمَةُ» وَ«الْمَدْرَسَةِ» تَاؤُهُمَا مَرْبُوطَةٌ."}, {"q": "أَيُّ كَلِمَةٍ تَاؤُهَا مَفْتُوحَةٌ؟", "opts": ["مُعَلِّمَاتٌ", "مُعَلِّمَةٌ", "طَالِبَةٌ", "مَكْتَبَةٌ"], "a": 0, "why": "جَمْعُ الْمُؤَنَّثِ السَّالِمُ «مُعَلِّمَاتٌ» تَاؤُهُ مَفْتُوحَةٌ."}, {"q": "أَكْمِلْ بِالْكَلِمَةِ الصَّحِيحَةِ الْكِتَابَةِ: «زَرَعْتُ .......... فِي الْحَدِيقَةِ»", "opts": ["شَجَرَةً", "شَجَرَتً", "شَجَرَهً", "شَجَرَتْ"], "a": 0, "why": "«شَجَرَةً» تَاؤُهَا مَرْبُوطَةٌ تُنْطَقُ هَاءً عِنْدَ الْوَقْفِ."}, {"q": "أَيُّ كَلِمَةٍ تَنْتَهِي بِتَاءٍ مَرْبُوطَةٍ؟", "opts": ["فَرَاشَةٌ", "أُخْتٌ", "صَوْتٌ", "وَقْتٌ"], "a": 0, "why": "«فَرَاشَةٌ» تَنْتَهِي بِتَاءٍ مَرْبُوطَةٍ، أَمَّا أُخْتٌ وَصَوْتٌ وَوَقْتٌ فَتَاؤُهَا مَفْتُوحَةٌ."}, {"q": "مَا الْكِتَابَةُ الصَّحِيحَةُ؟", "opts": ["كَتَبَتِ الطَّالِبَةُ الدَّرْسَ", "كَتَبَةِ الطَّالِبَتُ الدَّرْسَ", "كَتَبَتِ الطَّالِبَتُ الدَّرْسَ", "كَتَبَةِ الطَّالِبَةُ الدَّرْسَ"], "a": 0, "why": "«كَتَبَتْ» تَاؤُهَا مَفْتُوحَةٌ، وَ«الطَّالِبَةُ» تَاؤُهَا مَرْبُوطَةٌ."}]}, {"key": "hazf", "title": "الظَّاهِرَةُ الْإِمْلَائِيَّةُ: كَلِمَاتٌ حُذِفَتِ الْأَلِفُ مِنْ وَسَطِهَا", "icon": "🪄", "desc": "تَرْكِيزٌ خَاصٌّ عَلَى الْإِمْلَاءِ", "rule": "فِي بَعْضِ الْكَلِمَاتِ نَنْطِقُ الْأَلِفَ وَلَا نَكْتُبُهَا، مِثْلَ: اللَّهُ، لَكِنَّ، ذَلِكَ، هَذِهِ، هَؤُلَاءِ، أُولَئِكَ، إِلَهٌ. نَتَعَلَّمُ كِتَابَتَهَا كِتَابَةً صَحِيحَةً وَتَحْدِيدَ مَوْضِعِ الْأَلِفِ الْمَحْذُوفَةِ فِيهَا.", "questions": [{"q": "فِي بَعْضِ الْكَلِمَاتِ .......... الْأَلِفَ وَلَا ..........", "opts": ["نَنْطِقُ — نَكْتُبُهَا", "نَكْتُبُ — نَنْطِقُهَا", "نَحْذِفُ — نَنْطِقُهَا", "نَنْطِقُ — نُبْدِلُهَا"], "a": 0, "why": "فِي بَعْضِ الْكَلِمَاتِ نَنْطِقُ الْأَلِفَ وَلَا نَكْتُبُهَا، وَهِيَ الْأَلِفُ الْمَحْذُوفَةُ مِنْ وَسَطِ الْكَلِمَةِ.", "kind": "define"}, {"q": "أَيُّ كَلِمَةٍ مِنَ الْكَلِمَاتِ الْآتِيَةِ فِيهَا أَلِفٌ تُنْطَقُ وَلَا تُكْتَبُ؟", "opts": ["هَذِهِ", "هَاتِفٌ", "هَتَفَ", "ذَهَبَ"], "a": 0, "why": "كَلِمَةُ «هَذِهِ» نَنْطِقُ فِيهَا الْأَلِفَ بَعْدَ الْهَاءِ وَلَا نَكْتُبُهَا.", "kind": "identify"}, {"q": "مَا الْكِتَابَةُ الصَّحِيحَةُ لِاسْمِ الْجَلَالَةِ فِي جُمْلَةِ الْكِتَابِ: «خَلَقَ .......... النَّبَاتَاتِ غِذَاءً وَزِينَةً»؟", "opts": ["اللَّهُ", "اللَّاهُ", "اللَّهُو", "اللَّهَٰ"], "a": 0, "why": "اسْمُ الْجَلَالَةِ يُكْتَبُ «اللَّهُ»، وَنَنْطِقُ الْأَلِفَ بَعْدَ اللَّامِ الثَّانِيَةِ وَلَا نَكْتُبُهَا.", "kind": "spelling"}, {"q": "أَيْنَ مَوْضِعُ الْأَلِفِ الْمَحْذُوفَةِ فِي اسْمِ الْجَلَالَةِ (اللَّهُ)؟", "opts": ["بَعْدَ اللَّامِ الثَّانِيَةِ", "بَعْدَ اللَّامِ الْأُولَى", "فِي أَوَّلِ الْكَلِمَةِ", "فِي آخِرِ الْكَلِمَةِ"], "a": 0, "why": "نَنْطِقُ أَلِفًا بَعْدَ اللَّامِ الثَّانِيَةِ فِي «اللَّهُ» وَلَكِنَّنَا لَا نَكْتُبُهَا.", "kind": "position"}, {"q": "أَيْنَ مَوْضِعُ الْأَلِفِ الْمَحْذُوفَةِ فِي كَلِمَةِ (لَكِنَّ)؟", "opts": ["بَعْدَ اللَّامِ", "بَعْدَ الْكَافِ", "بَعْدَ النُّونِ", "فِي أَوَّلِ الْكَلِمَةِ"], "a": 0, "why": "نَنْطِقُ أَلِفًا بَعْدَ اللَّامِ فِي «لَكِنَّ» وَلَكِنَّنَا لَا نَكْتُبُهَا.", "kind": "position"}, {"q": "أَيْنَ مَوْضِعُ الْأَلِفِ الْمَحْذُوفَةِ فِي اسْمِ الْإِشَارَةِ (ذَلِكَ)؟", "opts": ["بَعْدَ الذَّالِ", "بَعْدَ اللَّامِ", "بَعْدَ الْكَافِ", "فِي آخِرِ الْكَلِمَةِ"], "a": 0, "why": "نَنْطِقُ أَلِفًا بَعْدَ الذَّالِ فِي «ذَلِكَ» وَلَكِنَّنَا لَا نَكْتُبُهَا.", "kind": "position"}, {"q": "أَيْنَ مَوْضِعُ الْأَلِفِ الْمَحْذُوفَةِ فِي كَلِمَةِ (هَذِهِ)؟", "opts": ["بَعْدَ الْهَاءِ", "بَعْدَ الذَّالِ", "فِي آخِرِ الْكَلِمَةِ", "فِي أَوَّلِ الْكَلِمَةِ"], "a": 0, "why": "نَنْطِقُ أَلِفًا بَعْدَ الْهَاءِ فِي «هَذِهِ» وَلَكِنَّنَا لَا نَكْتُبُهَا.", "kind": "position"}, {"q": "أَيْنَ مَوْضِعُ الْأَلِفِ الْمَحْذُوفَةِ فِي كَلِمَةِ (هَؤُلَاءِ)؟", "opts": ["بَعْدَ الْهَاءِ", "بَعْدَ الْوَاوِ", "بَعْدَ اللَّامِ", "فِي آخِرِ الْكَلِمَةِ"], "a": 0, "why": "نَنْطِقُ أَلِفًا بَعْدَ الْهَاءِ فِي «هَؤُلَاءِ» وَلَكِنَّنَا لَا نَكْتُبُهَا.", "kind": "position"}, {"q": "أَيْنَ مَوْضِعُ الْأَلِفِ الْمَحْذُوفَةِ فِي كَلِمَةِ (أُولَئِكَ)؟", "opts": ["بَعْدَ اللَّامِ", "بَعْدَ الْهَمْزَةِ", "بَعْدَ الْوَاوِ", "بَعْدَ الْكَافِ"], "a": 0, "why": "نَنْطِقُ أَلِفًا بَعْدَ اللَّامِ فِي «أُولَئِكَ» وَلَكِنَّنَا لَا نَكْتُبُهَا.", "kind": "position"}, {"q": "أَيْنَ مَوْضِعُ الْأَلِفِ الْمَحْذُوفَةِ فِي كَلِمَةِ (إِلَهٌ)؟", "opts": ["بَعْدَ اللَّامِ", "بَعْدَ الْهَمْزَةِ", "فِي آخِرِ الْكَلِمَةِ", "فِي أَوَّلِ الْكَلِمَةِ"], "a": 0, "why": "نَنْطِقُ أَلِفًا بَعْدَ اللَّامِ فِي «إِلَهٌ» وَلَكِنَّنَا لَا نَكْتُبُهَا.", "kind": "position"}, {"q": "أَكْمِلْ جُمْلَةَ الْكِتَابِ بِالْكَلِمَةِ الصَّحِيحَةِ الْكِتَابَةِ: «وَلَكِنْ كَيْفَ يُمْكِنُنَا التَّصَدِّي لِمُشْكِلَةِ التَّصَحُّرِ يَا جَدِّي؟» الْكَلِمَةُ الْمُلَوَّنَةُ فِي الْكِتَابِ هِيَ ..........", "opts": ["وَلَكِنْ", "وَلَاكِنْ", "وَلَكِنَّا", "وَلَكْنْ"], "a": 0, "why": "كَلِمَةُ «وَلَكِنْ» تُكْتَبُ بِلَا أَلِفٍ بَعْدَ اللَّامِ، وَإِنْ كُنَّا نَنْطِقُهَا.", "kind": "complete"}, {"q": "أَكْمِلْ جُمْلَةَ الْكِتَابِ: «تَجْرِيفُ التُّرْبَةِ، وَقِلَّةُ الْأَمْطَارِ، وَارْتِفَاعُ دَرَجَاتِ الْحَرَارَةِ كُلُّ .......... يُؤَدِّي إِلَى التَّصَحُّرِ»", "opts": ["ذَلِكَ", "ذَالِكَ", "هَذِهِ", "أُولَئِكَ"], "a": 0, "why": "الْكَلِمَةُ الْمُنَاسِبَةُ «ذَلِكَ»، وَتُكْتَبُ بِلَا أَلِفٍ بَعْدَ الذَّالِ وَإِنْ كُنَّا نَنْطِقُهَا.", "kind": "complete"}]}, {"key": "kalima", "title": "الْوَظِيفَةُ النَّحْوِيَّةُ: أَنْوَاعُ الْكَلِمَةِ وَالْجُمْلَةِ", "icon": "🔤", "desc": "تَرْكِيزٌ خَاصٌّ عَلَى الْوَظِيفَةِ النَّحْوِيَّةِ", "rule": "اِسْمٌ، فِعْلٌ، حَرْفٌ… وَجُمْلَةٌ اِسْمِيَّةٌ أَوْ فِعْلِيَّةٌ", "questions": [{"q": "كَلِمَةُ «مَدْرَسَةٌ» نَوْعُهَا:", "opts": ["اِسْمٌ", "فِعْلٌ", "حَرْفٌ", "جُمْلَةٌ"], "a": 0, "why": "«مَدْرَسَةٌ» اِسْمٌ؛ لِأَنَّهَا تَدُلُّ عَلَى مَكَانٍ، وَتَقْبَلُ «ال» فَنَقُولُ: الْمَدْرَسَةُ."}, {"q": "كَلِمَةُ «يَكْتُبُ» نَوْعُهَا:", "opts": ["اِسْمٌ", "حَرْفٌ", "فِعْلٌ", "اِسْمُ إِشَارَةٍ"], "a": 2, "why": "«يَكْتُبُ» فِعْلٌ؛ لِأَنَّهَا تَدُلُّ عَلَى حَدَثٍ يَقَعُ فِي زَمَنٍ، وَهُوَ الْكِتَابَةُ الْآنَ."}, {"q": "كَلِمَةُ «فِي» نَوْعُهَا:", "opts": ["اِسْمٌ", "فِعْلٌ", "حَرْفٌ", "ضَمِيرٌ"], "a": 2, "why": "«فِي» حَرْفُ جَرٍّ، وَالْحَرْفُ لَا يَظْهَرُ مَعْنَاهُ كَامِلًا إِلَّا مَعَ غَيْرِهِ."}, {"q": "الْجُمْلَةُ الِاسْمِيَّةُ هِيَ الَّتِي تَبْدَأُ بِـ:", "opts": ["فِعْلٍ", "اِسْمٍ", "حَرْفٍ", "أَدَاةِ اسْتِفْهَامٍ"], "a": 1, "why": "الْجُمْلَةُ الِاسْمِيَّةُ تَبْدَأُ بِاسْمٍ، مِثْلُ: الْعِلْمُ نُورٌ."}, {"q": "«الْحَدِيقَةُ جَمِيلَةٌ.» نَوْعُ هَذِهِ الْجُمْلَةِ:", "opts": ["جُمْلَةٌ فِعْلِيَّةٌ", "جُمْلَةٌ اِسْمِيَّةٌ", "شِبْهُ جُمْلَةٍ", "جُمْلَةُ اسْتِفْهَامٍ"], "a": 1, "why": "بَدَأَتِ الْجُمْلَةُ بِاسْمٍ وَهُوَ «الْحَدِيقَةُ»، فَهِيَ جُمْلَةٌ اِسْمِيَّةٌ."}, {"q": "«لَعِبَ الْأَوْلَادُ فِي الْمَلْعَبِ.» نَوْعُ هَذِهِ الْجُمْلَةِ:", "opts": ["جُمْلَةٌ اِسْمِيَّةٌ", "جُمْلَةٌ فِعْلِيَّةٌ", "جُمْلَةُ نِدَاءٍ", "جُمْلَةُ تَعَجُّبٍ"], "a": 1, "why": "بَدَأَتِ الْجُمْلَةُ بِفِعْلٍ وَهُوَ «لَعِبَ»، فَهِيَ جُمْلَةٌ فِعْلِيَّةٌ."}, {"q": "أَيُّ كَلِمَةٍ مِمَّا يَأْتِي فِعْلٌ؟", "opts": ["كِتَابٌ", "عَلَى", "اِقْرَأْ", "طَالِبٌ"], "a": 2, "why": "«اِقْرَأْ» فِعْلُ أَمْرٍ يَدُلُّ عَلَى طَلَبِ الْقِرَاءَةِ، أَمَّا «كِتَابٌ» وَ«طَالِبٌ» فَاسْمَانِ، وَ«عَلَى» حَرْفٌ."}, {"q": "فِي جُمْلَةِ «ذَهَبَ سَالِمٌ إِلَى الْمَسْجِدِ» الْحَرْفُ هُوَ:", "opts": ["ذَهَبَ", "سَالِمٌ", "إِلَى", "الْمَسْجِدِ"], "a": 2, "why": "«إِلَى» حَرْفُ جَرٍّ، وَ«ذَهَبَ» فِعْلٌ، وَ«سَالِمٌ» وَ«الْمَسْجِدِ» اِسْمَانِ."}]}, {"key": "mubtada", "title": "الْوَظِيفَةُ النَّحْوِيَّةُ: الْمُبْتَدَأُ وَالْخَبَرُ", "icon": "🏠", "desc": "تَرْكِيزٌ خَاصٌّ عَلَى الْوَظِيفَةِ النَّحْوِيَّةِ", "rule": "رُكْنَا الْجُمْلَةِ الِاسْمِيَّةِ", "questions": [{"q": "«الْعِلْمُ نُورٌ.» الْمُبْتَدَأُ فِي الْجُمْلَةِ هُوَ:", "opts": ["نُورٌ", "الْعِلْمُ", "الْجُمْلَةُ كُلُّهَا", "لَا يُوجَدُ مُبْتَدَأٌ"], "a": 1, "why": "الْمُبْتَدَأُ هُوَ الِاسْمُ الَّذِي نَبْدَأُ بِهِ الْجُمْلَةَ الِاسْمِيَّةَ، وَهُوَ «الْعِلْمُ»."}, {"q": "«الْجَوُّ صَافٍ.» الْخَبَرُ فِي الْجُمْلَةِ هُوَ:", "opts": ["الْجَوُّ", "صَافٍ", "الْجَوُّ صَافٍ", "لَا يُوجَدُ خَبَرٌ"], "a": 1, "why": "الْخَبَرُ يُخْبِرُنَا عَنْ حَالِ الْمُبْتَدَأِ وَيُتِمُّ مَعْنَى الْجُمْلَةِ، وَهُوَ «صَافٍ»."}, {"q": "الْمُبْتَدَأُ وَالْخَبَرُ حُكْمُهُمَا فِي الْإِعْرَابِ:", "opts": ["مَنْصُوبَانِ", "مَجْرُورَانِ", "مَرْفُوعَانِ", "مَجْزُومَانِ"], "a": 2, "why": "الْمُبْتَدَأُ وَالْخَبَرُ مَرْفُوعَانِ دَائِمًا، وَعَلَامَةُ رَفْعِهِمَا الضَّمَّةُ غَالِبًا."}, {"q": "«الطَّالِبُ مُجْتَهِدٌ.» مَا إِعْرَابُ كَلِمَةِ «مُجْتَهِدٌ»؟", "opts": ["مُبْتَدَأٌ مَرْفُوعٌ", "خَبَرٌ مَرْفُوعٌ", "فَاعِلٌ مَرْفُوعٌ", "مَفْعُولٌ بِهِ مَنْصُوبٌ"], "a": 1, "why": "«مُجْتَهِدٌ» خَبَرٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ؛ لِأَنَّهُ أَخْبَرَنَا عَنْ حَالِ الطَّالِبِ."}, {"q": "أَيُّ جُمْلَةٍ فِيهَا مُبْتَدَأٌ وَخَبَرٌ؟", "opts": ["كَتَبَ الطَّالِبُ الدَّرْسَ.", "الْكِتَابُ مُفِيدٌ.", "اِذْهَبْ إِلَى الْمَدْرَسَةِ.", "فِي الْحَقِيبَةِ قَلَمٌ."], "a": 1, "why": "«الْكِتَابُ مُفِيدٌ» جُمْلَةٌ اِسْمِيَّةٌ: «الْكِتَابُ» مُبْتَدَأٌ، وَ«مُفِيدٌ» خَبَرٌ."}, {"q": "«الشَّمْسُ مُشْرِقَةٌ.» عَلَامَةُ رَفْعِ الْمُبْتَدَأِ «الشَّمْسُ» هِيَ:", "opts": ["الْفَتْحَةُ", "الْكَسْرَةُ", "الضَّمَّةُ", "السُّكُونُ"], "a": 2, "why": "«الشَّمْسُ» مُبْتَدَأٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ عَلَى آخِرِهِ."}, {"q": "أَكْمِلْ بِخَبَرٍ مُنَاسِبٍ: «الْمَاءُ ______»", "opts": ["عَذْبٌ", "يَشْرَبُ", "فِي", "شَرِبَ"], "a": 0, "why": "«الْمَاءُ عَذْبٌ» جُمْلَةٌ اِسْمِيَّةٌ تَامَّةٌ: «الْمَاءُ» مُبْتَدَأٌ، وَ«عَذْبٌ» خَبَرٌ مَرْفُوعٌ."}, {"q": "«الْمُعَلِّمُ مُخْلِصٌ فِي عَمَلِهِ.» الْمُبْتَدَأُ وَالْخَبَرُ هُمَا:", "opts": ["الْمُعَلِّمُ — عَمَلِهِ", "مُخْلِصٌ — عَمَلِهِ", "الْمُعَلِّمُ — مُخْلِصٌ", "فِي — عَمَلِهِ"], "a": 2, "why": "«الْمُعَلِّمُ» مُبْتَدَأٌ مَرْفُوعٌ، وَ«مُخْلِصٌ» خَبَرٌ مَرْفُوعٌ، وَكِلَاهُمَا عَلَامَةُ رَفْعِهِ الضَّمَّةُ."}]}, {"key": "majroor", "title": "الْوَظِيفَةُ النَّحْوِيَّةُ: الِاسْمُ الْمَجْرُورُ بِحَرْفِ الْجَرِّ", "icon": "🧲", "desc": "تَرْكِيزٌ خَاصٌّ عَلَى الْوَظِيفَةِ النَّحْوِيَّةِ", "rule": "مِنْ، إِلَى، عَنْ، عَلَى، فِي، الْبَاءُ، اللَّامُ", "questions": [{"q": "«ذَهَبْتُ إِلَى الْمَدْرَسَةِ.» الِاسْمُ الْمَجْرُورُ فِي الْجُمْلَةِ هُوَ:", "opts": ["ذَهَبْتُ", "إِلَى", "الْمَدْرَسَةِ", "لَا يُوجَدُ"], "a": 2, "why": "«الْمَدْرَسَةِ» اِسْمٌ مَجْرُورٌ بِحَرْفِ الْجَرِّ «إِلَى»، وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ."}, {"q": "أَيُّ كَلِمَةٍ مِمَّا يَأْتِي حَرْفُ جَرٍّ؟", "opts": ["كَتَبَ", "عَلَى", "طَالِبٌ", "جَمِيلٌ"], "a": 1, "why": "«عَلَى» حَرْفُ جَرٍّ، وَمِنْ حُرُوفِ الْجَرِّ أَيْضًا: مِنْ، إِلَى، عَنْ، فِي، الْبَاءُ، اللَّامُ."}, {"q": "«الْكِتَابُ عَلَى الْمَكْتَبِ.» عَلَامَةُ جَرِّ كَلِمَةِ «الْمَكْتَبِ» هِيَ:", "opts": ["الضَّمَّةُ", "الْفَتْحَةُ", "الْكَسْرَةُ", "السُّكُونُ"], "a": 2, "why": "«الْمَكْتَبِ» اِسْمٌ مَجْرُورٌ بِـ«عَلَى»، وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ الظَّاهِرَةُ."}, {"q": "«سَافَرَ أَبِي بِالطَّائِرَةِ.» حَرْفُ الْجَرِّ فِي الْجُمْلَةِ هُوَ:", "opts": ["سَافَرَ", "أَبِي", "الْبَاءُ", "الطَّائِرَةِ"], "a": 2, "why": "الْبَاءُ فِي «بِالطَّائِرَةِ» حَرْفُ جَرٍّ، وَ«الطَّائِرَةِ» اِسْمٌ مَجْرُورٌ بِالْكَسْرَةِ."}, {"q": "أَكْمِلْ بِحَرْفِ جَرٍّ مُنَاسِبٍ: «وَضَعْتُ الْقَلَمَ ______ الْحَقِيبَةِ.»", "opts": ["فِي", "هُوَ", "كَتَبَ", "جَمِيلٌ"], "a": 0, "why": "«فِي» حَرْفُ جَرٍّ يُفِيدُ الظَّرْفِيَّةَ، وَ«الْحَقِيبَةِ» اِسْمٌ مَجْرُورٌ بِالْكَسْرَةِ."}, {"q": "«اِبْتَعِدْ عَنِ الشَّرِّ.» الِاسْمُ الْمَجْرُورُ وَحَرْفُ الْجَرِّ هُمَا:", "opts": ["اِبْتَعِدْ — عَنْ", "عَنْ — الشَّرِّ", "الشَّرِّ — اِبْتَعِدْ", "لَا يُوجَدُ مَجْرُورٌ"], "a": 1, "why": "«عَنْ» حَرْفُ جَرٍّ، وَ«الشَّرِّ» اِسْمٌ مَجْرُورٌ بِهِ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ."}, {"q": "أَيُّ جُمْلَةٍ فِيهَا اِسْمٌ مَجْرُورٌ؟", "opts": ["الْجَوُّ بَارِدٌ.", "لَعِبَ الْوَلَدُ بِالْكُرَةِ.", "قَرَأْتُ الْقِصَّةَ.", "الطَّالِبُ نَشِيطٌ."], "a": 1, "why": "فِي «لَعِبَ الْوَلَدُ بِالْكُرَةِ» كَلِمَةُ «الْكُرَةِ» اِسْمٌ مَجْرُورٌ بِحَرْفِ الْجَرِّ الْبَاءِ."}, {"q": "«هَذَا الْكِتَابُ لِلطَّالِبِ.» مَا إِعْرَابُ كَلِمَةِ «الطَّالِبِ»؟", "opts": ["مُبْتَدَأٌ مَرْفُوعٌ", "خَبَرٌ مَرْفُوعٌ", "اِسْمٌ مَجْرُورٌ بِاللَّامِ", "مَفْعُولٌ بِهِ مَنْصُوبٌ"], "a": 2, "why": "«الطَّالِبِ» اِسْمٌ مَجْرُورٌ بِحَرْفِ الْجَرِّ اللَّامِ، وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ الظَّاهِرَةُ."}]}, {"key": "fil", "title": "الْوَظِيفَةُ النَّحْوِيَّةُ: أَنْوَاعُ الْفِعْلِ", "icon": "⚡", "desc": "تَرْكِيزٌ خَاصٌّ عَلَى الْوَظِيفَةِ النَّحْوِيَّةِ", "rule": "مَاضٍ، مُضَارِعٌ، أَمْرٌ", "questions": [{"q": "الْفِعْلُ «كَتَبَ» نَوْعُهُ:", "opts": ["فِعْلٌ مَاضٍ", "فِعْلٌ مُضَارِعٌ", "فِعْلُ أَمْرٍ", "اِسْمٌ"], "a": 0, "why": "«كَتَبَ» فِعْلٌ مَاضٍ؛ لِأَنَّهُ دَلَّ عَلَى حَدَثٍ وَقَعَ وَانْتَهَى فِي الزَّمَنِ الْمَاضِي."}, {"q": "الْفِعْلُ «يَلْعَبُ» نَوْعُهُ:", "opts": ["فِعْلٌ مَاضٍ", "فِعْلٌ مُضَارِعٌ", "فِعْلُ أَمْرٍ", "حَرْفٌ"], "a": 1, "why": "«يَلْعَبُ» فِعْلٌ مُضَارِعٌ؛ لِأَنَّهُ يَدُلُّ عَلَى حَدَثٍ يَقَعُ الْآنَ أَوْ فِي الْمُسْتَقْبَلِ، وَبَدَأَ بِحَرْفِ الْيَاءِ."}, {"q": "الْفِعْلُ «اِجْلِسْ» نَوْعُهُ:", "opts": ["فِعْلٌ مَاضٍ", "فِعْلٌ مُضَارِعٌ", "فِعْلُ أَمْرٍ", "اِسْمٌ"], "a": 2, "why": "«اِجْلِسْ» فِعْلُ أَمْرٍ؛ لِأَنَّهُ يَدُلُّ عَلَى طَلَبِ حُدُوثِ الْفِعْلِ فِي الْمُسْتَقْبَلِ."}, {"q": "فِي جُمْلَةِ «شَرِبَ الْوَلَدُ الْمَاءَ» الْفِعْلُ الْمَاضِي هُوَ:", "opts": ["الْوَلَدُ", "الْمَاءَ", "شَرِبَ", "لَا يُوجَدُ فِعْلٌ"], "a": 2, "why": "«شَرِبَ» فِعْلٌ مَاضٍ دَلَّ عَلَى حَدَثٍ انْتَهَى، وَهُوَ الشُّرْبُ."}, {"q": "أَيُّ فِعْلٍ مِمَّا يَأْتِي مُضَارِعٌ؟", "opts": ["ذَهَبَ", "تَذْهَبُ", "اِذْهَبْ", "ذَاهِبٌ"], "a": 1, "why": "«تَذْهَبُ» فِعْلٌ مُضَارِعٌ بَدَأَ بِحَرْفِ التَّاءِ، وَ«ذَهَبَ» مَاضٍ، وَ«اِذْهَبْ» أَمْرٌ."}, {"q": "«اِحْتَرِمْ مُعَلِّمَكَ.» الْفِعْلُ فِي الْجُمْلَةِ نَوْعُهُ:", "opts": ["مَاضٍ", "مُضَارِعٌ", "أَمْرٌ", "لَا يُوجَدُ فِعْلٌ"], "a": 2, "why": "«اِحْتَرِمْ» فِعْلُ أَمْرٍ؛ لِأَنَّنَا نَطْلُبُ بِهِ حُدُوثَ الِاحْتِرَامِ."}, {"q": "حُرُوفُ الْمُضَارَعَةِ الَّتِي يَبْدَأُ بِهَا الْفِعْلُ الْمُضَارِعُ تُجْمَعُ فِي كَلِمَةِ:", "opts": ["أَنَيْتُ", "كَتَبَ", "سَوْفَ", "قَدْ"], "a": 0, "why": "حُرُوفُ الْمُضَارَعَةِ هِيَ: الْهَمْزَةُ وَالنُّونُ وَالْيَاءُ وَالتَّاءُ، وَتُجْمَعُ فِي كَلِمَةِ «أَنَيْتُ»."}, {"q": "«سَوْفَ أُسَافِرُ غَدًا.» الْفِعْلُ «أُسَافِرُ» يَدُلُّ عَلَى زَمَنِ:", "opts": ["الْمَاضِي", "الْمُسْتَقْبَلِ", "الْأَمْرِ", "لَا يَدُلُّ عَلَى زَمَنٍ"], "a": 1, "why": "«أُسَافِرُ» فِعْلٌ مُضَارِعٌ، وَدَخَلَتْ عَلَيْهِ «سَوْفَ» فَدَلَّ عَلَى الْمُسْتَقْبَلِ."}]}, {"key": "fail", "title": "الْوَظِيفَةُ النَّحْوِيَّةُ: الْفَاعِلُ", "icon": "🦁", "desc": "تَرْكِيزٌ خَاصٌّ عَلَى الْوَظِيفَةِ النَّحْوِيَّةِ", "rule": "مَنْ قَامَ بِالْفِعْلِ؟", "questions": [{"q": "«قَرَأَ الطَّالِبُ الْقِصَّةَ.» الْفَاعِلُ فِي الْجُمْلَةِ هُوَ:", "opts": ["قَرَأَ", "الطَّالِبُ", "الْقِصَّةَ", "لَا يُوجَدُ فَاعِلٌ"], "a": 1, "why": "سَأَلْنَا: مَنْ قَرَأَ الْقِصَّةَ؟ فَكَانَتِ الْإِجَابَةُ: الطَّالِبُ، فَهُوَ الْفَاعِلُ."}, {"q": "الْفَاعِلُ حُكْمُهُ فِي الْإِعْرَابِ:", "opts": ["مَنْصُوبٌ", "مَجْرُورٌ", "مَرْفُوعٌ", "مَجْزُومٌ"], "a": 2, "why": "الْفَاعِلُ مَرْفُوعٌ دَائِمًا، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ غَالِبًا."}, {"q": "«غَرَّدَ الْعُصْفُورُ فَوْقَ الشَّجَرَةِ.» مَا إِعْرَابُ كَلِمَةِ «الْعُصْفُورُ»؟", "opts": ["مَفْعُولٌ بِهِ مَنْصُوبٌ", "فَاعِلٌ مَرْفُوعٌ", "مُبْتَدَأٌ مَرْفُوعٌ", "اِسْمٌ مَجْرُورٌ"], "a": 1, "why": "مَنْ غَرَّدَ؟ الْعُصْفُورُ، فَهُوَ فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ."}, {"q": "بِمَاذَا نَسْأَلُ لِنَعْرِفَ الْفَاعِلَ؟", "opts": ["نَسْأَلُ بِـ«مَاذَا؟»", "نَسْأَلُ بِـ«مَنْ؟»", "نَسْأَلُ بِـ«أَيْنَ؟»", "نَسْأَلُ بِـ«كَيْفَ؟»"], "a": 1, "why": "نَسْأَلُ عَنِ الْفَاعِلِ بِـ«مَنْ؟» لِلْعَاقِلِ، وَبِـ«مَا؟» لِغَيْرِ الْعَاقِلِ."}, {"q": "«نَجَحَ الْمُجْتَهِدُ فِي الِاخْتِبَارِ.» عَلَامَةُ رَفْعِ الْفَاعِلِ هِيَ:", "opts": ["الْفَتْحَةُ", "الْكَسْرَةُ", "الضَّمَّةُ", "السُّكُونُ"], "a": 2, "why": "«الْمُجْتَهِدُ» فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ عَلَى آخِرِهِ."}, {"q": "أَيُّ جُمْلَةٍ فِيهَا فَاعِلٌ؟", "opts": ["الْجَوُّ جَمِيلٌ.", "كَتَبَتْ سَارَةُ الدَّرْسَ.", "الْكِتَابُ جَدِيدٌ.", "فِي الْمَدْرَسَةِ مُعَلِّمٌ."], "a": 1, "why": "فِي «كَتَبَتْ سَارَةُ الدَّرْسَ» كَلِمَةُ «سَارَةُ» فَاعِلٌ؛ لِأَنَّهَا هِيَ الَّتِي قَامَتْ بِالْكِتَابَةِ."}, {"q": "«شَرِبَ الْقِطُّ اللَّبَنَ.» الْفَاعِلُ وَالْمَفْعُولُ بِهِ هُمَا:", "opts": ["اللَّبَنَ — الْقِطُّ", "الْقِطُّ — اللَّبَنَ", "شَرِبَ — الْقِطُّ", "شَرِبَ — اللَّبَنَ"], "a": 1, "why": "مَنْ شَرِبَ؟ الْقِطُّ فَهُوَ الْفَاعِلُ، وَمَاذَا شَرِبَ؟ اللَّبَنَ فَهُوَ الْمَفْعُولُ بِهِ."}, {"q": "أَكْمِلْ بِفَاعِلٍ مُنَاسِبٍ: «حَضَرَ ______ إِلَى الْمَدْرَسَةِ مُبَكِّرًا.»", "opts": ["الطَّالِبُ", "الطَّالِبَ", "الطَّالِبِ", "يَحْضُرُ"], "a": 0, "why": "«الطَّالِبُ» فَاعِلٌ مَرْفُوعٌ بِالضَّمَّةِ؛ لِأَنَّهُ هُوَ الَّذِي قَامَ بِالْحُضُورِ."}]}, {"key": "mafool", "title": "الْوَظِيفَةُ النَّحْوِيَّةُ: الْمَفْعُولُ بِهِ", "icon": "🎯", "desc": "تَرْكِيزٌ خَاصٌّ عَلَى الْوَظِيفَةِ النَّحْوِيَّةِ", "rule": "الْمَفْعُولُ بِهِ اسْمٌ مَنْصُوبٌ يَدُلُّ عَلَى مَنْ وَقَعَ عَلَيْهِ فِعْلُ الْفَاعِلِ، وَنَعْرِفُهُ بِالسُّؤَالِ عَنْهُ بِـ«مَاذَا؟». عَلَامَةُ نَصْبِهِ هُنَا الْفَتْحَةُ الَّتِي تَظْهَرُ عَلَى الْحَرْفِ الْأَخِيرِ مِنْهُ.", "questions": [{"q": "مَا الْمَفْعُولُ بِهِ كَمَا تَعَلَّمْتَهُ فِي الدَّرْسِ؟", "opts": ["اِسْمٌ مَنْصُوبٌ يَدُلُّ عَلَى مَنْ وَقَعَ عَلَيْهِ فِعْلُ الْفَاعِلِ", "اِسْمٌ مَرْفُوعٌ يَدُلُّ عَلَى مَنْ فَعَلَ الْفِعْلَ", "فِعْلٌ يَدُلُّ عَلَى حَدَثٍ فِي زَمَنٍ مُعَيَّنٍ", "اِسْمٌ يَبْدَأُ بِهِ الْكَلَامُ وَيُخْبِرُ عَنْهُ"], "a": 0, "why": "الْمَفْعُولُ بِهِ اسْمٌ مَنْصُوبٌ يَدُلُّ عَلَى مَنْ وَقَعَ عَلَيْهِ فِعْلُ الْفَاعِلِ.", "kind": "define"}, {"q": "فِي جُمْلَةِ الْكِتَابِ: «يَقْرَأُ التِّلْمِيذُ قِصَّةً مُفِيدَةً»، مَا الْمَفْعُولُ بِهِ؟", "opts": ["قِصَّةً", "يَقْرَأُ", "التِّلْمِيذُ", "مُفِيدَةً"], "a": 0, "why": "نَسْأَلُ: مَاذَا يَقْرَأُ التِّلْمِيذُ؟ الْجَوَابُ: قِصَّةً، فَهِيَ الْمَفْعُولُ بِهِ.", "kind": "identify"}, {"q": "إِذَا سَأَلْنَا عَنِ الْمَفْعُولِ بِهِ فِي جُمْلَةِ: «يَقْرَأُ التِّلْمِيذُ قِصَّةً مُفِيدَةً» فَبِأَيِّ كَلِمَةٍ نَسْأَلُ؟", "opts": ["مَاذَا؟", "مَنْ؟", "أَيْنَ؟", "مَتَى؟"], "a": 0, "why": "نَعْرِفُ الْمَفْعُولَ بِهِ بِالسُّؤَالِ عَنْهُ بِـ«مَاذَا؟»: مَاذَا يَقْرَأُ التِّلْمِيذُ؟", "kind": "madha"}, {"q": "فِي جُمْلَةِ الْكِتَابِ: «أَنْجَزَ الْمُهَنْدِسُ الْمَشْرُوعَ»، مَا الْمَفْعُولُ بِهِ؟", "opts": ["الْمَشْرُوعَ", "أَنْجَزَ", "الْمُهَنْدِسُ", "لَا يُوجَدُ مَفْعُولٌ بِهِ"], "a": 0, "why": "مَاذَا أَنْجَزَ الْمُهَنْدِسُ؟ الْمَشْرُوعَ، فَهُوَ الْمَفْعُولُ بِهِ.", "kind": "identify"}, {"q": "فِي جُمْلَةِ الْكِتَابِ: «زَرَعَ خَالِدٌ زُهُورًا فِي حَدِيقَتِهِمْ»، مَنِ الْفَاعِلُ وَمَا الْمَفْعُولُ بِهِ؟", "opts": ["الْفَاعِلُ: خَالِدٌ، وَالْمَفْعُولُ بِهِ: زُهُورًا", "الْفَاعِلُ: زُهُورًا، وَالْمَفْعُولُ بِهِ: خَالِدٌ", "الْفَاعِلُ: زَرَعَ، وَالْمَفْعُولُ بِهِ: خَالِدٌ", "الْفَاعِلُ: خَالِدٌ، وَالْمَفْعُولُ بِهِ: حَدِيقَتِهِمْ"], "a": 0, "why": "مَنْ زَرَعَ؟ خَالِدٌ فَهُوَ الْفَاعِلُ، وَمَاذَا زَرَعَ؟ زُهُورًا فَهِيَ الْمَفْعُولُ بِهِ.", "kind": "distinguish"}, {"q": "مَا عَلَامَةُ نَصْبِ الْمَفْعُولِ بِهِ فِي هَذَا الدَّرْسِ؟", "opts": ["الْفَتْحَةُ الَّتِي تَظْهَرُ عَلَى الْحَرْفِ الْأَخِيرِ مِنْهُ", "الضَّمَّةُ الَّتِي تَظْهَرُ عَلَى الْحَرْفِ الْأَخِيرِ مِنْهُ", "الْكَسْرَةُ الَّتِي تَظْهَرُ عَلَى الْحَرْفِ الْأَخِيرِ مِنْهُ", "السُّكُونُ الَّذِي يَظْهَرُ عَلَى الْحَرْفِ الْأَخِيرِ مِنْهُ"], "a": 0, "why": "عَلَامَةُ نَصْبِ الْمَفْعُولِ بِهِ هُنَا الْفَتْحَةُ الَّتِي تَظْهَرُ عَلَى الْحَرْفِ الْأَخِيرِ مِنْهُ.", "kind": "sign"}, {"q": "فِي جُمْلَةِ: «يَقْرَأُ التِّلْمِيذُ قِصَّةً مُفِيدَةً»، مَا إِعْرَابُ كَلِمَةِ «قِصَّةً»؟", "opts": ["مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ عَلَى آخِرِهِ", "فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ عَلَى آخِرِهِ", "فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ", "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْكَسْرَةُ الظَّاهِرَةُ عَلَى آخِرِهِ"], "a": 0, "why": "قِصَّةً: مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ عَلَى آخِرِهِ.", "kind": "irab"}, {"q": "فِي جُمْلَةِ الْكِتَابِ: «شَكَرَ الْمُسْلِمُونَ رَبَّهُمْ»، مَا الْمَفْعُولُ بِهِ؟", "opts": ["رَبَّهُمْ", "شَكَرَ", "الْمُسْلِمُونَ", "لَا يُوجَدُ مَفْعُولٌ بِهِ"], "a": 0, "why": "مَاذَا شَكَرَ الْمُسْلِمُونَ؟ رَبَّهُمْ، فَهُوَ الْمَفْعُولُ بِهِ.", "kind": "identify"}, {"q": "أَيُّ جُمْلَةٍ مِنَ الْجُمَلِ الْآتِيَةِ لَيْسَ فِيهَا مَفْعُولٌ بِهِ؟", "opts": ["اِنْطَلَقَتْ مِيَاهُ النَّافُورَةِ الْمَائِيَّةِ", "يَقْرَأُ التِّلْمِيذُ قِصَّةً مُفِيدَةً", "أَنْجَزَ الْمُهَنْدِسُ الْمَشْرُوعَ", "زَرَعَ خَالِدٌ زُهُورًا فِي حَدِيقَتِهِمْ"], "a": 0, "why": "فِعْلُ «اِنْطَلَقَتْ» فِعْلٌ لَازِمٌ يَكْتَفِي بِفَاعِلِهِ، فَلَا مَفْعُولَ بِهِ فِي الْجُمْلَةِ.", "kind": "distinguish"}, {"q": "مَا الْفِعْلُ اللَّازِمُ كَمَا فِي حِوَارِ الْكِتَابِ «أَيْنَ اخْتَفَى الْمَفْعُولُ بِهِ؟»؟", "opts": ["الْفِعْلُ الَّذِي يَلْزَمُ الْفَاعِلَ وَيَكْتَفِي بِهِ، فَلَا يَحْتَاجُ إِلَى مَفْعُولٍ بِهِ", "الْفِعْلُ الَّذِي يَتَعَدَّى الْفَاعِلَ وَيَحْتَاجُ إِلَى مَفْعُولٍ بِهِ يُكْمِلُ الْمَعْنَى", "الْفِعْلُ الَّذِي يَبْدَأُ بِهِ الْكَلَامُ دَائِمًا", "الْفِعْلُ الَّذِي يَقْبَلُ هَاءَ الْغَائِبِ فِي آخِرِهِ"], "a": 0, "why": "الْفِعْلُ اللَّازِمُ هُوَ الَّذِي يَلْزَمُ الْفَاعِلَ وَيَكْتَفِي بِهِ، فَلَا يَحْتَاجُ إِلَى مَفْعُولٍ بِهِ.", "kind": "define"}, {"q": "مَا الْفِعْلُ الْمُتَعَدِّي كَمَا فِي حِوَارِ الْكِتَابِ؟", "opts": ["الْفِعْلُ الَّذِي يَتَعَدَّى الْفَاعِلَ وَيَحْتَاجُ إِلَى مَفْعُولٍ بِهِ يُكْمِلُ الْمَعْنَى", "الْفِعْلُ الَّذِي يَلْزَمُ الْفَاعِلَ وَيَكْتَفِي بِهِ", "الْفِعْلُ الَّذِي لَا يَقْبَلُ هَاءَ الْغَائِبِ", "الْفِعْلُ الَّذِي يَدُلُّ عَلَى زَمَنٍ مَاضٍ فَقَطْ"], "a": 0, "why": "الْفِعْلُ الْمُتَعَدِّي يَتَعَدَّى الْفَاعِلَ، وَيَحْتَاجُ إِلَى مَفْعُولٍ بِهِ يُكْمِلُ الْمَعْنَى.", "kind": "define"}, {"q": "لِاكْتِشَافِ نَوْعِ الْفِعْلِ مِنْ حَيْثُ التَّعَدِّي وَاللُّزُومِ نُضِيفُ فِي آخِرِهِ ضَمِيرَ ..........", "opts": ["هَاءَ الْغَائِبِ", "يَاءَ الْمُتَكَلِّمِ", "تَاءَ التَّأْنِيثِ", "نُونَ النِّسْوَةِ"], "a": 0, "why": "نُضِيفُ الضَّمِيرَ (هَاءَ الْغَائِبِ) فِي آخِرِ الْفِعْلِ، فَإِنْ قَبِلَهُ فَهُوَ مُتَعَدٍّ، وَإِنْ لَمْ يَقْبَلْهُ فَهُوَ لَازِمٌ.", "kind": "apply"}]}, {"key": "shiir", "title": "النَّصُّ الشِّعْرِيُّ: لِمَ تَأَلَّمَتِ الْفَرَاشَةُ؟", "icon": "🦋", "desc": "فَهْمُ النَّصِّ وَقِيَمُهُ", "rule": "الْفَرَاشَةُ كَائِنٌ رَقِيقٌ جَمِيلٌ، وَعَلَيْنَا أَنْ نَرْفُقَ بِالْحَيَوَانِ وَالطَّيْرِ وَأَلَّا نُؤْذِيَهُ، فَالرِّفْقُ بِالْحَيَوَانِ خُلُقٌ كَرِيمٌ.", "questions": [{"q": "مَا مَعْنَى كَلِمَةِ «تَأَلَّمَتْ»؟", "opts": ["شَعَرَتْ بِالْأَلَمِ وَالْوَجَعِ", "فَرِحَتْ وَسَعِدَتْ", "طَارَتْ بَعِيدًا", "نَامَتْ طَوِيلًا"], "a": 0, "why": "تَأَلَّمَتْ تَعْنِي شَعَرَتْ بِالْأَلَمِ وَالْوَجَعِ."}, {"q": "لِمَاذَا تَأَلَّمَتِ الْفَرَاشَةُ فِي النَّصِّ؟", "opts": ["لِأَنَّهَا أُوذِيَتْ وَلَمْ يُرْفَقْ بِهَا", "لِأَنَّهَا جَائِعَةٌ", "لِأَنَّهَا تُرِيدُ النَّوْمَ", "لِأَنَّهَا كَبِيرَةٌ"], "a": 0, "why": "تَأَلَّمَتِ الْفَرَاشَةُ لِأَنَّهَا كَائِنٌ رَقِيقٌ أُوذِيَ وَلَمْ يُرْفَقْ بِهِ."}, {"q": "مَا الْقِيمَةُ الَّتِي يَدْعُو إِلَيْهَا النَّصُّ؟", "opts": ["الرِّفْقُ بِالْحَيَوَانِ وَعَدَمُ إِيذَائِهِ", "صَيْدُ الْفَرَاشَاتِ", "اللَّعِبُ فِي الْحَدِيقَةِ", "السَّفَرُ بَعِيدًا"], "a": 0, "why": "يَدْعُو النَّصُّ إِلَى الرِّفْقِ بِالْحَيَوَانِ وَالطَّيْرِ وَعَدَمِ إِيذَائِهِ."}, {"q": "مَا ضِدُّ كَلِمَةِ «الرِّفْقِ»؟", "opts": ["الْقَسْوَةُ", "اللِّينُ", "الْحَنَانُ", "الرَّحْمَةُ"], "a": 0, "why": "ضِدُّ الرِّفْقِ هُوَ الْقَسْوَةُ وَالْعُنْفُ."}, {"q": "كَيْفَ تَتَصَرَّفُ إِذَا رَأَيْتَ فَرَاشَةً فِي الْحَدِيقَةِ؟", "opts": ["أَتَأَمَّلُ جَمَالَهَا وَلَا أُمْسِكُهَا بِقُوَّةٍ", "أُمْسِكُهَا مِنْ جَنَاحَيْهَا", "أَطْرُدُهَا بِالْحِجَارَةِ", "أَحْبِسُهَا فِي عُلْبَةٍ"], "a": 0, "why": "الْفَرَاشَةُ رَقِيقَةٌ، نَتَأَمَّلُ جَمَالَهَا وَلَا نُؤْذِيهَا وَلَا نُمْسِكُهَا بِقُوَّةٍ."}, {"q": "مَا مُرَادِفُ كَلِمَةِ «رَقِيقَةٍ»؟", "opts": ["ضَعِيفَةٌ لَطِيفَةٌ", "قَوِيَّةٌ شَدِيدَةٌ", "كَبِيرَةٌ ضَخْمَةٌ", "سَرِيعَةٌ جِدًّا"], "a": 0, "why": "رَقِيقَةٌ تَعْنِي ضَعِيفَةً لَطِيفَةً تَتَأَثَّرُ بِسُهُولَةٍ."}, {"q": "النَّصُّ الشِّعْرِيُّ «لِمَ تَأَلَّمَتِ الْفَرَاشَةُ؟» مِنْ نُصُوصِ:", "opts": ["الِاسْتِظْهَارِ", "الِاسْتِمَاعِ", "الْفَهْمِ الْقِرَائِيِّ", "التَّوَاصُلِ الْكِتَابِيِّ"], "a": 0, "why": "النَّصُّ الشِّعْرِيُّ مِنْ نُصُوصِ الِاسْتِظْهَارِ فِي الْوَحْدَةِ الْأُولَى."}, {"q": "مَاذَا نَتَعَلَّمُ مِنْ تَأَلُّمِ الْفَرَاشَةِ؟", "opts": ["أَنَّ الْحَيَوَانَ يَشْعُرُ بِالْأَلَمِ مِثْلَنَا فَنَرْفُقُ بِهِ", "أَنَّ الْفَرَاشَةَ لَا تَشْعُرُ", "أَنَّ إِيذَاءَ الْحَيَوَانِ لَعِبٌ", "أَنَّ الْفَرَاشَةَ قَوِيَّةٌ"], "a": 0, "why": "الْحَيَوَانُ يَشْعُرُ بِالْأَلَمِ مِثْلَنَا، لِذَلِكَ نَرْفُقُ بِهِ وَلَا نُؤْذِيهِ."}]}, {"key": "tawasul", "title": "التَّوَاصُلُ الشَّفَهِيُّ وَالْكِتَابِيُّ", "icon": "✍️", "desc": "إِبْدَاءُ الرَّأْيِ وَوَصْفُ الْمُشَاهَدَاتِ وَكِتَابَةُ الْقِصَّةِ", "rule": "فِي التَّوَاصُلِ الشَّفَهِيِّ نُبْدِي الرَّأْيَ وَنَصِفُ الْمُشَاهَدَاتِ وَنُمَثِّلُ الْحِوَارَ، وَفِي التَّوَاصُلِ الْكِتَابِيِّ نَكْتُبُ قِصَّةً لَهَا بِدَايَةٌ وَوَسَطٌ وَنِهَايَةٌ.", "questions": [{"q": "عِنْدَمَا نُبْدِي رَأْيَنَا فِي مَوْضُوعٍ نَقُولُ:", "opts": ["أَرَى أَنَّ... لِأَنَّ...", "لَا أَعْرِفُ شَيْئًا", "اسْكُتْ يَا صَدِيقِي", "انْتَهَى الْكَلَامُ"], "a": 0, "why": "إِبْدَاءُ الرَّأْيِ يَكُونُ بِقَوْلِنَا: أَرَى أَنَّ... مَعَ ذِكْرِ السَّبَبِ."}, {"q": "مَا عَنَاصِرُ الْقِصَّةِ؟", "opts": ["بِدَايَةٌ وَوَسَطٌ وَنِهَايَةٌ وَشَخْصِيَّاتٌ", "عُنْوَانٌ فَقَطْ", "صُوَرٌ فَقَطْ", "أَسْئِلَةٌ فَقَطْ"], "a": 0, "why": "لِلْقِصَّةِ بِدَايَةٌ وَوَسَطٌ (أَحْدَاثٌ) وَنِهَايَةٌ وَشَخْصِيَّاتٌ."}, {"q": "عِنْدَ وَصْفِ مُشَاهَدَاتِنَا فِي رِحْلَةٍ نَذْكُرُ:", "opts": ["مَا رَأَيْنَاهُ وَسَمِعْنَاهُ بِتَرْتِيبٍ", "أَشْيَاءَ لَمْ نَرَهَا", "أَحْلَامَنَا فَقَطْ", "أَسْمَاءَ أَصْدِقَائِنَا فَقَطْ"], "a": 0, "why": "وَصْفُ الْمُشَاهَدَاتِ يَعْنِي ذِكْرَ مَا رَأَيْنَاهُ وَسَمِعْنَاهُ بِتَرْتِيبٍ وَوُضُوحٍ."}, {"q": "فِي تَمْثِيلِ الْحِوَارِ يَجِبُ أَنْ:", "opts": ["نَتَحَدَّثَ بِصَوْتٍ وَاضِحٍ وَنُصْغِيَ لِلْآخَرِينَ", "نَصْرُخَ بِصَوْتٍ عَالٍ", "نُقَاطِعَ زُمَلَاءَنَا", "نَتَكَلَّمَ جَمِيعًا فِي وَقْتٍ وَاحِدٍ"], "a": 0, "why": "فِي الْحِوَارِ نَتَحَدَّثُ بِوُضُوحٍ وَنُصْغِي لِلْآخَرِينَ وَلَا نُقَاطِعُهُمْ."}, {"q": "أَيُّ عِبَارَةٍ تُعَبِّرُ عَنْ رَأْيٍ؟", "opts": ["أُفَضِّلُ الْقِرَاءَةَ لِأَنَّهَا تُفِيدُنِي", "الْكِتَابُ عَلَى الطَّاوِلَةِ", "ذَهَبْتُ إِلَى الْمَدْرَسَةِ", "الْجَوُّ حَارٌّ الْيَوْمَ"], "a": 0, "why": "«أُفَضِّلُ... لِأَنَّ...» عِبَارَةٌ تُعَبِّرُ عَنِ الرَّأْيِ مَعَ التَّعْلِيلِ."}, {"q": "عِنْدَ كِتَابَةِ قِصَّةٍ مِنْ مُشَاهَدَاتٍ مَعْرُوضَةٍ نَبْدَأُ بِـ:", "opts": ["تَرْتِيبِ الْمُشَاهَدَاتِ وَكِتَابَةِ الْأَحْدَاثِ بِتَسَلْسُلٍ", "النِّهَايَةِ أَوَّلًا", "كِتَابَةِ الْعُنْوَانِ فَقَطْ", "رَسْمِ الصُّوَرِ فَقَطْ"], "a": 0, "why": "نُرَتِّبُ الْمُشَاهَدَاتِ أَوَّلًا ثُمَّ نَكْتُبُ الْأَحْدَاثَ بِتَسَلْسُلٍ مِنَ الْبِدَايَةِ إِلَى النِّهَايَةِ."}, {"q": "مَا أَهَمِّيَّةُ الْإِصْغَاءِ الْجَيِّدِ فِي التَّوَاصُلِ الشَّفَهِيِّ؟", "opts": ["يُسَاعِدُنَا عَلَى فَهْمِ الْمُتَحَدِّثِ وَالرَّدِّ عَلَيْهِ", "يُضَيِّعُ الْوَقْتَ", "لَا أَهَمِّيَّةَ لَهُ", "يَجْعَلُنَا نَنْسَى"], "a": 0, "why": "الْإِصْغَاءُ الْجَيِّدُ يُسَاعِدُنَا عَلَى فَهْمِ مَا يَقُولُهُ الْمُتَحَدِّثُ وَالرَّدِّ عَلَيْهِ بِأَدَبٍ."}, {"q": "عِنْدَ إِكْمَالِ كِتَابَةِ قِصَّةٍ مَقْرُوءَةٍ نُرَاعِي:", "opts": ["أَنْ تَكُونَ النِّهَايَةُ مُنَاسِبَةً لِلْأَحْدَاثِ وَالشَّخْصِيَّاتِ", "أَنْ نُغَيِّرَ الشَّخْصِيَّاتِ كُلَّهَا", "أَنْ نَكْتُبَ نِهَايَةً لَا عَلَاقَةَ لَهَا بِالْقِصَّةِ", "أَنْ نَحْذِفَ الْبِدَايَةَ"], "a": 0, "why": "إِكْمَالُ الْقِصَّةِ يَكُونُ بِنِهَايَةٍ مُنَاسِبَةٍ لِأَحْدَاثِهَا وَشَخْصِيَّاتِهَا."}]}];
+let queue=[],idx=0,score=0,attempts=0,locked=false,perSec={},mode='all',studentName='';
+const $=id=>document.getElementById(id);
+const letters=["أ","ب","ج","د"];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildHome(){
+ const g=$('lessonGrid');g.innerHTML='';
+ SECTIONS.forEach((s,i)=>{
+  const b=document.createElement('button');b.className='lesson';
+  b.innerHTML='<span class="icon">'+s.icon+'</span><span>'+s.title+'</span><span class="count">'+s.questions.length+' سُؤَالًا</span>';
+  b.onclick=()=>startQuiz(i);g.appendChild(b);
+ });
+}
+function startQuiz(m){
+ mode=m;studentName=$('studentName').value.trim()||'بَطَلُنَا الْعَزِيزُ';
+ queue=[];perSec={};
+ const secs=(m==='all')?SECTIONS:[SECTIONS[m]];
+ secs.forEach(s=>{perSec[s.title]={got:0,total:s.questions.length};
+   s.questions.forEach(q=>queue.push({q:q,sec:s}));});
+ if(m==='all'){ /* keep lesson order for study flow */ }
+ idx=0;score=0;
+ $('home').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');
+ showQ();window.scrollTo(0,0);
+}
+function showQ(){
+ const item=queue[idx],q=item.q,s=item.sec;attempts=0;locked=false;
+ $('pillLesson').textContent=s.icon+' '+s.title;
+ $('pillNum').textContent=(idx+1)+' / '+queue.length;
+ $('pillScore').textContent=score;
+ $('progFill').style.width=(idx/queue.length*100)+'%';
+ $('ruleBox').innerHTML='<b>الْقَاعِدَةُ الذَّهَبِيَّةُ:</b> '+s.rule;
+ $('qBadge').textContent=s.title;$('qNum').textContent='السُّؤَالُ '+(idx+1);
+ $('qText').textContent=q.q;
+ const fb=$('feedback');fb.className='feedback';fb.innerHTML='';
+ $('nextBtn').classList.remove('show');
+ const box=$('options');box.innerHTML='';
+ const order=shuffle(q.opts.map((o,i)=>i));
+ order.forEach((oi,pos)=>{
+  const b=document.createElement('button');b.className='opt';b.dataset.oi=oi;
+  b.innerHTML='<span class="letter">'+letters[pos]+'</span>'+q.opts[oi];
+  b.onclick=()=>answer(b,oi);box.appendChild(b);
+ });
+}
+function answer(btn,oi){
+ if(locked||btn.disabled)return;
+ const q=queue[idx].q,fb=$('feedback');
+ if(oi===q.a){
+  locked=true;btn.classList.add('correct');
+  const pts=(attempts===0)?1:0.5;score+=pts;perSec[queue[idx].sec.title].got+=pts;
+  $('pillScore').textContent=score;
+  fb.className='feedback show good';
+  fb.innerHTML='<div class="title good">'+(attempts===0?'🎉 أَحْسَنْتَ يَا بَطَلُ! إِجَابَةٌ صَحِيحَةٌ':'👏 صَحِيحٌ فِي الْمُحَاوَلَةِ الثَّانِيَةِ! نِصْفُ دَرَجَةٍ')+'</div><p>'+q.why+'</p>';
+  [...$('options').children].forEach(b=>b.disabled=true);
+  $('nextBtn').classList.add('show');
+  $('nextBtn').textContent=(idx===queue.length-1)?'عَرْضُ النَّتِيجَةِ 🏆':'السُّؤَالُ التَّالِي ⬅';
+ }else{
+  attempts++;btn.classList.add('wrong');btn.disabled=true;
+  if(attempts===1){
+   fb.className='feedback show bad';
+   fb.innerHTML='<div class="title bad">💪 عِنْدَكَ مُحَاوَلَةٌ ثَانِيَةٌ وَاحِدَةٌ، فَكِّرْ جَيِّدًا!</div>';
+  }else{
+   locked=true;
+   [...$('options').children].forEach(b=>{b.disabled=true;if(+b.dataset.oi===q.a)b.classList.add('correct');});
+   fb.className='feedback show bad';
+   fb.innerHTML='<div class="title bad">لَا بَأْسَ يَا بَطَلُ، تَعَلَّمْ مِنَ الشَّرْحِ!</div><p>'+q.why+'</p>';
+   $('nextBtn').classList.add('show');
+   $('nextBtn').textContent=(idx===queue.length-1)?'عَرْضُ النَّتِيجَةِ 🏆':'السُّؤَالُ التَّالِي ⬅';
+  }
+ }
+}
+function nextQ(){if(idx<queue.length-1){idx++;showQ();window.scrollTo(0,0);}else showResult();}
+function goHome(){$('quiz').classList.add('hidden');$('result').classList.add('hidden');$('home').classList.remove('hidden');window.scrollTo(0,0);}
+function showResult(){
+ $('quiz').classList.add('hidden');
+ const total=queue.length,pct=Math.round(score/total*100);
+ const stars=pct>=90?3:pct>=70?2:pct>=50?1:0;
+ let rows='';
+ Object.keys(perSec).forEach(k=>{const p=perSec[k];
+  rows+='<div class="stat"><div class="num">'+p.got+' / '+p.total+'</div><div class="lbl">'+k+'</div></div>';});
+ const r=$('result');r.classList.remove('hidden');
+ r.innerHTML='<div class="result" style="margin-top:20px;text-align:center">'
+ +'<div class="trophy">🏆</div>'
+ +'<p class="question">أَحْسَنْتَ يَا '+studentName+'!</p>'
+ +'<div class="stars">'+'⭐'.repeat(stars)+'<span class="off">'+'⭐'.repeat(3-stars)+'</span></div>'
+ +'<p class="score">نَتِيجَتُكَ: '+score+' مِنْ '+total+' ('+pct+'٪)</p>'
+ +'<div class="breakdown">'+rows+'</div>'
+ +'<p class="teacher-congrats">يُهَنِّئُكَ أُسْتَاذُكَ أ/ السَّيِّد حَمْدِي — 0500807426</p>'
+ +'<div class="cert-wrap" id="certWrap"></div>'
+ +'<div class="btns"><button class="allbtn" onclick="makeCert('+pct+')">📜 تَحْمِيلُ شَهَادَةِ التَّقْدِيرِ</button>'
+ +'<button class="ghost" onclick="goHome()">مُسَابَقَةٌ جَدِيدَةٌ</button></div></div>';
+ window.scrollTo(0,0);
+}
+function makeCert(pct){
+ const c=document.createElement('canvas');c.width=1200;c.height=850;const x=c.getContext('2d');
+ x.fillStyle='#0f1720';x.fillRect(0,0,1200,850);
+ x.strokeStyle='#c9a45c';x.lineWidth=10;x.strokeRect(35,35,1130,780);
+ x.strokeStyle='#3fa7a0';x.lineWidth=3;x.strokeRect(60,60,1080,730);
+ x.textAlign='center';x.fillStyle='#e8c37a';
+ x.font='bold 54px "Noto Kufi Arabic",sans-serif';x.fillText('شَهَادَةُ تَقْدِيرٍ',600,170);
+ x.fillStyle='#eef2f4';x.font='36px "Noto Naskh Arabic",serif';
+ x.fillText('تُقَدَّمُ هَذِهِ الشَّهَادَةُ إِلَى الْبَطَلِ',600,260);
+ x.fillStyle='#3fa7a0';x.font='bold 64px "Noto Kufi Arabic",sans-serif';x.fillText(studentName,600,360);
+ x.fillStyle='#eef2f4';x.font='34px "Noto Naskh Arabic",serif';
+ x.fillText('لِتَفَوُّقِهِ فِي الْمُسَابَقَةِ الشَّامِلَةِ فِي لُغَتِي — الصَّفُّ الرَّابِعُ',600,460);
+ x.fillText('الْوَحْدَةُ الْأُولَى: صِحَّتِي وَبِيئَتِي',600,525);
+ x.fillStyle='#e8c37a';x.font='bold 44px "Noto Naskh Arabic",serif';
+ x.fillText('النَّتِيجَةُ: '+score+' مِنْ '+queue.length+' ('+pct+'٪)',600,625);
+ x.fillStyle='#a9b7c2';x.font='30px "Noto Naskh Arabic",serif';
+ x.fillText('إِعْدَادُ أ/ السَّيِّد حَمْدِي — 0500807426',600,730);
+ c.toBlob(async blob=>{
+  const url=URL.createObjectURL(blob);
+  $('certWrap').innerHTML='<p style="color:var(--mut)">اِضْغَطْ مُطَوَّلًا عَلَى الصُّورَةِ لِحِفْظِهَا</p><img src="'+url+'" alt="شهادة تقدير">';
+  const file=new File([blob],'certificate.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'شهادة تقدير'});}catch(e){}}
+  else{const a=document.createElement('a');a.href=url;a.download='certificate.png';a.click();}
+ },'image/png');
+}
+buildHome();
+</script>
+</body>
+</html>
