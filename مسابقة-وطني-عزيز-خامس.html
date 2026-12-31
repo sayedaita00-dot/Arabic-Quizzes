@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مسابقة وطني عزيز — الصف الخامس</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Naskh Arabic","Traditional Arabic",serif;background:#0f1720;color:#f5efe0;line-height:2}
+.wrap{max-width:820px;margin:auto;padding:20px}.card{background:#16222e;border:2px solid #c9a45c;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 8px 30px #0008}
+h1{color:#c9a45c;text-align:center}h2{color:#3fa7a0}button{background:#c9a45c;color:#0f1720;border:0;border-radius:12px;padding:12px 22px;font:inherit;font-weight:bold;cursor:pointer;margin:6px}
+button:hover{background:#3fa7a0;color:#fff}input{width:100%;padding:12px;border-radius:12px;border:2px solid #3fa7a0;font:inherit;background:#fff;color:#111}
+.opt{display:block;width:100%;text-align:right;background:#1e2f40;color:#f5efe0;border:1px solid #3fa7a0;margin:8px 0}
+.opt:disabled{opacity:.55}.correct{background:#1d6b4f!important;color:#fff!important}.wrong{background:#8b2e2e!important;color:#fff!important}
+.bar{height:12px;background:#333;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3fa7a0,#c9a45c);transition:.4s}
+.sig{text-align:center;color:#c9a45c;font-weight:bold}.hide{display:none}canvas{max-width:100%;border-radius:12px}
+</style></head><body><div class="wrap">
+<div class="card" id="start"><h1>🏆 مسابقة وَطَنِي عَزِيزٌ</h1><p style="text-align:center">الصف الخامس — الأسبوع الأول — الفصل الدراسي الثاني<br>عدد الأسئلة: 30 سؤالًا • عندك محاولة ثانية بنصف الدرجة</p>
+<label>اكتب اسمك يا بطل:</label><input id="name" placeholder="اسم الطالب"><br><button onclick="begin()">ابدأ المسابقة ▶</button>
+<p class="sig">إعداد أ/ السيد حمدي<br><span dir="ltr">0500807426</span></p></div>
+<div class="card hide" id="quiz"><div class="bar"><i id="prog"></i></div><p id="meta"></p><h2 id="q"></h2><div id="opts"></div><p id="feed"></p><button id="next" class="hide" onclick="nextQ()">السؤال التالي ←</button></div>
+<div class="card hide" id="end"><h1>🎉 انتهت المسابقة</h1><p id="result" style="text-align:center;font-size:1.3em"></p><canvas id="cert" width="1000" height="700"></canvas><br>
+<button onclick="saveCert()">حفظ الشهادة 📜</button><button onclick="location.reload()">العب مرة أخرى 🔄</button><p id="certMsg"></p>
+<p class="sig">إعداد أ/ السيد حمدي • <span dir="ltr">0500807426</span></p></div></div>
+<script>
+const Q=[{"q": "من الشاعر صاحب النص الشعري «وَطَنِي عَزِيزٌ»؟", "o": ["حمود بن عبد الله الغانم", "أحمد شوقي", "حافظ إبراهيم", "محمود سامي البارودي"], "a": 0, "e": "الشاعر هو حمود بن عبد الله الغانم."}, {"q": "ما المكانان المقدسان المذكوران في البيت الثاني؟", "o": ["البيت الحرام وطيبة", "القدس ودمشق", "القاهرة وبغداد", "الرياض وجدة"], "a": 0, "e": "البيت الحرام وطيبة (المدينة المنورة)."}, {"q": "ما معنى كلمة «طَيْبَة» في النص؟", "o": ["المدينة المنورة", "مكة المكرمة", "الطائف", "تبوك"], "a": 0, "e": "طيبة اسم للمدينة المنورة."}, {"q": "بمَ يحكم الشرع المطهر في وطن الشاعر؟", "o": ["بالحق", "بالقوة", "بالمال", "بالعادات"], "a": 0, "e": "يحكم بالحق وينهي ثورة الأحقاد."}, {"q": "ماذا ينهي الشرع المطهر؟", "o": ["ثورة الأحقاد", "حب الوطن", "طلب العلم", "إقامة العدل"], "a": 0, "e": "ينهي ثورة الأحقاد."}, {"q": "ما معنى «تَسْمُو»؟", "o": ["تعلو وترتفع", "تنخفض", "تختفي", "تتوقف"], "a": 0, "e": "تسمو: تعلو وترتفع."}, {"q": "ما معنى «أَرْجَائِهِ»؟", "o": ["أنحائه وجوانبه", "أنهاره", "جباله فقط", "مدنه الكبيرة"], "a": 0, "e": "أرجائه: أنحائه وجوانبه."}, {"q": "ما معنى «الْأَحْقَاد»؟", "o": ["الكراهية والبغضاء", "المحبة والمودة", "الفرح والسرور", "العلم والمعرفة"], "a": 0, "e": "الأحقاد: الكراهية والبغضاء."}, {"q": "ما معنى «مَوْطِن»؟", "o": ["مكان الإقامة والانتماء", "مكان السفر", "مكان اللعب", "مكان السوق"], "a": 0, "e": "الموطن مكان الإقامة والانتماء."}, {"q": "ما ضد كلمة «عَزِيز»؟", "o": ["ذليل", "كريم", "شامخ", "قوي"], "a": 0, "e": "ضد عزيز: ذليل."}, {"q": "ما ضد كلمة «الْخَيْر»؟", "o": ["الشر", "النفع", "البر", "الفضل"], "a": 0, "e": "ضد الخير: الشر."}, {"q": "أكمل البيت: وَطَنِي عَزِيزٌ فِيهِ كُلُّ ......", "o": ["مَحَبَّةٍ", "كَرَاهِيَةٍ", "غُرْبَةٍ", "وَحْدَةٍ"], "a": 0, "e": "فيه كل محبة."}, {"q": "أكمل: وَطَنِي يَسِيرُ الْخَيْرُ فِي ......", "o": ["أَرْجَائِهِ", "أَنْهَارِهِ", "أَسْوَاقِهِ", "طُرُقِهِ"], "a": 0, "e": "يسير الخير في أرجائه."}, {"q": "كيف عبّر الشاعر عن وطنه في البيت الرابع؟", "o": ["وطن عزيز فيه كل محبة تعلو وتسمو", "وطن بعيد لا يعرفه", "وطن صغير ضعيف", "وطن بلا أهل"], "a": 0, "e": "وطني عزيز فيه كل محبة تعلو وتسمو فوق كل سواد."}, {"q": "ما الوطن كما عرّفه النص؟", "o": ["المكان الذي تنتمي إليه ويقيم فيه أهلك وأقاربك", "المكان الذي تزوره في الإجازة", "المدرسة فقط", "الشارع الذي تسكنه"], "a": 0, "e": "المكان الذي تنتمي إليه وتنتسب له ويقيم فيه أهلك وأقاربك."}, {"q": "ما شعار وطننا؟", "o": ["لا إله إلا الله", "العلم نور", "الوطن أولًا", "العمل عبادة"], "a": 0, "e": "شعاره لا إله إلا الله."}, {"q": "ما دستور وطننا؟", "o": ["القرآن", "القانون الوضعي", "العادات", "الشعر"], "a": 0, "e": "دستوره القرآن."}, {"q": "لماذا أسرعت النملة والنحلة والأرنب إلى بيوتهم؟", "o": ["لتحتمي من المطر وتشعر بالدفء والأمان", "لتبحث عن طعام جديد", "لتلعب معًا", "لتهرب من أهلها"], "a": 0, "e": "لتحتمي من المطر وتشعر بالدفء والأمان."}, {"q": "ما الفكرة الرئيسة من قصة «الحضن الدافئ»؟", "o": ["البيت حضن دافئ وحق لكل الأطفال وفيه الأمان والحنان", "المطر مفيد للزرع", "الحيوانات تحب اللعب", "السفر ممتع"], "a": 0, "e": "البيت حضن دافئ وحق لكل الأطفال."}, {"q": "ماذا يجب علينا نحو وطننا؟", "o": ["حبه والمحافظة عليه وخدمته بإخلاص والدفاع عن مقدساته", "تركه عند الشدة", "إهمال ممتلكاته", "عدم الاهتمام به"], "a": 0, "e": "حبه والمحافظة عليه وخدمته بإخلاص."}, {"q": "ماذا يدل الحديثان الشريفان؟", "o": ["حب النبي ﷺ للمدينة المنورة وأن حب الوطن فطرة نبيلة", "كراهية السفر", "حب التجارة", "ترك الوطن"], "a": 0, "e": "يدلان على حب النبي ﷺ للمدينة وحب الوطن فطرة نبيلة."}, {"q": "ماذا دعا النبي ﷺ بخصوص المدينة؟", "o": ["أن يحببها الله إليهم كحبهم مكة أو أشد", "أن يتركها أهلها", "أن تبعد عن مكة", "أن تصبح صحراء"], "a": 0, "e": "دعا أن يحببها الله إليهم كحبهم مكة أو أشد."}, {"q": "ماذا كان النبي ﷺ يفعل إذا عاد من سفر ورأى المدينة؟", "o": ["يسرع براحلته شوقًا إليها", "يتوقف بعيدًا عنها", "يعود من حيث أتى", "ينام في الطريق"], "a": 0, "e": "كان يسرع براحلته شوقًا إليها."}, {"q": "أي كلمة تدل على شعور الشاعر نحو وطنه؟", "o": ["عزيز", "سائلًا", "مفتشًا", "يسير"], "a": 0, "e": "وصفه بالعزيز يدل على حبه وتقديره."}, {"q": "ما نوع الأسلوب في: يَا سَائِلًا عَنْ مَوْطِنِي وَبِلَادِي؟", "o": ["نداء", "استفهام", "نهي", "تمنٍّ"], "a": 0, "e": "أسلوب نداء بأداة النداء يا."}, {"q": "ما جمع كلمة «وَطَن»؟", "o": ["أوطان", "وطنيات", "مواطنون", "وطنات"], "a": 0, "e": "جمع وطن: أوطان."}, {"q": "ما مفرد كلمة «الْأَجْدَاد»؟", "o": ["الجد", "الجدة", "الجداد", "المجد"], "a": 0, "e": "مفرد الأجداد: الجد."}, {"q": "في كتابة اليوميات يُراعى ذكر ......", "o": ["التاريخ وترتيب الأحداث وسلامة اللغة وخاتمة تعبر عن الشعور", "أسماء الأصدقاء فقط", "عدد الصفحات فقط", "الرسوم فقط"], "a": 0, "e": "يراعى التاريخ وترتيب الأحداث وسلامة اللغة والخاتمة."}, {"q": "النص الوصفي في الفن الكتابي يستخدم ......", "o": ["صفات دقيقة ويبين الشعور نحو المكان", "أرقامًا فقط", "حوارًا فقط", "أسئلة فقط"], "a": 0, "e": "يستخدم صفات دقيقة ويبين الشعور."}, {"q": "من قيم الدرس التي نتعلمها:", "o": ["حب الوطن والمحافظة عليه وخدمته بإخلاص", "إهمال الممتلكات", "كراهية الآخرين", "ترك الأهل"], "a": 0, "e": "حب الوطن والمحافظة عليه وخدمته بإخلاص."}];
+let i=0,score=0,tries=0,student="",cur=[];
+function shuffle(a){a=[...a];for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
+function begin(){student=document.getElementById('name').value.trim();if(!student){alert('اكتب اسمك أولًا يا بطل');return}
+document.getElementById('start').classList.add('hide');document.getElementById('quiz').classList.remove('hide');show()}
+function show(){tries=0;const item=Q[i];cur=shuffle(item.o.map((t,idx)=>({t,ok:idx===item.a})));
+document.getElementById('meta').textContent=`السؤال ${i+1} من ${Q.length} • نقاطك: ${score}`;
+document.getElementById('prog').style.width=(i/Q.length*100)+'%';
+document.getElementById('q').textContent=item.q;document.getElementById('feed').textContent='';
+document.getElementById('next').classList.add('hide');
+const box=document.getElementById('opts');box.innerHTML='';
+cur.forEach(o=>{let b=document.createElement('button');b.className='opt';b.textContent=o.t;b.onclick=()=>pick(b,o);box.appendChild(b)})}
+function pick(b,o){const item=Q[i];
+if(o.ok){let pts=tries===0?1:0.5;score+=pts;b.classList.add('correct');
+document.getElementById('feed').textContent='✅ أحسنت! '+item.e;lock();document.getElementById('next').classList.remove('hide')}
+else{tries++;b.classList.add('wrong');b.disabled=true;
+if(tries===1){document.getElementById('feed').textContent='❌ عندك محاولة ثانية واحدة، فكّر جيدًا!'}
+else{document.getElementById('feed').textContent='الإجابة الصحيحة: '+item.o[item.a]+' — '+item.e;
+[...document.querySelectorAll('.opt')].forEach((x,idx)=>{if(cur[idx].ok)x.classList.add('correct')});lock();document.getElementById('next').classList.remove('hide')}}}
+function lock(){[...document.querySelectorAll('.opt')].forEach(x=>x.disabled=true)}
+function nextQ(){i++;if(i<Q.length)show();else finish()}
+function finish(){document.getElementById('quiz').classList.add('hide');document.getElementById('end').classList.remove('hide');
+let pct=Math.round(score/Q.length*100);let stars=pct>=90?'⭐⭐⭐':pct>=70?'⭐⭐':'⭐';
+document.getElementById('result').textContent=`${student} — نتيجتك ${score} من ${Q.length} (${pct}%) ${stars}`;
+let c=document.getElementById('cert'),x=c.getContext('2d');x.fillStyle='#0f1720';x.fillRect(0,0,1000,700);
+x.strokeStyle='#c9a45c';x.lineWidth=10;x.strokeRect(25,25,950,650);x.textAlign='center';x.fillStyle='#c9a45c';
+x.font='bold 54px serif';x.fillText('شهادة تقدير',500,130);x.fillStyle='#f5efe0';x.font='36px serif';
+x.fillText('مسابقة وَطَنِي عَزِيزٌ — الصف الخامس',500,210);x.font='bold 48px serif';x.fillStyle='#3fa7a0';
+x.fillText(student,500,320);x.fillStyle='#f5efe0';x.font='36px serif';
+x.fillText(`النتيجة: ${score} من ${Q.length}  (${pct}%)  ${stars}`,500,420);
+x.fillText(new Date().toLocaleDateString('ar-SA'),500,500);x.fillStyle='#c9a45c';x.font='bold 34px serif';
+x.fillText('إعداد أ/ السيد حمدي  •  0500807426',500,610)}
+async function saveCert(){let c=document.getElementById('cert');
+document.getElementById('certMsg').textContent='اضغط مطولًا على صورة الشهادة لحفظها، أو استخدم المشاركة.';
+c.toBlob(async b=>{let f=new File([b],'certificate.png',{type:'image/png'});
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'شهادة تقدير'})}catch(e){}}
+let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='certificate.png';a.click()})}
+</script></body></html>
