@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071521">
+<title>مسابقة وَطَنِي عَزِيز — الصف الخامس</title>
+<style>
+:root{--navy:#071521;--navy2:#0b2436;--gold:#d4af5f;--gold2:#f3d98b;--teal:#35c4b5;--green:#2ecc8f;--red:#ff5d73;--ink:#f4ecd8;--mut:#a9bcc7;--card:rgba(255,255,255,.06);--line:rgba(212,175,95,.35);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,serif;background:radial-gradient(1200px 700px at 85% -10%,#14532d55,transparent 60%),radial-gradient(1000px 600px at 0% 110%,#0e749055,transparent 55%),linear-gradient(160deg,var(--navy),var(--navy2) 55%,#06231f);color:var(--ink);min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.8}
+.aurora{position:fixed;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none;opacity:.5;animation:drift 14s ease-in-out infinite alternate}
+.a1{width:420px;height:420px;background:#0f766e;top:-140px;left:-120px}
+.a2{width:360px;height:360px;background:#92600f;bottom:-140px;right:-100px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:18px 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 14px}
+.brand{display:flex;align-items:center;gap:12px}
+.medal{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 210deg,#8a6a25,var(--gold2),#8a6a25,var(--gold),#8a6a25);box-shadow:0 8px 24px #0008,inset 0 0 0 3px #071521;animation:spinSlow 24s linear infinite}
+.medal svg{width:30px;height:30px}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.brand b{font-family:"Noto Kufi Arabic",sans-serif;font-size:1.05rem;color:var(--gold2);display:block;line-height:1.3}
+.brand span{font-size:.82rem;color:var(--mut)}
+.iconbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:14px;font-size:1.15rem;cursor:pointer;transition:.25s var(--ease)}
+.iconbtn:hover{transform:translateY(-2px);border-color:var(--gold)}
+.card{position:relative;background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:28px;padding:30px 24px;backdrop-filter:blur(14px);box-shadow:0 30px 70px #000a,inset 0 1px 0 #ffffff22;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;border-radius:28px;padding:1px;background:linear-gradient(135deg,#f3d98b88,transparent 35%,transparent 65%,#35c4b588);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.hero{text-align:center;padding-top:38px}
+.kicker{display:inline-block;padding:6px 16px;border:1px solid var(--line);border-radius:999px;color:var(--gold2);background:#d4af5f14;font-size:.9rem;letter-spacing:.02em}
+h1{font-family:"Noto Kufi Arabic",sans-serif;font-size:clamp(2.6rem,9vw,4.4rem);margin:14px 0 4px;line-height:1.25;background:linear-gradient(100deg,#b98a2e,var(--gold2) 35%,#fff6d8 50%,var(--gold2) 65%,#b98a2e);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s linear infinite;filter:drop-shadow(0 6px 18px #d4af5f33)}
+@keyframes shine{to{background-position:-220% 0}}
+.sub{color:var(--mut);font-size:1.08rem;margin:0 auto 20px;max-width:560px;line-height:1.9}
+.verse{font-size:1.15rem;color:#e9dcba;background:#00000033;border:1px dashed var(--line);border-radius:16px;padding:14px 16px;line-height:2;margin:0 auto 22px;max-width:620px}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.stat{background:#ffffff0a;border:1px solid #ffffff1c;border-radius:16px;padding:10px 18px;min-width:104px}
+.stat b{display:block;font-size:1.35rem;color:var(--teal);font-family:"Noto Kufi Arabic",sans-serif}
+.stat span{font-size:.82rem;color:var(--mut)}
+label.fl{display:block;text-align:right;font-weight:700;margin:0 4px 8px;color:var(--gold2)}
+input[type=text]{width:100%;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:#04101bcc;color:var(--ink);font:inherit;font-size:1.1rem;outline:none;transition:.25s}
+input[type=text]:focus{border-color:var(--teal);box-shadow:0 0 0 4px #35c4b533}
+.btn{position:relative;display:inline-block;width:100%;margin-top:16px;padding:17px 22px;border:0;border-radius:18px;cursor:pointer;font:inherit;font-weight:800;font-size:1.18rem;color:#231a05;background:linear-gradient(120deg,#b98a2e,var(--gold2) 45%,#c99b3f);box-shadow:0 14px 34px #d4af5f44,inset 0 1px 0 #fff9;transition:.25s var(--ease);overflow:hidden}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff88,transparent);transform:skewX(-20deg);animation:sweep 2.8s ease-in-out infinite}
+@keyframes sweep{55%,100%{left:130%}}
+.btn:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 20px 44px #d4af5f66}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#ffffff10;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:after{display:none}
+.sign{margin-top:22px;color:var(--mut);font-size:.95rem;line-height:1.9}
+.sign b{color:var(--gold2)}
+.hidden{display:none!important}
+h2{font-family:"Noto Kufi Arabic",sans-serif;color:var(--gold2);margin:0 0 8px;font-size:1.5rem}
+.hint{color:var(--mut);line-height:1.9;margin:0 0 18px}
+.verses{display:grid;gap:10px}
+.vitem{display:flex;align-items:center;gap:12px;text-align:right;background:#ffffff0a;border:1.5px solid #ffffff1f;border-radius:16px;padding:14px 16px;cursor:pointer;font-size:1.05rem;line-height:1.9;transition:.25s var(--ease);color:var(--ink);width:100%;font-family:inherit}
+.vitem:hover{transform:translateX(-4px);border-color:var(--gold)}
+.vitem.sel{border-color:var(--teal);background:#35c4b51f;box-shadow:0 0 0 3px #35c4b544}
+.vnum{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#14532d,#0f766e);color:#d9fbe9;font-weight:800;border:1px solid #35c4b566}
+.msg{min-height:28px;margin-top:14px;font-weight:700;text-align:center}
+.msg.ok{color:var(--green)}.msg.bad{color:var(--red)}
+.hud{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:stretch;margin-bottom:14px}
+.hudbox{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:18px;padding:12px 16px;backdrop-filter:blur(10px)}
+.hudbox small{color:var(--mut);display:block;font-size:.8rem}
+.hudbox b{font-size:1.3rem;font-family:"Noto Kufi Arabic",sans-serif;color:var(--gold2)}
+#streak{color:#ffb35c}
+.pbar{height:12px;background:#ffffff14;border-radius:999px;overflow:hidden;border:1px solid #ffffff1c;margin-bottom:18px}
+.pfill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--green),var(--gold2));background-size:200% 100%;animation:shine 2.5s linear infinite;transition:width .7s var(--ease);box-shadow:0 0 18px #35c4b588}
+.qcard{animation:qin .55s var(--ease)}
+@keyframes qin{from{opacity:0;transform:translateY(26px) scale(.98)}}
+.qmeta{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem;margin-bottom:10px}
+.chance{color:var(--teal);font-weight:700}
+.qtext{font-size:clamp(1.35rem,4.6vw,1.8rem);line-height:2;font-weight:700;margin:0 0 20px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:right;padding:16px 18px;border-radius:18px;border:1.5px solid #ffffff22;background:#ffffff08;color:var(--ink);font:inherit;font-size:1.12rem;line-height:1.8;cursor:pointer;transition:.22s var(--ease)}
+.opt:hover:not(:disabled){transform:translateY(-3px);border-color:var(--gold);background:#d4af5f14;box-shadow:0 12px 26px #0007}
+.opt:disabled{cursor:default;opacity:.92}
+.letter{flex:0 0 40px;height:40px;border-radius:13px;display:grid;place-items:center;font-weight:800;background:linear-gradient(145deg,#123a52,#0b2436);border:1px solid var(--line);color:var(--gold2)}
+.opt.correct{border-color:var(--green);background:#2ecc8f22;box-shadow:0 0 0 3px #2ecc8f55,0 14px 30px #2ecc8f33}
+.opt.correct .letter{background:var(--green);color:#04240f}
+.opt.wrong{border-color:var(--red);background:#ff5d7320;animation:shake .45s}
+.opt.wrong .letter{background:var(--red);color:#2b050b}
+.opt.dim{opacity:.45}
+@keyframes shake{20%{transform:translateX(7px)}45%{transform:translateX(-7px)}70%{transform:translateX(4px)}}
+.explain{margin-top:16px;border-radius:16px;padding:15px 18px;line-height:1.95;background:#35c4b514;border:1px solid #35c4b555;animation:qin .45s var(--ease)}
+.explain b{color:var(--teal)}
+.result{text-align:center}
+.trophy{width:118px;height:118px;margin:4px auto 8px;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 18px 30px #d4af5f55)}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}
+.ringwrap{position:relative;width:190px;height:190px;margin:10px auto}
+.ringwrap svg{transform:rotate(-90deg)}
+.ringbg{fill:none;stroke:#ffffff1c;stroke-width:13}
+.ringfg{fill:none;stroke:url(#grad);stroke-width:13;stroke-linecap:round;stroke-dasharray:534;stroke-dashoffset:534;transition:stroke-dashoffset 1.6s var(--ease)}
+.ringc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ringc b{font-size:2.5rem;font-family:"Noto Kufi Arabic",sans-serif;color:var(--gold2);line-height:1.1}
+.ringc span{color:var(--mut)}
+.stars3{font-size:2.2rem;letter-spacing:8px;color:#5b6b74}
+.stars3 .on{color:var(--gold2);text-shadow:0 0 22px #f3d98baa}
+.break{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+#cert{width:100%;border-radius:18px;border:1px solid var(--line);margin-top:14px;background:#fff8e7}
+footer{text-align:center;color:var(--mut);margin-top:22px;font-size:.92rem;line-height:1.9}
+#confetti{position:fixed;inset:0;z-index:5;pointer-events:none}
+@media(max-width:560px){.card{padding:24px 16px;border-radius:22px}.hud{grid-template-columns:1fr auto}.hudbox.time{display:none}.break{grid-template-columns:1fr 1fr 1fr;gap:7px}.stat{min-width:92px;padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="aurora a1"></div><div class="aurora a2"></div><canvas id="confetti"></canvas>
+<div class="wrap">
+<header class="top">
+<div class="brand"><div class="medal"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#071521" stroke-width="1.6"/><path d="M15.5 8.5 13.4 13.4 8.5 15.5 10.6 10.6Z" fill="#071521"/></svg></div>
+<div><b>مسابقة وَطَنِي عَزِيز</b><span>اللغة العربية • الصف الخامس</span></div></div>
+<button class="iconbtn" id="soundBtn" aria-label="الصوت">🔊</button>
+</header>
+
+<section class="card hero" id="startScr">
+<span class="kicker">✦ رحلة الأبطال في حب الوطن ✦</span>
+<h1>وَطَنِي عَزِيز</h1>
+<p class="sub">ثلاثون سؤالًا ممتعًا في النص الشعري ومفرداته ومعانيه. أجب من أول مرة لتكسب النقطة كاملة، وإن أخطأت فعندك محاولة ثانية بنصف الدرجة.</p>
+<div class="verse">وَطَنِي عَزِيزٌ فِيهِ كُلُّ مَحَبَّةٍ<br>تَعْلُو وَتَسْمُو فَوْقَ كُلِّ سَوَادِ</div>
+<div class="stats">
+<div class="stat"><b>30</b><span>سؤالًا</span></div>
+<div class="stat"><b>×2</b><span>محاولتان</span></div>
+<div class="stat"><b>★</b><span>شهادة تقدير</span></div>
+</div>
+<label class="fl" for="nameIn">اسم البطل</label>
+<input type="text" id="nameIn" placeholder="اكتب اسمك هنا…" autocomplete="name">
+<button class="btn" id="toOrder">ابدأ الرحلة 🚀</button>
+<div class="sign">إعداد الأستاذ <b>سيد حمدي</b><br>📱 <span dir="ltr">0500807426</span></div>
+</section>
+
+<section class="card hidden" id="orderScr">
+<h2>🎯 تحدّي ترتيب الأبيات</h2>
+<p class="hint">اضغط بيتًا ثم اضغط البيت الذي تريد مبادلته به، حتى ترتّب أبيات القصيدة الخمسة بترتيبها الصحيح.</p>
+<div class="verses" id="verses"></div>
+<div class="msg" id="orderMsg"></div>
+<button class="btn" id="checkOrder">تحقّق من الترتيب</button>
+<button class="btn ghost" id="skipOrder">تخطَّ إلى الأسئلة</button>
+</section>
+
+<section class="hidden" id="quizScr">
+<div class="hud">
+<div class="hudbox"><small>النقاط</small><b id="score">0</b></div>
+<div class="hudbox"><small>سلسلة الإجابات 🔥</small><b id="streak">0</b></div>
+<div class="hudbox time"><small>الوقت</small><b id="timer">0:00</b></div>
+</div>
+<div class="pbar"><div class="pfill" id="pfill"></div></div>
+<div class="card qcard" id="qcard">
+<div class="qmeta"><span id="qcount"></span><span class="chance" id="chance"></span></div>
+<p class="qtext" id="qtext"></p>
+<div class="opts" id="opts"></div>
+<div class="explain hidden" id="explain"></div>
+<button class="btn hidden" id="nextBtn">السؤال التالي ←</button>
+</div>
+</section>
+
+<section class="card result hidden" id="resultScr">
+<svg class="trophy" viewBox="0 0 120 120"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d98b"/><stop offset="1" stop-color="#b98a2e"/></linearGradient></defs><path d="M35 15h50v12c0 22-10 36-25 36S35 49 35 27Z" fill="url(#tg)"/><path d="M35 22H18c0 20 8 30 22 32M85 22h17c0 20-8 30-22 32" fill="none" stroke="#d4af5f" stroke-width="7"/><path d="M60 63v14M42 92h36l-4-15H46Z" fill="url(#tg)"/><path d="m60 28 4.5 9 10 1.4-7.2 7 1.7 9.9-9-4.7-9 4.7 1.7-9.9-7.2-7 10-1.4Z" fill="#071521"/></svg>
+<h2 id="resTitle">أحسنت يا بطل!</h2>
+<p class="hint" id="resName"></p>
+<div class="stars3" id="stars3"></div>
+<div class="ringwrap">
+<svg width="190" height="190" viewBox="0 0 190 190"><defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35c4b5"/><stop offset="1" stop-color="#f3d98b"/></linearGradient></defs><circle class="ringbg" cx="95" cy="95" r="85"/><circle class="ringfg" id="ringfg" cx="95" cy="95" r="85"/></svg>
+<div class="ringc"><b id="pct">0٪</b><span id="scoreTxt"></span></div>
+</div>
+<div class="break">
+<div class="stat"><b id="bFirst">0</b><span>من أول مرة</span></div>
+<div class="stat"><b id="bSecond">0</b><span>من الثانية</span></div>
+<div class="stat"><b id="bWrong">0</b><span>أخطاء</span></div>
+</div>
+<canvas id="cert" width="1200" height="850"></canvas>
+<button class="btn" id="dlCert">تحميل الشهادة 🏆</button>
+<button class="btn ghost" id="again">العب مرة أخرى</button>
+<div class="sign">إعداد الأستاذ <b>سيد حمدي</b> • 📱 <span dir="ltr">0500807426</span></div>
+</section>
+
+<footer>مسابقة تفاعلية في درس «وَطَنِي عَزِيز» — الصف الخامس<br>إعداد الأستاذ سيد حمدي • 0500807426</footer>
+</div>
+
+<script>
+const Q=[{"q": "من الشاعر صاحب النص الشعري «وَطَنِي عَزِيزٌ»؟", "o": ["حمود بن عبد الله الغانم", "أحمد شوقي", "حافظ إبراهيم", "محمود سامي البارودي"], "a": 0, "e": "الشاعر هو حمود بن عبد الله الغانم."}, {"q": "ما المكانان المقدسان المذكوران في البيت الثاني؟", "o": ["البيت الحرام وطيبة", "القدس ودمشق", "القاهرة وبغداد", "الرياض وجدة"], "a": 0, "e": "البيت الحرام وطيبة (المدينة المنورة)."}, {"q": "ما معنى كلمة «طَيْبَة» في النص؟", "o": ["المدينة المنورة", "مكة المكرمة", "الطائف", "تبوك"], "a": 0, "e": "طيبة اسم للمدينة المنورة."}, {"q": "بمَ يحكم الشرع المطهر في وطن الشاعر؟", "o": ["بالحق", "بالقوة", "بالمال", "بالعادات"], "a": 0, "e": "يحكم بالحق وينهي ثورة الأحقاد."}, {"q": "ماذا ينهي الشرع المطهر؟", "o": ["ثورة الأحقاد", "حب الوطن", "طلب العلم", "إقامة العدل"], "a": 0, "e": "ينهي ثورة الأحقاد."}, {"q": "ما معنى «تَسْمُو»؟", "o": ["تعلو وترتفع", "تنخفض", "تختفي", "تتوقف"], "a": 0, "e": "تسمو: تعلو وترتفع."}, {"q": "ما معنى «أَرْجَائِهِ»؟", "o": ["أنحائه وجوانبه", "أنهاره", "جباله فقط", "مدنه الكبيرة"], "a": 0, "e": "أرجائه: أنحائه وجوانبه."}, {"q": "ما معنى «الْأَحْقَاد»؟", "o": ["الكراهية والبغضاء", "المحبة والمودة", "الفرح والسرور", "العلم والمعرفة"], "a": 0, "e": "الأحقاد: الكراهية والبغضاء."}, {"q": "ما معنى «مَوْطِن»؟", "o": ["مكان الإقامة والانتماء", "مكان السفر", "مكان اللعب", "مكان السوق"], "a": 0, "e": "الموطن مكان الإقامة والانتماء."}, {"q": "ما ضد كلمة «عَزِيز»؟", "o": ["ذليل", "كريم", "شامخ", "قوي"], "a": 0, "e": "ضد عزيز: ذليل."}, {"q": "ما ضد كلمة «الْخَيْر»؟", "o": ["الشر", "النفع", "البر", "الفضل"], "a": 0, "e": "ضد الخير: الشر."}, {"q": "أكمل البيت: وَطَنِي عَزِيزٌ فِيهِ كُلُّ ......", "o": ["مَحَبَّةٍ", "كَرَاهِيَةٍ", "غُرْبَةٍ", "وَحْدَةٍ"], "a": 0, "e": "فيه كل محبة."}, {"q": "أكمل: وَطَنِي يَسِيرُ الْخَيْرُ فِي ......", "o": ["أَرْجَائِهِ", "أَنْهَارِهِ", "أَسْوَاقِهِ", "طُرُقِهِ"], "a": 0, "e": "يسير الخير في أرجائه."}, {"q": "كيف عبّر الشاعر عن وطنه في البيت الرابع؟", "o": ["وطن عزيز فيه كل محبة تعلو وتسمو", "وطن بعيد لا يعرفه", "وطن صغير ضعيف", "وطن بلا أهل"], "a": 0, "e": "وطني عزيز فيه كل محبة تعلو وتسمو فوق كل سواد."}, {"q": "ما الوطن كما عرّفه النص؟", "o": ["المكان الذي تنتمي إليه ويقيم فيه أهلك وأقاربك", "المكان الذي تزوره في الإجازة", "المدرسة فقط", "الشارع الذي تسكنه"], "a": 0, "e": "المكان الذي تنتمي إليه وتنتسب له ويقيم فيه أهلك وأقاربك."}, {"q": "ما شعار وطننا؟", "o": ["لا إله إلا الله", "العلم نور", "الوطن أولًا", "العمل عبادة"], "a": 0, "e": "شعاره لا إله إلا الله."}, {"q": "ما دستور وطننا؟", "o": ["القرآن", "القانون الوضعي", "العادات", "الشعر"], "a": 0, "e": "دستوره القرآن."}, {"q": "لماذا أسرعت النملة والنحلة والأرنب إلى بيوتهم؟", "o": ["لتحتمي من المطر وتشعر بالدفء والأمان", "لتبحث عن طعام جديد", "لتلعب معًا", "لتهرب من أهلها"], "a": 0, "e": "لتحتمي من المطر وتشعر بالدفء والأمان."}, {"q": "ما الفكرة الرئيسة من قصة «الحضن الدافئ»؟", "o": ["البيت حضن دافئ وحق لكل الأطفال وفيه الأمان والحنان", "المطر مفيد للزرع", "الحيوانات تحب اللعب", "السفر ممتع"], "a": 0, "e": "البيت حضن دافئ وحق لكل الأطفال."}, {"q": "ماذا يجب علينا نحو وطننا؟", "o": ["حبه والمحافظة عليه وخدمته بإخلاص والدفاع عن مقدساته", "تركه عند الشدة", "إهمال ممتلكاته", "عدم الاهتمام به"], "a": 0, "e": "حبه والمحافظة عليه وخدمته بإخلاص."}, {"q": "ماذا يدل الحديثان الشريفان؟", "o": ["حب النبي ﷺ للمدينة المنورة وأن حب الوطن فطرة نبيلة", "كراهية السفر", "حب التجارة", "ترك الوطن"], "a": 0, "e": "يدلان على حب النبي ﷺ للمدينة وحب الوطن فطرة نبيلة."}, {"q": "ماذا دعا النبي ﷺ بخصوص المدينة؟", "o": ["أن يحببها الله إليهم كحبهم مكة أو أشد", "أن يتركها أهلها", "أن تبعد عن مكة", "أن تصبح صحراء"], "a": 0, "e": "دعا أن يحببها الله إليهم كحبهم مكة أو أشد."}, {"q": "ماذا كان النبي ﷺ يفعل إذا عاد من سفر ورأى المدينة؟", "o": ["يسرع براحلته شوقًا إليها", "يتوقف بعيدًا عنها", "يعود من حيث أتى", "ينام في الطريق"], "a": 0, "e": "كان يسرع براحلته شوقًا إليها."}, {"q": "أي كلمة تدل على شعور الشاعر نحو وطنه؟", "o": ["عزيز", "سائلًا", "مفتشًا", "يسير"], "a": 0, "e": "وصفه بالعزيز يدل على حبه وتقديره."}, {"q": "ما نوع الأسلوب في: يَا سَائِلًا عَنْ مَوْطِنِي وَبِلَادِي؟", "o": ["نداء", "استفهام", "نهي", "تمنٍّ"], "a": 0, "e": "أسلوب نداء بأداة النداء يا."}, {"q": "ما جمع كلمة «وَطَن»؟", "o": ["أوطان", "وطنيات", "مواطنون", "وطنات"], "a": 0, "e": "جمع وطن: أوطان."}, {"q": "ما مفرد كلمة «الْأَجْدَاد»؟", "o": ["الجد", "الجدة", "الجداد", "المجد"], "a": 0, "e": "مفرد الأجداد: الجد."}, {"q": "في كتابة اليوميات يُراعى ذكر ......", "o": ["التاريخ وترتيب الأحداث وسلامة اللغة وخاتمة تعبر عن الشعور", "أسماء الأصدقاء فقط", "عدد الصفحات فقط", "الرسوم فقط"], "a": 0, "e": "يراعى التاريخ وترتيب الأحداث وسلامة اللغة والخاتمة."}, {"q": "النص الوصفي في الفن الكتابي يستخدم ......", "o": ["صفات دقيقة ويبين الشعور نحو المكان", "أرقامًا فقط", "حوارًا فقط", "أسئلة فقط"], "a": 0, "e": "يستخدم صفات دقيقة ويبين الشعور."}, {"q": "من قيم الدرس التي نتعلمها:", "o": ["حب الوطن والمحافظة عليه وخدمته بإخلاص", "إهمال الممتلكات", "كراهية الآخرين", "ترك الأهل"], "a": 0, "e": "حب الوطن والمحافظة عليه وخدمته بإخلاص."}];
+const VERSES=[
+"يَا سَائِلًا عَنْ مَوْطِنِي وَبِلَادِي ۞ وَمُفَتِّشًا عَنْ مَوْطِنِ الْأَجْدَادِ",
+"وَطَنِي بِهِ الْبَيْتُ الْحَرَامُ وَطَيْبَةٌ ۞ وَبِهِ رَسُولُ الْحَقِّ خَيْرُ مُنَادِي",
+"وَطَنِي بِهِ الشَّرْعُ الْمُطَهَّرُ حَاكِمٌ ۞ بِالْحَقِّ يُنْهِي ثَوْرَةَ الْأَحْقَادِ",
+"وَطَنِي عَزِيزٌ فِيهِ كُلُّ مَحَبَّةٍ ۞ تَعْلُو وَتَسْمُو فَوْقَ كُلِّ سَوَادِ",
+"وَطَنِي يَسِيرُ الْخَيْرُ فِي أَرْجَائِهِ ۞ وَيَعُمُّ رَغْمَ بَرَاثِنِ الْحُسَّادِ"];
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let name="",order=[],sel=-1,qs=[],idx=0,score=0,shownScore=0,streak=0,attempt=1,first=0,second=0,wrong=0,t0=0,timerId=null,sound=true,locked=false;
+/* stars */
+const sc=$('stars'),sx=sc.getContext('2d');let stars=[];
+function sizeStars(){sc.width=innerWidth;sc.height=innerHeight;stars=Array.from({length:110},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*1.6+.3,p:Math.random()*6.28}))}
+sizeStars();addEventListener('resize',sizeStars);
+(function drawStars(t){sx.clearRect(0,0,sc.width,sc.height);stars.forEach(s=>{sx.globalAlpha=.35+.55*Math.abs(Math.sin(t/900+s.p));sx.fillStyle='#f3d98b';sx.beginPath();sx.arc(s.x,s.y,s.r,0,6.28);sx.fill()});requestAnimationFrame(drawStars)})(0);
+/* sound */
+let AC=null;
+function beep(f,d=.14,type='sine',g=.06){if(!sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),gn=AC.createGain();o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(g,AC.currentTime);gn.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(gn).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊':'🔇';if(sound)beep(880)};
+/* confetti */
+const cc=$('confetti'),cx=cc.getContext('2d');let parts=[];
+function burst(n=90){cc.width=innerWidth;cc.height=innerHeight;const cols=['#f3d98b','#35c4b5','#2ecc8f','#ffffff','#d4af5f'];for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*260,y:innerHeight*.35,vx:(Math.random()-.5)*11,vy:-Math.random()*9-3,g:.32,s:Math.random()*8+4,c:cols[i%cols.length],r:Math.random()*6.28,vr:(Math.random()-.5)*.3,l:1});requestAnimationFrame(tickConf)}
+function tickConf(){cx.clearRect(0,0,cc.width,cc.height);parts=parts.filter(p=>p.l>0&&p.y<cc.height+30);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;p.l-=.008;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);cx.restore()});if(parts.length)requestAnimationFrame(tickConf)}
+/* ordering */
+function renderVerses(){$('verses').innerHTML=order.map((v,i)=>`<button class="vitem ${i===sel?'sel':''}" data-i="${i}"><span class="vnum">${i+1}</span><span>${VERSES[v]}</span></button>`).join('');
+document.querySelectorAll('.vitem').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;beep(660,.07);if(sel===-1){sel=i}else if(sel===i){sel=-1}else{[order[sel],order[i]]=[order[i],order[sel]];sel=-1}$('orderMsg').textContent='';renderVerses()})}
+$('toOrder').onclick=()=>{name=$('nameIn').value.trim();if(!name){$('nameIn').focus();$('nameIn').style.borderColor='#ff5d73';beep(220,.2,'square');return}
+beep(784);setTimeout(()=>beep(1047),120);$('startScr').classList.add('hidden');$('orderScr').classList.remove('hidden');
+do{order=shuffle([0,1,2,3,4])}while(order.every((v,i)=>v===i));sel=-1;renderVerses();scrollTo({top:0,behavior:'smooth'})};
+$('checkOrder').onclick=()=>{const ok=order.every((v,i)=>v===i),m=$('orderMsg');
+if(ok){m.textContent='🎉 رائع! رتّبت الأبيات ترتيبًا صحيحًا.';m.className='msg ok';burst(70);beep(1047,.2);setTimeout(startQuiz,1100)}
+else{m.textContent='قريب! بعض الأبيات ليست في مكانها، حاول مرة أخرى.';m.className='msg bad';beep(240,.2,'square')}};
+$('skipOrder').onclick=startQuiz;
+/* quiz */
+function startQuiz(){$('orderScr').classList.add('hidden');$('quizScr').classList.remove('hidden');
+qs=shuffle(Q);idx=0;score=0;shownScore=0;streak=0;first=0;second=0;wrong=0;t0=Date.now();
+clearInterval(timerId);timerId=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('timer').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},500);
+showQ();scrollTo({top:0,behavior:'smooth'})}
+function animateScore(){const from=shownScore,to=score,st=performance.now();
+(function step(t){const p=Math.min((t-st)/600,1),e=1-Math.pow(1-p,3);shownScore=from+(to-from)*e;$('score').textContent=(Math.round(shownScore*2)/2).toString().replace('.5','٫٥');if(p<1)requestAnimationFrame(step)})(st)}
+function showQ(){attempt=1;locked=false;const q=qs[idx];
+$('qcount').textContent=`السؤال ${idx+1} من ${qs.length}`;
+$('chance').textContent='المحاولة الأولى • نقطة كاملة';
+$('pfill').style.width=(idx/qs.length*100)+'%';
+$('streak').textContent=streak;animateScore();
+$('qtext').textContent=q.q;$('explain').classList.add('hidden');$('nextBtn').classList.add('hidden');
+const card=$('qcard');card.classList.remove('qcard');void card.offsetWidth;card.classList.add('qcard');
+const letters=['أ','ب','ج','د'];
+let opts=q.o.map((t,i)=>({t,ok:i===q.a}));
+do{opts=shuffle(opts)}while(opts[0].ok);
+$('opts').innerHTML=opts.map((o,i)=>`<button class="opt" data-ok="${o.ok?1:0}"><span class="letter">${letters[i]}</span><span>${o.t}</span></button>`).join('');
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b,q))}
+function pick(btn,q){if(locked||btn.disabled)return;const ok=btn.dataset.ok==='1';
+if(ok){locked=true;btn.classList.add('correct');
+document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b!==btn)b.classList.add('dim')});
+if(attempt===1){score+=1;first++;streak++}else{score+=.5;second++;streak=0}
+$('streak').textContent=streak;animateScore();beep(880,.15);setTimeout(()=>beep(1319,.2),110);
+if(streak>0&&streak%5===0)burst(80);
+finish(q,true)}
+else{btn.classList.add('wrong');btn.disabled=true;beep(220,.22,'square',.05);
+if(attempt===1){attempt=2;$('chance').textContent='محاولة ثانية • نصف درجة، فكّر جيدًا! 💡'}
+else{locked=true;wrong++;streak=0;$('streak').textContent=0;
+document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.ok==='1')b.classList.add('correct');else if(b!==btn)b.classList.add('dim')});
+finish(q,false)}}}
+function finish(q,ok){const ex=$('explain');ex.innerHTML=(ok?'✅ <b>إجابة صحيحة!</b> ':'💡 <b>الإجابة الصحيحة مظللة بالأخضر.</b> ')+q.e;
+ex.classList.remove('hidden');const nb=$('nextBtn');nb.textContent=idx===qs.length-1?'عرض النتيجة 🏆':'السؤال التالي ←';nb.classList.remove('hidden');
+$('pfill').style.width=((idx+1)/qs.length*100)+'%'}
+$('nextBtn').onclick=()=>{beep(660,.08);idx++;if(idx<qs.length)showQ();else showResult()};
+/* result + certificate */
+function showResult(){clearInterval(timerId);$('quizScr').classList.add('hidden');$('resultScr').classList.remove('hidden');
+const pct=Math.round(score/qs.length*100);
+$('resName').textContent=name+' • نتيجتك في مسابقة «وَطَنِي عَزِيز»';
+$('resTitle').textContent=pct>=90?'🏅 بطل الوطن بجدارة!':pct>=75?'🎉 أحسنت يا بطل!':pct>=50?'👏 محاولة جميلة، واصل!':'💪 لا تستسلم، راجع وحاول مجددًا';
+const st=pct>=85?3:pct>=65?2:pct>=45?1:0;
+$('stars3').innerHTML=[1,2,3].map(i=>`<span class="${i<=st?'on':''}">★</span>`).join('');
+$('bFirst').textContent=first;$('bSecond').textContent=second;$('bWrong').textContent=wrong;
+$('scoreTxt').textContent='من '+qs.length+' درجة';
+let cur=0;const iv=setInterval(()=>{cur+=Math.max(1,Math.round(pct/40));if(cur>=pct){cur=pct;clearInterval(iv)}$('pct').textContent=cur+'٪'},40);
+requestAnimationFrame(()=>{$('ringfg').style.strokeDashoffset=534-(534*pct/100)});
+drawCert(pct);burst(160);setTimeout(()=>burst(120),450);beep(784,.2);setTimeout(()=>beep(1047,.25),180);setTimeout(()=>beep(1319,.35),380);
+scrollTo({top:0,behavior:'smooth'})}
+function drawCert(pct){const c=$('cert'),x=c.getContext('2d');
+const g=x.createLinearGradient(0,0,1200,850);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#f3e5c3');x.fillStyle=g;x.fillRect(0,0,1200,850);
+x.strokeStyle='#b98a2e';x.lineWidth=10;x.strokeRect(28,28,1144,794);
+x.strokeStyle='#14532d';x.lineWidth=3;x.strokeRect(52,52,1096,746);
+x.textAlign='center';x.fillStyle='#14532d';
+x.font='bold 58px "Noto Kufi Arabic",sans-serif';x.fillText('شهادة تقدير',600,150);
+x.fillStyle='#b98a2e';x.font='34px serif';x.fillText('✦ ✦ ✦',600,205);
+x.fillStyle='#333';x.font='36px serif';x.fillText('تُمنح هذه الشهادة للطالب البطل',600,285);
+x.fillStyle='#0b2436';x.font='bold 72px "Noto Kufi Arabic",sans-serif';x.fillText(name,600,385);
+x.fillStyle='#333';x.font='36px serif';x.fillText('لتفوّقه في مسابقة النص الشعري «وَطَنِي عَزِيز»',600,465);
+x.fillStyle='#14532d';x.font='bold 54px "Noto Kufi Arabic",sans-serif';
+x.fillText('النتيجة: '+score+' من '+qs.length+'  ('+pct+'٪)',600,560);
+x.fillStyle='#b98a2e';x.font='44px serif';x.fillText('★ ★ ★',600,640);
+x.fillStyle='#333';x.font='32px serif';x.fillText('إعداد الأستاذ سيد حمدي',600,725);
+x.font='30px serif';x.fillText('0500807426',600,775)}
+$('dlCert').onclick=()=>{const a=document.createElement('a');a.download='شهادة وطني عزيز - '+name+'.png';a.href=$('cert').toDataURL('image/png');a.click()};
+$('again').onclick=()=>{$('resultScr').classList.add('hidden');$('startScr').classList.remove('hidden');scrollTo({top:0,behavior:'smooth'})};
+$('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('toOrder').click()});
+</script>
+</body>
+</html>
