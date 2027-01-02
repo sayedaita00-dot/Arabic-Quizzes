@@ -64,4 +64,34 @@ function cert(){const total=lesson.qs.length,pct=Math.round(score/total*100);
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});}catch(e){}}
   else{const a=document.createElement('a');a.href=url;a.download='certificate.png';a.click();}});}
 home();
-</script></body></html>
+</script>
+
+<!-- quiz-analytics:start -->
+<script>
+(function(){try{
+var QUIZ="exam-prep",CFG={"apiKey": "AIzaSyDrT-vUmEVtmWB09C8NSB-M-Z-NTP1PSFU", "authDomain": "arabic-quizzes-fc5cb.firebaseapp.com", "databaseURL": "https://arabic-quizzes-fc5cb-default-rtdb.firebaseio.com", "projectId": "arabic-quizzes-fc5cb"};
+var q=new URLSearchParams(location.search).get('src');
+var src=['schoology','linkedin','direct'].includes(q)?q:(/linkedin/.test(document.referrer)?'linkedin':(/schoology/.test(document.referrer)?'schoology':'direct'));
+var day=new Date().toISOString().slice(0,10),queue=[],ready=false,db=null;
+function send(ev){var k='qa:'+QUIZ+':'+ev;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
+ if(!ready){queue.push(ev);return;}
+ ['analytics/counters/'+QUIZ+'/'+src+'/'+ev,'analytics/daily/'+day+'/'+QUIZ+'/'+src+'/'+ev].forEach(function(p){
+  db.ref(p).transaction(function(v){return (v||0)+1;}).catch(function(){});});}
+function load(u,cb){var s=document.createElement('script');s.src=u;s.onload=cb;s.onerror=function(){};document.head.appendChild(s);}
+load('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js',function(){
+ load('https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js',function(){try{
+  var app=firebase.apps.length?firebase.app():firebase.initializeApp(CFG,'qa');db=app.database();ready=true;
+  queue.splice(0).forEach(function(ev){try{sessionStorage.removeItem('qa:'+QUIZ+':'+ev);}catch(e){}send(ev);});
+ }catch(e){}});});
+function wrap(name,ev){var f=window[name];if(typeof f==='function'&&!f.__qa){var g=function(){send(ev);return f.apply(this,arguments);};g.__qa=1;window[name]=g;}}
+send('entry');
+['startQuiz','start','openStation'].forEach(function(n){wrap(n,'start');});
+['showResult','result','finish'].forEach(function(n){wrap(n,'complete');});
+if(QUIZ==='batal-allugha')wrap('makeCert','complete');
+if(QUIZ==='manga-watani-interactive'){wrap('choose','start');
+ new MutationObserver(function(){if(document.body.innerText.includes('أكملت قصة'))send('complete');})
+  .observe(document.body,{childList:true,subtree:true});}
+}catch(e){}})();
+</script>
+<!-- quiz-analytics:end -->
+</body></html>
