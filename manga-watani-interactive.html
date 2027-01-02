@@ -11,7 +11,7 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #f5c451
 .opt{display:block;width:100%;text-align:right;margin:10px 0;background:#ffffff18;color:white;border:1px solid #ffffff44}.opt.correct{background:#15803d}.opt.wrong{background:#b91c1c;opacity:.6}
 .sig{text-align:center;color:#fde68a;margin:18px;font-weight:700}.note{background:#f59e0b22;border:1px dashed #f5c451;padding:10px;border-radius:12px}
 img.panel{width:100%;border-radius:18px;border:3px solid #f5c45166}.bubble{background:#fff;color:#172554;border-radius:20px;padding:16px;font-size:20px;line-height:1.9;position:relative}
-.hidden{display:none}.stars{font-size:30px;letter-spacing:4px;text-align:center}
+.hidden{display:none}.stars{font-size:38px;letter-spacing:6px;text-align:center}.finishBtn{display:block;width:100%;margin-top:16px;font-size:22px;padding:16px}.cert{width:100%;max-width:760px;border-radius:16px;border:3px solid #f5c451;margin:14px auto;display:block}.certBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.certBtns a{background:linear-gradient(135deg,#f5c451,#d97706);border-radius:14px;padding:13px 20px;font-size:18px;font-weight:800;color:#231400;text-decoration:none}
 </style></head><body><div class="wrap">
 <h1>🇸🇦 وطني عزيز</h1><p class="sub">قصة مانجا تفاعلية — اختر، أجب، وأكمل المغامرة مع الولد وجده</p>
 <div class="card"><label>اسم الطالب</label><input id="name" placeholder="اكتب اسمك"><p>⭐ نقاطي: <b class="gold" id="pts">0</b> • المشهد: <b id="sc">1</b> من 7 • أسئلة البطل: ١٥ سؤالًا</p><div class="bar"><i id="prog" style="width:0%"></i></div></div>
@@ -30,17 +30,36 @@ function showScene(){att=0;let s=SCENES[i];sc.textContent=i+1;prog.style.width=(
  if(s.choices)h+='<h3>ماذا تختار؟</h3>'+s.choices.map(c=>`<button class="opt" onclick="choose('${c[1]}',this)">${c[0]}</button>`).join('');
  if(s.qs){let q=s.qs[qi];h+=`<h3>سؤال البطل ${qi+1} من ${s.qs.length} في هذا المشهد</h3><p style="font-size:21px">${q.q}</p>`+shuffledOpts(q).map(o=>`<button class="opt" onclick="ans(this,${o.ok})">${o.t}</button>`).join('')}
  h+='<p id="fb"></p>';stage.innerHTML=h;window.scrollTo({top:0,behavior:'smooth'})}
-function choose(kind,btn){if(kind==='next'){btn.classList.add('correct');pts+=10;update();fb.textContent='✅ اختيار البطل! +10 نقاط';setTimeout(next,1100)}
+function choose(kind,btn){if(kind==='next'){document.querySelectorAll('.opt').forEach(b=>b.disabled=true);btn.classList.add('correct');pts+=10;update();fb.textContent='✅ اختيار البطل! +10 نقاط';setTimeout(next,1100)}
  else{btn.classList.add('wrong');btn.disabled=true;fb.textContent='🤔 فكّر مرة أخرى… ماذا يفعل من يحب وطنه؟'}}
+function isFinalQ(){return i===SCENES.length-1&&SCENES[i].qs&&qi===SCENES[i].qs.length-1}
+function afterAnswer(delay){if(isFinalQ()){let b=document.createElement('button');b.className='finishBtn';b.id='finishBtn';b.textContent='🏁 إنهاء المغامرة وعرض الشهادة';b.onclick=finishStory;stage.appendChild(b);b.scrollIntoView({behavior:'smooth',block:'center'})}else setTimeout(advance,delay)}
 function ans(btn,ok){let q=SCENES[i].qs[qi];
- if(ok){btn.classList.add('correct');let g=att?5:10;pts+=g;update();fb.innerHTML=`✅ أحسنت! +${g} نقاط. ${q.e}`;document.querySelectorAll('.opt').forEach(b=>b.disabled=true);setTimeout(advance,1500)}
+ if(ok){btn.classList.add('correct');let g=att?5:10;pts+=g;update();fb.innerHTML=`✅ أحسنت! +${g} نقاط. ${q.e}`;document.querySelectorAll('.opt').forEach(b=>b.disabled=true);afterAnswer(1500)}
  else{att++;btn.classList.add('wrong');btn.disabled=true;
   if(att===1)fb.textContent='❌ حاول مرة أخرى — محاولة ثانية بنصف النقاط.';
-  else{fb.innerHTML=`الإجابة الصحيحة: <b>${q.o[q.a]}</b>. ${q.e}`;document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.textContent===q.o[q.a])b.classList.add('correct')});setTimeout(advance,2300)}}}
+  else{fb.innerHTML=`الإجابة الصحيحة: <b>${q.o[q.a]}</b>. ${q.e}`;document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.textContent===q.o[q.a])b.classList.add('correct')});afterAnswer(2300)}}}
 function update(){document.getElementById('pts').textContent=pts}
 function advance(){qi++;if(SCENES[i].qs&&qi<SCENES[i].qs.length)showScene();else next()}
-function next(){i++;if(i<SCENES.length)show();else{prog.style.width='100%';sc.textContent=SCENES.length;
- stage.innerHTML=`<div class="card" style="text-align:center"><div class="stars">⭐⭐⭐</div><h2>🎉 أكملت قصة «وطني عزيز»!</h2><p>${name.value.trim()||'يا بطل'}، جمعت <b class="gold">${pts}</b> نقطة، وتعلمت أن حب الوطن عملٌ وحفاظٌ وتفوق.</p><button onclick="i=0;pts=0;update();show()">العب من جديد</button></div>`}}
+function next(){i++;if(i<SCENES.length)show();else finishStory()}
+function esc(t){return t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function finishStory(){prog.style.width='100%';sc.textContent=SCENES.length;
+ let nm=document.getElementById('name').value.trim()||'بطل اللغة';
+ let max=170,stars=pts>=140?3:(pts>=100?2:1),starTxt='⭐'.repeat(stars)+'☆'.repeat(3-stars);
+ stage.innerHTML=`<div class="card" style="text-align:center"><div class="stars">${starTxt}</div><h2>🎉 انتهت القصة — أكملت قصة «وطني عزيز»!</h2><p style="font-size:21px">أحسنت يا <b class="gold">${esc(nm)}</b>، جمعت <b class="gold">${pts}</b> من ${max} نقطة.</p><p>تعلمت أن حب الوطن عملٌ وحفاظٌ وتفوق.</p><img id="certImg" class="cert" alt="شهادة إتمام قصة وطني عزيز"><p class="note">اضغط مطولًا على الشهادة لحفظها، أو استخدم زر التحميل.</p><div class="certBtns"><a id="certDl" download="شهادة وطني عزيز.png">⬇ تحميل الشهادة</a><button onclick="i=0;pts=0;update();show()">🔁 العب من جديد</button></div></div>`;
+ makeCert(nm,stars);window.scrollTo({top:0,behavior:'smooth'})}
+function makeCert(nm,stars){let c=document.createElement('canvas');c.width=1200;c.height=850;let x=c.getContext('2d');
+ let g=x.createLinearGradient(0,0,1200,850);g.addColorStop(0,'#071a2e');g.addColorStop(.55,'#0b2a4a');g.addColorStop(1,'#06281c');x.fillStyle=g;x.fillRect(0,0,1200,850);
+ x.strokeStyle='#f5c451';x.lineWidth=10;x.strokeRect(35,35,1130,780);x.lineWidth=3;x.strokeRect(60,60,1080,730);
+ x.textAlign='center';x.direction='rtl';
+ x.fillStyle='#f5c451';x.font='bold 64px Tahoma, Arial';x.fillText('🏆 شهادة بطل اللغة',600,165);
+ x.fillStyle='#fff7e6';x.font='36px Tahoma, Arial';x.fillText('نشهد بأن الطالب',600,250);
+ x.fillStyle='#ffe9a8';x.font='bold 72px Tahoma, Arial';x.fillText(nm,600,355);
+ x.fillStyle='#fff7e6';x.font='38px Tahoma, Arial';x.fillText('أكمل قصة المانجا التفاعلية «وطني عزيز»',600,455);
+ x.font='bold 46px Tahoma, Arial';x.fillStyle='#f5c451';x.fillText('النقاط: '+pts+' من 170',600,545);
+ x.font='56px Tahoma, Arial';x.fillText('⭐'.repeat(stars)+'☆'.repeat(3-stars),600,635);
+ x.fillStyle='#fde68a';x.font='bold 34px Tahoma, Arial';x.fillText('إعداد الأستاذ سيد حمدي',600,745);
+ let url=c.toDataURL('image/png');document.getElementById('certImg').src=url;document.getElementById('certDl').href=url}
 show();
 </script>
 
